@@ -54,7 +54,8 @@ class ProcessPerfumeImage implements ShouldQueue
         }
 
         foreach ($widths as $size) {
-            $resized = imagescale($source, $size, max(1, (int) round($height * $size / $width)), IMG_BICUBIC)
+            // Bukan IMG_BICUBIC: GD dari Homebrew menolaknya.
+            $resized = imagescale($source, $size, max(1, (int) round($height * $size / $width)), IMG_CATMULLROM)
                 ?: throw new RuntimeException('Foto gagal diperkecil.');
             imagepalettetotruecolor($resized);
 

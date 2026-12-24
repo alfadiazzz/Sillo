@@ -1,13 +1,8 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/react-starter-kit",
+    "name": "alfadiazzz/sillo",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": [
-        "laravel",
-        "framework"
-    ],
-    "license": "MIT",
+    "description": "Sillo, toko decant parfum.",
     "require": {
         "php": "^8.3",
         "inertiajs/inertia-laravel": "^3.0",

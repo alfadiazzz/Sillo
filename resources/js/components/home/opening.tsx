@@ -116,7 +116,7 @@ export default function Opening() {
                     ref={intro}
                     className="absolute inset-x-0 bottom-0 px-5 pb-[max(2rem,7svh)] md:px-12 md:pb-[9svh] lg:px-20"
                 >
-                    <h1 className="text-[2.5rem] leading-[1.05] text-balance md:text-6xl lg:text-7xl">
+                    <h1 className="text-[2.5rem] leading-[1.05] text-balance md:text-[min(4.5rem,8.5svh)]">
                         Kenali wanginya dulu.
                     </h1>
                     <p className="mt-3 text-lg md:mt-4 md:text-xl">

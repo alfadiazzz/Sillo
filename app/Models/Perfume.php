@@ -1,0 +1,67 @@
+<?php
+
+namespace App\Models;
+
+use App\Enums\Gender;
+use Database\Factories\PerfumeFactory;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+/**
+ * @property int $id
+ * @property string $name
+ * @property string $slug
+ * @property string $brand
+ * @property Gender $gender
+ * @property bool $is_visible
+ */
+#[Fillable([
+    'name', 'slug', 'brand', 'tagline', 'gender', 'concentration', 'release_year', 'top_notes',
+    'middle_notes', 'base_notes', 'impression', 'best_for', 'longevity', 'official_video_url',
+    'notes_source_url', 'is_visible',
+])]
+class Perfume extends Model
+{
+    /** @use HasFactory<PerfumeFactory> */
+    use HasFactory;
+
+    /** @return array<string, string> */
+    protected function casts(): array
+    {
+        return [
+            'gender' => Gender::class,
+            'is_visible' => 'boolean',
+        ];
+    }
+
+    /** @return HasMany<PerfumePrice, $this> */
+    public function prices(): HasMany
+    {
+        return $this->hasMany(PerfumePrice::class);
+    }
+
+    /** @return HasMany<Bottle, $this> */
+    public function bottles(): HasMany
+    {
+        return $this->hasMany(Bottle::class);
+    }
+
+    /**
+     * Foto parfum, tanpa foto milik botol tertentu.
+     *
+     * @return HasMany<PerfumeImage, $this>
+     */
+    public function images(): HasMany
+    {
+        return $this->hasMany(PerfumeImage::class)->whereNull('bottle_id');
+    }
+
+    /** @return BelongsToMany<Tag, $this> */
+    public function tags(): BelongsToMany
+    {
+        return $this->belongsToMany(Tag::class);
+    }
+}

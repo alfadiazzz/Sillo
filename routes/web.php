@@ -1,11 +1,16 @@
 <?php
 
+use App\Enums\UserRole;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
 
 Route::inertia('/', 'welcome')->name('home');
 
-Route::middleware(['auth', 'verified'])->group(function () {
-    Route::inertia('dashboard', 'dashboard')->name('dashboard');
-});
+Route::get('dashboard', fn (Request $request) => $request->user()?->role === UserRole::Admin
+    ? to_route('admin.index')
+    : Inertia::render('dashboard')
+)->middleware(['auth', 'verified'])->name('dashboard');
 
 require __DIR__.'/settings.php';
+require __DIR__.'/admin.php';

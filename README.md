@@ -1,0 +1,37 @@
+# Sillo
+
+Toko online decant parfum 2, 5, dan 10 ml. Laravel 13, Inertia, React, dan MySQL atau MariaDB.
+
+- [docs/PRD.md](docs/PRD.md): kebutuhan dan aturan, sumber kebenaran proyek
+- [docs/rencana.md](docs/rencana.md): tahapan pengerjaan
+- [docs/catatan.md](docs/catatan.md): keputusan dan hal yang belum selesai
+
+## Menjalankan di komputer sendiri
+
+Butuh PHP 8.3 (dengan ekstensi GD yang mendukung WebP), Composer, Node.js 22, dan MySQL 8 atau MariaDB.
+
+1. Buat dua database kosong: `sillo` dan `sillo_test`.
+2. Salin `.env.example` menjadi `.env`, lalu isi `DB_USERNAME` dan `DB_PASSWORD`.
+3. Pasang semuanya:
+
+    ```bash
+    composer setup
+    php artisan storage:link
+    php artisan sillo:make-admin email-kamu@contoh.com
+    php artisan db:seed   # opsional, data bertanda [CONTOH]
+    ```
+
+4. Jalankan dengan `composer dev`, lalu buka http://localhost:8000/admin. Perintah ini juga menjalankan queue, yang dibutuhkan untuk memproses foto.
+
+Saat pertama masuk, admin diminta mengaktifkan verifikasi dua langkah. Simpan kode pemulihannya.
+
+Di komputer sendiri, email tidak dikirim. Isinya ditulis ke `storage/logs/laravel.log`.
+
+## Tes
+
+```bash
+php artisan test      # memakai database sillo_test
+composer ci:check     # format, lint, tipe, dan semua tes
+```
+
+Tes tidak bisa memakai SQLite karena menguji penguncian baris.

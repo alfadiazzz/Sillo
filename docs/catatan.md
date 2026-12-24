@@ -32,3 +32,17 @@ Baca berkas ini di awal setiap sesi.
 - Kolom pembeli, alamat, dan uang di `orders`. Ditambahkan di tahap 3.
 - `StockService::pour` belum memeriksa status pesanan. Pemeriksaannya masuk ke alur tuang di tahap 4.
 - Beranda masih halaman sementara. Rancangannya ada di `docs/desain`.
+
+## Beranda 3D (25 Desember 2026)
+
+Mengikuti `PROMPT-BERANDA new.md`. Baru langkah 1 (pembuka) dan 2 (terurai) yang dibangun, menunggu persetujuan sebelum langkah 3 sampai 6.
+
+| Keputusan | Alasan |
+|---|---|
+| Paket baru: `three`, `@react-three/fiber`, `@react-three/drei`, `gsap` | Diminta prompt. Semuanya hanya dimuat di beranda, setelah headline dan tombol tampil. |
+| Material bawaan `cairan` dan `kaca` diganti di kode | Cairan bawaan memakai transmission, jadi tidak terlihat dari balik kaca. |
+| Botol berdiri di tepi huruf "o" | Kedua huruf "l" berbentuk botol di logo harus tetap terlihat. |
+| Kata SILLO memudar saat botol terurai | Kalau tetap ada, nama bagian menimpa hurufnya. |
+| Cairan tetap penuh di langkah 2 | Botol yang tiba-tiba kosong terasa janggal. Dikosongkan di awal langkah 3. |
+
+Belum ada: langkah 3 sampai 6, versi gambar diam untuk langkah 2 dan seterusnya, penurunan kualitas otomatis saat fps rendah, dan bagian toko. Gambar diam pembuka di `public/images/beranda` diambil dari adegannya, jadi perlu diambil ulang jika kamera, cahaya, atau botol berubah.

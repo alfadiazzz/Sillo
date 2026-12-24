@@ -1,18 +1,22 @@
 import { Head } from '@inertiajs/react';
+import Opening from '@/components/home/opening';
 
 export default function Welcome() {
     return (
         <>
             <Head title="Decant parfum 2, 5, dan 10 ml" />
-            <div className="max-w-3xl space-y-6 py-10 md:py-24">
-                <h1 className="text-5xl leading-tight text-balance md:text-7xl">
-                    Kenali wanginya dulu, baru beli botolnya.
-                </h1>
-                <p className="max-w-xl text-lg">
-                    Decant adalah parfum asli yang dituang ke botol kecil. Toko
-                    ini masih disiapkan, jadi belum ada yang bisa dibeli.
+            <Opening />
+            {/* Sementara. Bagian toko dibangun setelah adegan selesai. */}
+            <section
+                id="koleksi"
+                tabIndex={-1}
+                className="mx-auto max-w-7xl scroll-mt-16 px-5 py-24 md:px-12 md:py-32"
+            >
+                <h2 className="text-4xl md:text-5xl">Koleksi</h2>
+                <p className="mt-4 max-w-xl text-lg">
+                    Toko ini masih disiapkan, jadi belum ada yang bisa dibeli.
                 </p>
-            </div>
+            </section>
         </>
     );
 }

@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import type { PropsWithChildren } from 'react';
 import AccountLinks from '@/components/account-links';
 import Logo from '@/components/logo';
+import { iconUrl } from '@/components/home/brand';
 import { watchHome } from '@/components/home/magnet';
 import type { Tone } from '@/components/home/magnet';
 import Closing from '@/components/home/shop/closing';
@@ -19,7 +20,17 @@ const TONES: Record<Tone, string> = {
 export default function HomeLayout({ children }: PropsWithChildren) {
     const [tone, setTone] = useState<Tone>('gelap');
 
-    useEffect(() => watchHome(setTone), []);
+    // Kata Sillo raksasa sedang tampil, jadi header cukup memakai logo dua botol.
+    const [bigWord, setBigWord] = useState(true);
+
+    useEffect(
+        () =>
+            watchHome((nextTone, nextBigWord) => {
+                setTone(nextTone);
+                setBigWord(nextBigWord);
+            }),
+        [],
+    );
 
     return (
         <div className="flex min-h-svh flex-col">
@@ -33,10 +44,21 @@ export default function HomeLayout({ children }: PropsWithChildren) {
                 className={`fixed inset-x-0 top-0 z-40 transition-[color,background-color,opacity] ${TONES[tone]}`}
             >
                 <div className="mx-auto flex w-full max-w-[100rem] items-center justify-between px-5 py-3 md:px-12 md:py-5">
-                    <Link href={home()} aria-label="Sillo, ke beranda">
+                    <Link
+                        href={home()}
+                        aria-label="Sillo, ke beranda"
+                        className="relative"
+                    >
                         <Logo
                             on={tone === 'gelap' ? 'dark' : 'light'}
-                            className="w-20 md:w-28"
+                            className={`w-20 origin-left transition duration-500 md:w-28 ${bigWord ? 'scale-x-50 opacity-0' : ''}`}
+                        />
+                        <img
+                            src={iconUrl}
+                            alt=""
+                            width={232}
+                            height={300}
+                            className={`absolute top-1/2 left-0 h-9 w-auto -translate-y-1/2 transition duration-500 md:h-11 ${bigWord ? '' : 'translate-x-4 scale-75 opacity-0'}`}
                         />
                     </Link>
                     <nav

@@ -1,6 +1,8 @@
 /** Warna header mengikuti bagian yang ada di belakangnya. `larut` = tinta sedang menutup. */
 export type Tone = 'krem' | 'rak' | 'gelap' | 'larut';
 
+/** Kata Sillo raksasa di pembuka memudar di sekitar titik ini, dalam tinggi layar (lihat film.ts). */
+const WORD_SCREENS = 0.62;
 /** Jarak gulir adegan penutup, dalam tinggi layar. Sama dengan pengganjal di closing.tsx. */
 const CLOSING_SCREENS = 1.5;
 /** Gulir dianggap berhenti setelah diam selama ini. */
@@ -36,7 +38,9 @@ export function pullTarget(
 }
 
 /** Membesarkan latar bagian yang masuk, mewarnai header, dan menarik gulir ke tepi bagian. */
-export function watchHome(onTone: (tone: Tone) => void): () => void {
+export function watchHome(
+    onTone: (tone: Tone, bigWord: boolean) => void,
+): () => void {
     const panels = [...document.querySelectorAll<HTMLElement>('[data-latar]')];
     const closing = document.getElementById('penutup');
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -54,6 +58,7 @@ export function watchHome(onTone: (tone: Tone) => void): () => void {
         const tops = panels.map((panel) => panel.getBoundingClientRect().top);
         const end = closing && !calm.matches ? closingProgress(closing) : 0;
         let tone = 'gelap' as Tone;
+        let bigWord = window.scrollY < height * WORD_SCREENS;
 
         panels.forEach((panel, index) => {
             panel.style.setProperty(
@@ -74,11 +79,12 @@ export function watchHome(onTone: (tone: Tone) => void): () => void {
                 closing.getBoundingClientRect().top <= 36)
         ) {
             tone = 'gelap';
+            bigWord = true;
         } else if (end > 0.02) {
             tone = 'larut';
         }
 
-        onTone(tone);
+        onTone(tone, bigWord);
     };
 
     const release = () => {

@@ -2,7 +2,7 @@ import { Link } from '@inertiajs/react';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { DISCLAIMER, LINKS } from '@/components/shop-footer';
 import { button } from '@/components/shop/ui';
-import logo from '../../../../../docs/brand/svg/sillo-logo-untuk-latar-gelap.svg';
+import { bigWordUrl } from '../brand';
 import { createInk } from '../ink';
 import { closingProgress } from '../magnet';
 import { chooseMode, SceneBoundary, Still } from '../opening';
@@ -157,15 +157,13 @@ export default function Closing() {
                                 Pilih parfum
                             </a>
                         </div>
-                        <div className="relative mx-auto mt-auto aspect-[212/59] w-full max-w-[140svh] shrink-0 overflow-hidden [@media(max-height:30rem)]:max-w-[90svh]">
-                            <img
-                                src={logo}
-                                alt=""
-                                width={243}
-                                height={91}
-                                className="absolute top-[-27.1%] left-[-7.4%] w-[114.62%] max-w-none"
-                            />
-                        </div>
+                        <img
+                            src={bigWordUrl}
+                            alt=""
+                            width={215}
+                            height={62}
+                            className="mx-auto mt-auto h-auto w-full max-w-[140svh] shrink-0 [@media(max-height:30rem)]:max-w-[90svh]"
+                        />
                         <div className="mt-4 flex flex-col gap-x-16 lg:absolute lg:top-32 lg:right-12 lg:mt-0 lg:flex-row">
                             <nav aria-label="Bantuan">
                                 <ul className="grid grid-cols-2 gap-x-6 sm:grid-cols-4 lg:grid-cols-1">

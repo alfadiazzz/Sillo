@@ -40,7 +40,7 @@ export default function WindowLight({
     position = [-6.5, 6.6, 7.5],
     aim = [0.6, 1.1, -1.4],
     angle = 0.42,
-    depth = [0.5, 500],
+    depth = [4, 40],
 }: {
     lightRef?: RefObject<SpotLight | null>;
     shadowSize: number;

@@ -24,6 +24,10 @@ export function button(
 export const textLink =
     'inline-flex min-h-11 cursor-pointer items-center font-medium underline underline-offset-4 hover:decoration-2 disabled:cursor-default disabled:opacity-60';
 
+/** Tautan di tengah kalimat. Bidang sentuhnya dilebarkan tanpa mengubah jarak baris. */
+export const inlineLink =
+    '-my-2.5 cursor-pointer py-2.5 font-medium text-foreground underline underline-offset-4 hover:decoration-2';
+
 export const pageTitle =
     'text-[2.5rem] leading-[1.05] text-balance md:text-[4rem]';
 

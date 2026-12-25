@@ -1,6 +1,6 @@
 import { Form, Head, Link, usePage } from '@inertiajs/react';
 import Field from '@/components/field';
-import { button, Notice, pageTitle, textLink } from '@/components/shop/ui';
+import { button, inlineLink, Notice, pageTitle } from '@/components/shop/ui';
 import { Input } from '@/components/ui/input';
 import { SHOP_CONTAINER } from '@/layouts/store-layout';
 import { dashboard } from '@/routes';
@@ -75,10 +75,7 @@ export default function TrackPage() {
                 </Form>
                 <p className="mt-4 text-muted-foreground">
                     {auth.user ? 'Pesanan dari akunmu: ' : 'Punya akun? '}
-                    <Link
-                        href={dashboard()}
-                        className={`${textLink} text-foreground`}
-                    >
+                    <Link href={dashboard()} className={inlineLink}>
                         Lihat riwayat pesanan
                     </Link>
                 </p>

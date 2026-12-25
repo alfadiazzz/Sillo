@@ -8,6 +8,7 @@ import type { Destination } from '@/components/shop/destination-picker';
 import {
     button,
     Columns,
+    inlineLink,
     MoneySummary,
     Notice,
     pageTitle,
@@ -34,7 +35,7 @@ type Shipping =
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
     return (
-        <section className="mt-10 first:mt-0 md:mt-14 md:first:mt-0">
+        <section className="mt-10 nth-2:mt-0 md:mt-14 md:nth-2:mt-0">
             <h2 className={sectionTitle}>{title}</h2>
             <div className="mt-4 space-y-4.5 md:mt-5">{children}</div>
         </section>
@@ -188,7 +189,7 @@ export default function CheckoutPage({
         event.preventDefault();
         form.transform((data) => ({ ...data, total: money.total }));
         form.post(store.url(), {
-            preserveScroll: true,
+            preserveScroll: 'errors',
             onError: () =>
                 top.current?.scrollIntoView({
                     behavior: 'smooth',
@@ -313,10 +314,7 @@ export default function CheckoutPage({
                         {!auth.user && (
                             <p className="text-muted-foreground">
                                 Sudah punya akun?{' '}
-                                <Link
-                                    href={login()}
-                                    className={`${textLink} text-foreground`}
-                                >
+                                <Link href={login()} className={inlineLink}>
                                     Masuk
                                 </Link>{' '}
                                 untuk memakai alamat tersimpan.

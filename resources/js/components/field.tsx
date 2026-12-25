@@ -34,7 +34,9 @@ export default function Field({
 
     return (
         <div className={cn('space-y-2', className)}>
-            <Label htmlFor={id}>{label}</Label>
+            <Label htmlFor={id} className="text-base">
+                {label}
+            </Label>
             {children({
                 id,
                 'aria-invalid': error ? true : undefined,

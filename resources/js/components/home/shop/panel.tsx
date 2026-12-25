@@ -8,8 +8,8 @@ const SURFACE = {
 } as const;
 
 /**
- * Bagian beranda setinggi layar. Latarnya membesar sampai penuh saat bagian
- * ini masuk, dan gulir tertarik ke tepinya (lihat ../magnet.ts).
+ * Bagian beranda setinggi layar. Latarnya tumbuh ke atas sampai penuh saat
+ * bagian ini masuk, dan gulir tertarik ke tepinya (lihat ../magnet.ts).
  */
 export default function Panel({
     surface = 'krem',
@@ -18,7 +18,7 @@ export default function Panel({
     ...props
 }: ComponentProps<'section'> & { surface?: keyof typeof SURFACE }) {
     return (
-        <section data-latar={surface} className="latar outline-none" {...props}>
+        <section data-latar={surface} className="outline-none" {...props}>
             <div
                 className={cn(
                     'latar-isi relative flex min-h-svh flex-col justify-center',

@@ -5,6 +5,8 @@ export type Tone = 'krem' | 'rak' | 'gelap' | 'larut';
 const WORD_SCREENS = 0.62;
 /** Jarak gulir adegan penutup, dalam tinggi layar. Sama dengan pengganjal di closing.tsx. */
 const CLOSING_SCREENS = 1.5;
+/** Seberapa jauh latar bagian yang masuk mendahului gulir. Di bawah 1 supaya tidak pernah melewati atas layar. */
+const RISE = 0.7;
 /** Gulir dianggap berhenti setelah diam selama ini. */
 const IDLE = 110;
 /** Bagian perjalanan yang harus dilewati sebelum halaman ditarik ke depan. */
@@ -61,13 +63,16 @@ export function watchHome(
         let bigWord = window.scrollY < height * WORD_SCREENS;
 
         panels.forEach((panel, index) => {
-            panel.style.setProperty(
-                '--masuk',
-                calm.matches ? '1' : clamp(1 - tops[index] / height).toFixed(4),
-            );
+            const top = tops[index];
+            const rise =
+                calm.matches || top <= 0 || top >= height
+                    ? 0
+                    : RISE * (1 - top / height) * top;
+
+            panel.style.setProperty('--naik', rise.toFixed(1));
 
             // Titik tengah header.
-            if (tops[index] <= 36) {
+            if (top - rise <= 36) {
                 tone = panel.dataset.latar as Tone;
             }
         });

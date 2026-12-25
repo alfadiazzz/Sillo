@@ -111,25 +111,12 @@
     }
 }
 
-/* Bagian beranda. --masuk 0 sampai 1 diisi components/home/magnet.ts, --dari = warna bagian sebelumnya. */
-.latar {
-    --dari: var(--background);
-    overflow: clip;
-    background: var(--dari);
-}
-
-[data-latar='gelap'] + .latar {
-    --dari: #232b26;
-}
-
-[data-latar='rak'] + .latar {
-    --dari: var(--muted);
-}
-
+/*
+ * Bagian beranda. --naik diisi components/home/magnet.ts: latarnya tumbuh ke atas
+ * menutupi bagian sebelumnya, dengan sisi kiri dan kanan selalu penuh.
+ */
 .latar-isi {
-    scale: calc(0.84 + 0.16 * var(--masuk, 1));
-    transform-origin: top;
-    border-radius: calc((1 - var(--masuk, 1)) * 4rem);
+    translate: 0 calc(var(--naik, 0) * -1px);
     overflow: clip;
 }
 

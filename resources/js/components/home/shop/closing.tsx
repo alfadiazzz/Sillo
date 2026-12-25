@@ -13,8 +13,8 @@ const SLOW_FRAME = 45;
 const SLOW_LIMIT = 15;
 
 /**
- * Penutup sekaligus footer beranda. Panggungnya menempel di layar, dan bagian
- * sebelumnya hilang di balik tinta sebelum adegannya terbuka.
+ * Penutup sekaligus footer beranda. Panggungnya menempel di layar di belakang
+ * ajakan (invitation.tsx), lalu terbuka saat tintanya larut.
  */
 export default function Closing() {
     const root = useRef<HTMLElement>(null);
@@ -30,6 +30,7 @@ export default function Closing() {
         const footer = root.current!;
         const scene = stage.current!;
         const canvas = curtain.current!;
+        const invitation = document.getElementById('ajakan')!;
 
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
             return;
@@ -64,15 +65,19 @@ export default function Closing() {
             } else {
                 canvas.style.backgroundColor = 'var(--foreground)';
                 canvas.style.opacity = String(
-                    1 - Math.min(1, Math.abs(now - 0.5) * 2.4),
+                    1 - Math.min(1, Math.max(0, now - 0.25) * 2),
                 );
             }
 
-            // Adegannya baru ditampilkan saat tinta sudah menutup seluruh layar.
-            scene.style.opacity = now > 0.49 ? '1' : '0';
+            // Ajakannya menumpang di atas tinta, dan baru memudar saat adegannya mulai terbuka.
+            const text = Math.min(1, Math.max(0, (0.58 - now) / 0.18));
+            invitation.style.backgroundColor = now > 0 ? 'transparent' : '';
+            invitation.style.opacity = String(text);
+            invitation.style.visibility = text > 0 ? '' : 'hidden';
+            scene.style.opacity = now > 0 ? '1' : '0';
             scene.style.pointerEvents = now > 0.8 ? 'auto' : 'none';
             scene.style.setProperty('--buka', now.toFixed(4));
-            setVisible(now > 0.3);
+            setVisible(now > 0.1);
             draw.current?.();
             before = now === target ? 0 : time;
             frame = before ? requestAnimationFrame(paint) : 0;
@@ -108,7 +113,7 @@ export default function Closing() {
         <footer
             ref={root}
             id="penutup"
-            className="pointer-events-none relative z-10 text-[#f4efe6] motion-safe:-mt-[250svh]"
+            className="pointer-events-none relative z-10 text-[#f4efe6] motion-safe:-mt-[300svh]"
         >
             <div className="sticky top-0 h-svh min-h-[38rem] overflow-hidden">
                 <div
@@ -184,7 +189,7 @@ export default function Closing() {
                     className="pointer-events-none absolute inset-0 size-full motion-reduce:hidden"
                 />
             </div>
-            <div className="h-[150svh] motion-reduce:hidden" />
+            <div className="h-[200svh] motion-reduce:hidden" />
         </footer>
     );
 }

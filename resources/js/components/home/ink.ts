@@ -1,7 +1,7 @@
 const VERTEX = `attribute vec2 at; varying vec2 uv;
 void main() { uv = at * 0.5 + 0.5; gl_Position = vec4(at, 0.0, 1.0); }`;
 
-/** Tinta tumbuh dari bawah sampai menutup layar, lalu larut mulai dari tengah. */
+/** Tinta sewarna layar ajakan. Awalnya menutup penuh, lalu larut mulai dari tengah. */
 const FRAGMENT = `precision highp float;
 varying vec2 uv; uniform float progress; uniform float aspect;
 float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
@@ -16,11 +16,9 @@ float cloud(vec2 p) {
 }
 void main() {
     vec2 p = vec2(uv.x * aspect, uv.y);
-    float grow = smoothstep(0.0, 0.48, progress) * 1.3;
-    float melt = smoothstep(0.5, 1.0, progress) * 1.3;
-    float rise = cloud(p * 3.2) * 0.55 + uv.y * 0.45;
+    float melt = smoothstep(0.25, 1.0, progress) * 1.3;
     float reach = cloud(p * 3.6 + 40.0) * 0.6 + clamp(length((uv - 0.5) * vec2(1.0, 0.85)) * 1.45, 0.0, 1.0) * 0.4;
-    float ink = smoothstep(rise, rise + 0.16, grow) * (1.0 - smoothstep(reach, reach + 0.16, melt));
+    float ink = 1.0 - smoothstep(reach, reach + 0.16, melt);
     gl_FragColor = vec4(vec3(0.078, 0.125, 0.11) * ink, ink);
 }`;
 

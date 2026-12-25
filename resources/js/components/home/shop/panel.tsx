@@ -14,20 +14,27 @@ const SURFACE = {
 export default function Panel({
     surface = 'krem',
     sticky = false,
+    contentId,
     className,
     children,
     ...props
 }: ComponentProps<'section'> & {
     surface?: keyof typeof SURFACE;
+    /** Diam di layar, di atas adegan penutup. */
     sticky?: boolean;
+    contentId?: string;
 }) {
     return (
         <section
             data-latar={surface}
-            className={cn('outline-none', sticky && 'top-0 motion-safe:sticky')}
+            className={cn(
+                'outline-none',
+                sticky && 'pointer-events-none top-0 z-20 motion-safe:sticky',
+            )}
             {...props}
         >
             <div
+                id={contentId}
                 className={cn(
                     'latar-isi relative flex min-h-svh flex-col justify-center',
                     SURFACE[surface],

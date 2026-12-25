@@ -100,7 +100,7 @@ function World({
     );
 
     useFrame(({ camera, size }) => {
-        const t = MathUtils.smoothstep(progress.current, 0.35, 1);
+        const t = MathUtils.smoothstep(progress.current, 0.25, 1);
         const wide = size.width / size.height;
         // Kamera turun dan berputar sedikit selama tintanya membuka.
         const distance =

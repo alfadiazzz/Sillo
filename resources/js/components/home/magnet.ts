@@ -4,13 +4,15 @@ export type Tone = 'krem' | 'rak' | 'gelap';
 /** Kata Sillo raksasa di pembuka memudar di sekitar titik ini, dalam tinggi layar (lihat film.ts). */
 const WORD_SCREENS = 0.62;
 /** Jarak gulir adegan penutup, dalam tinggi layar. Sama dengan pengganjal di closing.tsx. */
-const CLOSING_SCREENS = 1.5;
+const CLOSING_SCREENS = 2;
 /** Seberapa jauh latar bagian yang masuk mendahului gulir. Di bawah 1 supaya tidak pernah melewati atas layar. */
 const RISE = 0.7;
 /** Gulir dianggap berhenti setelah diam selama ini. */
 const IDLE = 110;
 /** Bagian perjalanan yang harus dilewati sebelum halaman ditarik ke depan. */
-const PULL = 0.08;
+const PULL: number = 0.08;
+/** Penutup butuh gulir lebih jauh, supaya ajakan sebelumnya sempat terbaca. */
+const CLOSING_PULL = 0.3;
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 const ease = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2);
@@ -25,7 +27,7 @@ export const closingProgress = (closing: HTMLElement) =>
 /** Titik henti yang menarik halaman, atau null kalau tidak sedang di antara dua bagian. */
 export function pullTarget(
     y: number,
-    gaps: readonly (readonly [from: number, to: number])[],
+    gaps: readonly (readonly [from: number, to: number, pull: number])[],
     down: boolean,
 ): number | null {
     const gap = gaps.find(([from, to]) => y > from + 1 && y < to - 1);
@@ -36,7 +38,7 @@ export function pullTarget(
 
     const travelled = (y - gap[0]) / (gap[1] - gap[0]);
 
-    return travelled > (down ? PULL : 1 - PULL) ? gap[1] : gap[0];
+    return travelled > (down ? gap[2] : 1 - PULL) ? gap[1] : gap[0];
 }
 
 /** Membesarkan latar bagian yang masuk, mewarnai header, dan menarik gulir ke tepi bagian. */
@@ -78,7 +80,7 @@ export function watchHome(
         });
 
         if (
-            end > 0.36 ||
+            end > 0.5 ||
             (calm.matches &&
                 closing &&
                 closing.getBoundingClientRect().top <= 36)
@@ -105,13 +107,14 @@ export function watchHome(
         const gaps = panels.slice(1).map((panel) => {
             const top = panel.getBoundingClientRect().top + from;
 
-            return [top - height, top] as const;
+            return [top - height, top, PULL] as const;
         });
 
         if (closing) {
             gaps.push([
                 closing.getBoundingClientRect().top + from,
                 document.documentElement.scrollHeight - height,
+                CLOSING_PULL,
             ]);
         }
 

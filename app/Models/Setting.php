@@ -24,12 +24,38 @@ class Setting extends Model
         return ['value' => 'json'];
     }
 
+    private const DEFAULTS = [
+        'shrinkage' => 3,
+        'packaging_cost' => 3000,
+        'weights' => ['20' => null, '50' => null, '100' => null, 'box' => null],
+        'origin' => null,
+        'couriers' => [],
+        'blocked_provinces' => [],
+        // Persen disimpan per sepuluh ribu, jadi 0,7% sama dengan 70.
+        'payment_fees' => ['qris' => 70, 'gopay' => 200, 'transfer' => 4000],
+        'contact' => ['email' => null, 'whatsapp' => null],
+        'usage_estimates' => [],
+        'pack_discount' => 0,
+        'sales_closed' => false,
+        'has_example_values' => false,
+    ];
+
+    public static function read(string $key): mixed
+    {
+        return static::query()->find($key)->value ?? self::DEFAULTS[$key];
+    }
+
+    public static function put(string $key, mixed $value): void
+    {
+        static::query()->updateOrCreate(['key' => $key], ['value' => $value]);
+    }
+
     /**
      * Volume yang hilang saat menuang satu decant, dalam persepuluh ml.
      */
     public static function shrinkage(): int
     {
-        return (int) (static::query()->find('shrinkage')->value ?? 3);
+        return (int) self::read('shrinkage');
     }
 
     /**
@@ -39,6 +65,11 @@ class Setting extends Model
      */
     public static function usageEstimates(): array
     {
-        return (array) (static::query()->find('usage_estimates')->value ?? []);
+        return (array) self::read('usage_estimates');
+    }
+
+    public static function salesClosed(): bool
+    {
+        return (bool) self::read('sales_closed');
     }
 }

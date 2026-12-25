@@ -56,6 +56,10 @@ export type PerfumeDetail = {
     official_video_url: string | null;
     notes_source_url: string | null;
     is_visible: boolean;
+    scene_color: string | null;
+    scene_ingredients: string[] | null;
     prices: Record<string, number>;
     tags: number[];
 };
+
+export type IngredientOption = { value: string; label: string };

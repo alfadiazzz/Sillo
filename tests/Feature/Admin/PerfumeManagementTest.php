@@ -100,6 +100,21 @@ class PerfumeManagementTest extends TestCase
             ->assertSessionHasNoErrors();
     }
 
+    public function test_scene_details_are_saved_and_checked(): void
+    {
+        $this->post(route('admin.perfumes.store'), $this->data([
+            'scene_color' => '#8A3B12',
+            'scene_ingredients' => ['bergamot', 'kayu-manis'],
+        ]))->assertSessionHasNoErrors();
+
+        $perfume = Perfume::sole();
+        $this->assertSame(['#8a3b12', ['bergamot', 'kayu-manis']], [$perfume->scene_color, $perfume->scene_ingredients]);
+
+        $this->post(route('admin.perfumes.store'), $this->data(['scene_color' => 'merah']))->assertSessionHasErrors('scene_color');
+        $this->post(route('admin.perfumes.store'), $this->data(['scene_ingredients' => ['vanila']]))
+            ->assertSessionHasErrors('scene_ingredients.0');
+    }
+
     public function test_the_list_shows_availability_per_size(): void
     {
         $perfume = Perfume::factory()->create();

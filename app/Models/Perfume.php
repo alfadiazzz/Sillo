@@ -17,11 +17,18 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string $brand
  * @property Gender $gender
  * @property bool $is_visible
+ * @property string|null $scene_color warna cairan di beranda, hanya parfum yang mengisinya yang tampil di adegan
+ * @property list<string>|null $scene_ingredients nilai SceneIngredient
+ * @property string|null $top_notes
+ * @property string|null $middle_notes
+ * @property string|null $base_notes
+ * @property string|null $tagline
+ * @property string|null $impression
  */
 #[Fillable([
     'name', 'slug', 'brand', 'tagline', 'gender', 'concentration', 'release_year', 'top_notes',
     'middle_notes', 'base_notes', 'impression', 'best_for', 'longevity', 'official_video_url',
-    'notes_source_url', 'is_visible',
+    'notes_source_url', 'is_visible', 'scene_color', 'scene_ingredients',
 ])]
 class Perfume extends Model
 {
@@ -34,6 +41,7 @@ class Perfume extends Model
         return [
             'gender' => Gender::class,
             'is_visible' => 'boolean',
+            'scene_ingredients' => 'array',
         ];
     }
 

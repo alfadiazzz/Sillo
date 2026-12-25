@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Enums\SceneIngredient;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\PerfumeRequest;
 use App\Http\Resources\Admin\BottleSummary;
@@ -43,7 +44,10 @@ class PerfumeController extends Controller
 
     public function create(): Response
     {
-        return Inertia::render('admin/perfumes/create', ['tags' => $this->tags()]);
+        return Inertia::render('admin/perfumes/create', [
+            'tags' => $this->tags(),
+            'ingredients' => SceneIngredient::options(),
+        ]);
     }
 
     public function store(PerfumeRequest $request): RedirectResponse
@@ -69,7 +73,7 @@ class PerfumeController extends Controller
                 ...$perfume->only([
                     'id', 'name', 'slug', 'brand', 'tagline', 'gender', 'concentration', 'release_year',
                     'top_notes', 'middle_notes', 'base_notes', 'impression', 'best_for', 'longevity',
-                    'official_video_url', 'notes_source_url', 'is_visible',
+                    'official_video_url', 'notes_source_url', 'is_visible', 'scene_color', 'scene_ingredients',
                 ]),
                 'prices' => (object) $perfume->prices->pluck('price', 'size')->all(),
                 'tags' => $perfume->tags->modelKeys(),
@@ -78,6 +82,7 @@ class PerfumeController extends Controller
             'bottles' => $perfume->bottles->map(BottleSummary::make(...)),
             'available' => $stock->availability([$perfume->id])[$perfume->id],
             'tags' => $this->tags(),
+            'ingredients' => SceneIngredient::options(),
         ]);
     }
 

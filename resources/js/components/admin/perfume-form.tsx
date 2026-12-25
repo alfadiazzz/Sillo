@@ -6,7 +6,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { formatMl, SIZES } from '@/lib/format';
-import type { PerfumeDetail, Tag } from '@/types';
+import type { IngredientOption, PerfumeDetail, Tag } from '@/types';
 
 const TAG_TYPES = [
     { type: 'aroma', label: 'Aroma' },
@@ -26,7 +26,8 @@ type TextKey =
     | 'best_for'
     | 'longevity'
     | 'official_video_url'
-    | 'notes_source_url';
+    | 'notes_source_url'
+    | 'scene_color';
 
 type FormData = Record<TextKey, string> & {
     gender: string;
@@ -34,6 +35,7 @@ type FormData = Record<TextKey, string> & {
     is_visible: boolean;
     prices: Record<string, string>;
     tags: number[];
+    scene_ingredients: string[];
 };
 
 function initialData(perfume?: PerfumeDetail): FormData {
@@ -60,16 +62,20 @@ function initialData(perfume?: PerfumeDetail): FormData {
             ]),
         ),
         tags: perfume?.tags ?? [],
+        scene_color: perfume?.scene_color ?? '',
+        scene_ingredients: perfume?.scene_ingredients ?? [],
     };
 }
 
 export default function PerfumeForm({
     perfume,
     tags,
+    ingredients,
     action,
 }: {
     perfume?: PerfumeDetail;
     tags: Tag[];
+    ingredients: IngredientOption[];
     action: { url: string; method: 'post' | 'put' };
 }) {
     const form = useForm<FormData>(initialData(perfume));
@@ -265,6 +271,54 @@ export default function PerfumeForm({
                     );
                 })}
                 <InputError message={errors.tags} />
+            </section>
+
+            <section className="space-y-6">
+                <h2 className="text-2xl">Adegan beranda</h2>
+                <p className="text-muted-foreground">
+                    Beranda menampilkan sampai tiga parfum yang warnanya diisi
+                    di sini, tampil di toko, dan stoknya ada.
+                </p>
+                <div className="grid gap-6 sm:grid-cols-3">
+                    {text(
+                        'scene_color',
+                        'Warna cairan',
+                        'Contoh: #c6a15b. Kosongkan jika tidak ditampilkan.',
+                        { placeholder: '#c6a15b', maxLength: 7 },
+                    )}
+                </div>
+                <fieldset>
+                    <legend className="mb-1 text-sm font-medium">
+                        Bahan yang melayang di sekitar botol
+                    </legend>
+                    <p className="text-sm text-muted-foreground">
+                        Pilih yang memang ada di notes parfumnya. Bahan lain
+                        belum punya model 3D.
+                    </p>
+                    <div className="flex flex-wrap gap-x-6">
+                        {ingredients.map(({ value, label }) => (
+                            <CheckboxRow
+                                key={value}
+                                id={`bahan-${value}`}
+                                label={label}
+                                checked={form.data.scene_ingredients.includes(
+                                    value,
+                                )}
+                                onChange={(checked) =>
+                                    form.setData((data) => ({
+                                        ...data,
+                                        scene_ingredients: checked
+                                            ? [...data.scene_ingredients, value]
+                                            : data.scene_ingredients.filter(
+                                                  (item) => item !== value,
+                                              ),
+                                    }))
+                                }
+                            />
+                        ))}
+                    </div>
+                    <InputError message={errors.scene_ingredients} />
+                </fieldset>
             </section>
 
             <div className="space-y-4 border-t pt-6">

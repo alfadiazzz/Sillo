@@ -1,0 +1,18 @@
+import Logo from '@/components/logo';
+
+export default function ShopFooter() {
+    return (
+        <footer className="bg-foreground text-[#ede6d6]">
+            <div className="mx-auto grid w-full max-w-7xl gap-6 px-5 py-12 md:grid-cols-2 md:px-12">
+                <div className="space-y-4">
+                    <Logo on="dark" className="w-28" />
+                    <p>Decant parfum 2, 5, dan 10 ml dari koleksi pribadi.</p>
+                </div>
+                <p className="max-w-md text-sm text-[#c9c6b9] md:justify-self-end">
+                    Sillo menuang ulang parfum dari botol milik sendiri dan
+                    tidak berafiliasi dengan merek yang dijual.
+                </p>
+            </div>
+        </footer>
+    );
+}

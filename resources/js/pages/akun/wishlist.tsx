@@ -30,6 +30,7 @@ export default function Wishlist({
             ) : (
                 <>
                     <h1 className={pageTitle}>Wishlist</h1>
+                    <h2 className="sr-only">Parfum yang disimpan</h2>
                     <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 md:mt-9 md:grid-cols-3 md:gap-x-6 md:gap-y-10">
                         {perfumes.map((perfume) => (
                             <li key={perfume.id}>

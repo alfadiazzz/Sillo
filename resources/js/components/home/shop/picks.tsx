@@ -62,7 +62,7 @@ export default function Picks({ picks }: { picks: Pick[] }) {
                                     <h3 className="text-2xl leading-snug md:text-3xl">
                                         <Link
                                             href={perfumePage(perfume.slug)}
-                                            className="underline-offset-4 group-hover:underline after:absolute after:inset-0"
+                                            className="inline-block py-0.5 underline-offset-4 group-hover:underline after:absolute after:inset-0"
                                         >
                                             {perfume.name}
                                         </Link>

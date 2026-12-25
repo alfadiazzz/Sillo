@@ -355,6 +355,7 @@ export default function CatalogPage({
                             aria-busy={loading}
                             className={`transition-opacity ${loading ? 'opacity-60' : ''}`}
                         >
+                            <h2 className="sr-only">Daftar parfum</h2>
                             {perfumes.length > 0 ? (
                                 <ul className="mt-7 grid grid-cols-2 gap-x-4 gap-y-9 md:grid-cols-3 md:gap-x-6 md:gap-y-14 lg:mt-8">
                                     {perfumes.map((perfume) => (

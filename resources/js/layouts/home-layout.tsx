@@ -43,18 +43,18 @@ export default function HomeLayout({ children }: PropsWithChildren) {
                     </Link>
                     <nav
                         aria-label="Utama"
-                        className="flex items-center gap-5 md:gap-8"
+                        className="flex items-center gap-3.5 text-[0.9375rem] md:gap-8 md:text-base"
                     >
                         <Link
                             href={catalog()}
-                            className="hidden min-h-11 items-center underline-offset-4 hover:underline md:flex"
+                            className="flex min-h-11 items-center underline-offset-4 hover:underline"
                         >
                             Koleksi
                         </Link>
                         <AccountLinks />
                         <a
                             href="#koleksi"
-                            className="flex min-h-11 items-center rounded-md bg-emas px-4 font-medium text-foreground hover:bg-[#d4b170] md:px-5"
+                            className="hidden min-h-11 items-center rounded-md bg-emas px-5 font-medium text-foreground hover:bg-[#d4b170] md:flex"
                         >
                             Pilih parfum
                         </a>

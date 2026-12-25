@@ -114,7 +114,7 @@ export default function Orders({
                             <p className="text-muted-foreground">
                                 <Link
                                     href={show(order.number)}
-                                    className="underline-offset-4 hover:underline"
+                                    className="inline-block py-0.5 underline-offset-4 hover:underline"
                                 >
                                     {order.number}
                                 </Link>

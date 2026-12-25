@@ -1,9 +1,9 @@
 import { Form } from '@inertiajs/react';
 import { useRef } from 'react';
 import ProfileController from '@/actions/App/Http/Controllers/Settings/ProfileController';
-import Heading from '@/components/heading';
 import InputError from '@/components/input-error';
 import PasswordInput from '@/components/password-input';
+import { sectionTitle, textLink } from '@/components/shop/ui';
 import { Button } from '@/components/ui/button';
 import {
     Dialog,
@@ -20,34 +20,27 @@ export default function DeleteUser() {
     const passwordInput = useRef<HTMLInputElement>(null);
 
     return (
-        <div className="space-y-6">
-            <Heading
-                variant="small"
-                title="Hapus akun"
-                description="Hapus akunmu beserta datanya"
-            />
-            <div className="space-y-4 border-t pt-4">
-                <div className="space-y-0.5">
-                    <p className="font-medium">Perhatian</p>
-                    <p className="text-sm">
-                        Akun yang sudah dihapus tidak bisa dikembalikan.
-                    </p>
-                </div>
-
+        <div className="mt-12">
+            <h2 className={sectionTitle}>Hapus akun</h2>
+            <p className="mt-2.5 mb-1">
+                Alamat, wishlist, dan data loginmu dihapus. Catatan pesanan
+                tetap disimpan untuk pembukuan.
+            </p>
+            <div>
                 <Dialog>
                     <DialogTrigger asChild>
-                        <Button
-                            variant="destructive"
-                            data-test="delete-user-button"
+                        <button
+                            type="button"
+                            className={`${textLink} text-destructive`}
                         >
-                            Hapus akun
-                        </Button>
+                            Hapus akunku
+                        </button>
                     </DialogTrigger>
                     <DialogContent>
                         <DialogTitle>Yakin mau menghapus akunmu?</DialogTitle>
                         <DialogDescription>
-                            Datamu akan dihapus selamanya. Isi kata sandimu
-                            untuk melanjutkan.
+                            Akun yang sudah dihapus tidak bisa dikembalikan.
+                            Tulis kata sandimu untuk melanjutkan.
                         </DialogDescription>
 
                         <Form

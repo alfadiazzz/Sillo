@@ -9,11 +9,12 @@ import PerfumeCard from '@/components/shop/perfume-card';
 import { button, Stepper, textLink } from '@/components/shop/ui';
 import VolumeGauge from '@/components/volume-gauge';
 import { SHOP_CONTAINER } from '@/layouts/store-layout';
-import { formatMl, formatRupiah } from '@/lib/format';
+import { formatDate, formatMl, formatRupiah } from '@/lib/format';
 import { srcSet } from '@/lib/shop';
 import type { PerfumeCardData, Photo } from '@/lib/shop';
 import { catalog } from '@/routes';
 import { show as showCart, store as addToCart } from '@/routes/cart';
+import { destroy as unsave, store as save } from '@/routes/wishlist';
 
 /** Volume dalam persepuluh ml. */
 type Size = { size: number; price: number; available: number };
@@ -40,6 +41,19 @@ type Perfume = {
     } | null;
     photos: Photo[];
     video: BrandVideoData | null;
+};
+
+type Reviews = {
+    count: number;
+    average: number | null;
+    items: {
+        id: number;
+        name: string;
+        rating: number;
+        body: string;
+        sizes: number[];
+        boughtAt: string;
+    }[];
 };
 
 const list = new Intl.ListFormat('id-ID', { type: 'conjunction' });
@@ -179,7 +193,7 @@ function SizePicker({
             <p aria-live="polite" className="mt-3.5 max-w-104 text-[#d9d5c7]">
                 {current
                     ? `Stoknya cukup untuk ${current.available} decant ${formatMl(current.size)}.`
-                    : 'Isi botolnya tidak cukup lagi untuk satu decant.'}
+                    : 'Isi botolnya tidak cukup lagi untuk satu decant. Simpan parfum ini supaya mudah kamu cek lagi.'}
             </p>
             {current && salesClosed && (
                 <p className="mt-5 font-medium">
@@ -234,7 +248,40 @@ function SizePicker({
     );
 }
 
-function Hero({ perfume }: { perfume: Perfume }) {
+function WishButton({
+    id,
+    wished,
+    soldOut,
+}: {
+    id: number;
+    wished: boolean;
+    soldOut: boolean;
+}) {
+    const [busy, setBusy] = useState(false);
+
+    return (
+        <button
+            type="button"
+            disabled={busy}
+            onClick={() =>
+                router.visit(wished ? unsave(id) : save(id), {
+                    preserveScroll: true,
+                    onStart: () => setBusy(true),
+                    onFinish: () => setBusy(false),
+                })
+            }
+            className={
+                soldOut
+                    ? button('lineOnDark', 'mt-7 w-full max-w-104')
+                    : `mt-3 ${textLink}`
+            }
+        >
+            {wished ? 'Hapus dari wishlist' : 'Simpan ke wishlist'}
+        </button>
+    );
+}
+
+function Hero({ perfume, wished }: { perfume: Perfume; wished: boolean }) {
     const soldOut = perfume.sizes.every(({ available }) => available === 0);
     const [added, setAdded] = useState<Added | null>(null);
 
@@ -292,6 +339,11 @@ function Hero({ perfume }: { perfume: Perfume }) {
                         perfumeId={perfume.id}
                         sizes={perfume.sizes}
                         onAdded={setAdded}
+                    />
+                    <WishButton
+                        id={perfume.id}
+                        wished={wished}
+                        soldOut={soldOut}
                     />
                 </div>
             </div>
@@ -483,11 +535,65 @@ function Notes({ perfume }: { perfume: Perfume }) {
     );
 }
 
+function Reviews({ perfume, reviews }: { perfume: Perfume; reviews: Reviews }) {
+    return (
+        <Section muted={!perfume.video}>
+            <div className="grid gap-7 lg:grid-cols-[26rem_minmax(0,1fr)] lg:gap-24">
+                <div>
+                    <h2 className="text-[1.625rem] leading-tight md:text-[2.75rem]">
+                        Kata yang sudah membeli
+                    </h2>
+                    {reviews.average !== null && (
+                        <p className="mt-3.5 md:text-lg">
+                            {reviews.average.toLocaleString('id-ID')} dari 5,
+                            dari {reviews.count} ulasan
+                        </p>
+                    )}
+                    <p className="mt-3.5 text-muted-foreground">
+                        Hanya pembeli yang pesanannya selesai yang bisa menulis
+                        ulasan.
+                    </p>
+                </div>
+                {reviews.items.length === 0 ? (
+                    <p className="border-t py-5 md:text-lg">
+                        Belum ada ulasan untuk {perfume.name}.
+                    </p>
+                ) : (
+                    <ul>
+                        {reviews.items.map((review) => (
+                            <li key={review.id} className="border-t py-5">
+                                <div className="flex justify-between gap-4">
+                                    <p className="font-medium">{review.name}</p>
+                                    <p className="whitespace-nowrap">
+                                        {review.rating} dari 5
+                                    </p>
+                                </div>
+                                <p className="text-[0.9375rem] text-muted-foreground">
+                                    Beli{' '}
+                                    {review.sizes.map(formatMl).join(' dan ')},{' '}
+                                    {formatDate(review.boughtAt)}
+                                </p>
+                                <p className="mt-2.5 break-words whitespace-pre-line md:text-lg">
+                                    {review.body}
+                                </p>
+                            </li>
+                        ))}
+                    </ul>
+                )}
+            </div>
+        </Section>
+    );
+}
+
 export default function PerfumePage({
     perfume,
+    wished,
+    reviews,
     similar,
 }: {
     perfume: Perfume;
+    wished: boolean;
+    reviews: Reviews;
     similar: PerfumeCardData[];
 }) {
     const sizes = list.format(
@@ -502,7 +608,7 @@ export default function PerfumePage({
                     content={`Decant ${perfume.name} dari ${perfume.brand}, ${sizes} ml, dituang dari botol asli. ${perfume.tagline ?? ''}`.trim()}
                 />
             </Head>
-            <Hero key={perfume.id} perfume={perfume} />
+            <Hero key={perfume.id} perfume={perfume} wished={wished} />
             {perfume.bottles && (
                 <SourceBottle perfume={perfume} bottles={perfume.bottles} />
             )}
@@ -517,6 +623,7 @@ export default function PerfumePage({
                     />
                 </Section>
             )}
+            <Reviews perfume={perfume} reviews={reviews} />
             {similar.length > 0 && (
                 <Section>
                     <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">

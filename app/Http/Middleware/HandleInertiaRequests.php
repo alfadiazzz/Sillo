@@ -3,7 +3,9 @@
 namespace App\Http\Middleware;
 
 use App\Enums\OrderStatus;
+use App\Enums\ReviewStatus;
 use App\Models\Order;
+use App\Models\Review;
 use App\Models\Setting;
 use App\Services\Checkout\Cart;
 use App\Services\Orders\PourService;
@@ -51,6 +53,7 @@ class HandleInertiaRequests extends Middleware
             'adminCounts' => $request->routeIs('admin.*') ? fn () => [
                 'orders' => Order::query()->whereIn('status', [OrderStatus::Paid, OrderStatus::Poured, OrderStatus::NeedsRefund])->count(),
                 'pours' => PourService::waiting()->count(),
+                'reviews' => Review::query()->where('status', ReviewStatus::Waiting)->count(),
             ] : null,
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];

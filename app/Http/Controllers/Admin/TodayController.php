@@ -4,10 +4,12 @@ namespace App\Http\Controllers\Admin;
 
 use App\Enums\BottleStatus;
 use App\Enums\OrderStatus;
+use App\Enums\ReviewStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Bottle;
 use App\Models\Order;
 use App\Models\PaymentNotification;
+use App\Models\Review;
 use App\Models\Setting;
 use App\Services\Orders\PourService;
 use Inertia\Inertia;
@@ -43,6 +45,7 @@ class TodayController extends Controller
                 'since' => $paid->oldest('paid_at')->first()?->paid_at,
             ],
             'ship' => Order::query()->where('status', OrderStatus::Poured)->count(),
+            'reviews' => Review::query()->where('status', ReviewStatus::Waiting)->count(),
             'low' => Bottle::query()
                 ->where('status', BottleStatus::Active)
                 ->where('remaining', '>', 0)

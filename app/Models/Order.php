@@ -87,6 +87,27 @@ class Order extends Model
         return $this->hasMany(OrderStatusChange::class);
     }
 
+    /** @return HasMany<Review, $this> */
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(Review::class);
+    }
+
+    /**
+     * Parfum di pesanan ini yang belum diulas.
+     *
+     * @return list<array{slug: string, name: string}>
+     */
+    public function unreviewed(): array
+    {
+        $this->loadMissing(['items.perfume', 'reviews']);
+
+        return array_values($this->items->pluck('perfume')->filter()->unique('id')
+            ->whereNotIn('id', $this->reviews->pluck('perfume_id'))
+            ->map(fn (Perfume $perfume) => ['slug' => $perfume->slug, 'name' => $perfume->name])
+            ->all());
+    }
+
     /** @return HasOne<Payment, $this> */
     public function payment(): HasOne
     {

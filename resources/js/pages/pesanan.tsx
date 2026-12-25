@@ -15,6 +15,7 @@ import {
     Columns,
     MoneySummary,
     pageTitle,
+    sectionTitle,
     textLink,
 } from '@/components/shop/ui';
 import type { Money } from '@/components/shop/ui';
@@ -28,6 +29,7 @@ import {
 import { postJson, RequestFailed } from '@/lib/http';
 import { register } from '@/routes';
 import { cancel, check, complete, pay, reorder } from '@/routes/orders';
+import { create as review } from '@/routes/orders/reviews';
 
 type Status =
     | 'menunggu_bayar'
@@ -66,6 +68,7 @@ type Order = {
     };
     shipment: { courier: string; number: string } | null;
     refundedAt: string | null;
+    reviewable: { slug: string; name: string }[];
     steps: Partial<Record<Status, string>>;
 };
 
@@ -561,6 +564,33 @@ export default function OrderPage({
                     ),
                     more: (
                         <>
+                            {order.reviewable.length > 0 && (
+                                <div className={narrow}>
+                                    <h2 className={sectionTitle}>
+                                        Bagaimana wanginya?
+                                    </h2>
+                                    <ul className="mt-3 border-b">
+                                        {order.reviewable.map((perfume) => (
+                                            <li
+                                                key={perfume.slug}
+                                                className="flex items-center justify-between gap-4 border-t py-1.5"
+                                            >
+                                                {perfume.name}
+                                                <Link
+                                                    href={review({
+                                                        order: order.number,
+                                                        perfume: perfume.slug,
+                                                    })}
+                                                    aria-label={`Tulis ulasan ${perfume.name}`}
+                                                    className={textLink}
+                                                >
+                                                    Tulis ulasan
+                                                </Link>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            )}
                             {order.shipment && (
                                 <Shipment shipment={order.shipment} />
                             )}

@@ -13,6 +13,7 @@ import { index } from '@/routes/admin';
 import { show as showBottle } from '@/routes/admin/bottles';
 import { index as orders, show } from '@/routes/admin/orders';
 import { index as pours } from '@/routes/admin/pours';
+import { index as reviewIndex } from '@/routes/admin/reviews';
 import { edit as settings } from '@/routes/admin/settings';
 
 type Props = {
@@ -20,6 +21,7 @@ type Props = {
     problems: { number: string | null; problem: string }[];
     pour: { decants: number; orders: number; since: string | null };
     ship: number;
+    reviews: number;
     low: {
         id: number;
         name: string;
@@ -35,6 +37,7 @@ export default function Today({
     problems,
     pour,
     ship,
+    reviews,
     low,
     hasExampleValues,
 }: Props) {
@@ -69,6 +72,14 @@ export default function Today({
             text: 'Sudah dituang, belum ada nomor resinya.',
             action: 'Isi resi',
             href: orders(),
+            urgent: false,
+        },
+        reviews > 0 && {
+            key: 'ulasan',
+            title: `${reviews} ulasan menunggu`,
+            text: 'Tampil di toko setelah kamu periksa.',
+            action: 'Periksa',
+            href: reviewIndex(),
             urgent: false,
         },
     ].filter((task) => task !== false);

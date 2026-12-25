@@ -1,120 +1,94 @@
-import { Form, Head } from '@inertiajs/react';
-import InputError from '@/components/input-error';
+import { Form, Head, Link } from '@inertiajs/react';
+import Field from '@/components/field';
 import PasswordInput from '@/components/password-input';
-import TextLink from '@/components/text-link';
-import { Button } from '@/components/ui/button';
+import { button, inlineLink } from '@/components/shop/ui';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Spinner } from '@/components/ui/spinner';
+import { passwordHint } from '@/lib/password';
 import { login } from '@/routes';
 import { store } from '@/routes/register';
 
-type Props = {
-    passwordRules: string;
-};
-
-export default function Register({ passwordRules }: Props) {
+export default function Register({ passwordRules }: { passwordRules: string }) {
     return (
         <>
-            <Head title="Daftar" />
+            <Head title="Buat akun" />
+            {/* Kata sandinya bisa dilihat, jadi tidak perlu ditulis dua kali. */}
             <Form
                 {...store.form()}
-                resetOnSuccess={['password', 'password_confirmation']}
-                disableWhileProcessing
-                className="flex flex-col gap-6"
+                transform={(data) => ({
+                    ...data,
+                    password_confirmation: data.password,
+                })}
+                resetOnSuccess={['password']}
+                className="space-y-4.5"
             >
                 {({ processing, errors }) => (
                     <>
-                        <div className="grid gap-6">
-                            <div className="grid gap-2">
-                                <Label htmlFor="name">Nama</Label>
+                        <Field id="name" label="Nama" error={errors.name}>
+                            {(control) => (
                                 <Input
-                                    id="name"
-                                    type="text"
+                                    {...control}
+                                    name="name"
                                     required
                                     autoFocus
-                                    tabIndex={1}
+                                    maxLength={255}
                                     autoComplete="name"
-                                    name="name"
-                                    placeholder="Nama lengkap"
+                                    placeholder="Namamu"
+                                    className="h-12"
                                 />
-                                <InputError
-                                    message={errors.name}
-                                    className="mt-2"
-                                />
-                            </div>
-
-                            <div className="grid gap-2">
-                                <Label htmlFor="email">Alamat email</Label>
+                            )}
+                        </Field>
+                        <Field id="email" label="Email" error={errors.email}>
+                            {(control) => (
                                 <Input
-                                    id="email"
+                                    {...control}
                                     type="email"
-                                    required
-                                    tabIndex={2}
-                                    autoComplete="email"
                                     name="email"
+                                    required
+                                    autoComplete="email"
                                     placeholder="nama@email.com"
+                                    className="h-12"
                                 />
-                                <InputError message={errors.email} />
-                            </div>
-
-                            <div className="grid gap-2">
-                                <Label htmlFor="password">Kata sandi</Label>
+                            )}
+                        </Field>
+                        <Field
+                            id="password"
+                            label="Kata sandi"
+                            hint={passwordHint(passwordRules)}
+                            error={errors.password}
+                        >
+                            {(control) => (
                                 <PasswordInput
-                                    id="password"
-                                    required
-                                    tabIndex={3}
-                                    autoComplete="new-password"
+                                    {...control}
                                     name="password"
-                                    placeholder="Kata sandi"
-                                    passwordrules={passwordRules}
-                                />
-                                <InputError message={errors.password} />
-                            </div>
-
-                            <div className="grid gap-2">
-                                <Label htmlFor="password_confirmation">
-                                    Ulangi kata sandi
-                                </Label>
-                                <PasswordInput
-                                    id="password_confirmation"
                                     required
-                                    tabIndex={4}
                                     autoComplete="new-password"
-                                    name="password_confirmation"
-                                    placeholder="Ulangi kata sandi"
+                                    placeholder="Kata sandi baru"
                                     passwordrules={passwordRules}
                                 />
-                                <InputError
-                                    message={errors.password_confirmation}
-                                />
-                            </div>
-
-                            <Button
-                                type="submit"
-                                className="mt-2 w-full"
-                                tabIndex={5}
-                                data-test="register-user-button"
-                            >
-                                {processing && <Spinner />}
-                                Buat akun
-                            </Button>
-                        </div>
-
-                        <div className="text-center text-sm text-muted-foreground">
-                            Sudah punya akun?{' '}
-                            <TextLink href={login()} tabIndex={6}>
-                                Masuk
-                            </TextLink>
-                        </div>
+                            )}
+                        </Field>
+                        <button
+                            type="submit"
+                            disabled={processing}
+                            className={button('dark', 'w-full')}
+                        >
+                            Buat akun
+                        </button>
                     </>
                 )}
             </Form>
+            <p className="mt-6 text-muted-foreground">
+                Sudah punya akun?{' '}
+                <Link href={login()} className={inlineLink}>
+                    Masuk
+                </Link>
+            </p>
         </>
     );
 }
 
 Register.layout = {
     title: 'Buat akun',
-    description: 'Isi data di bawah untuk membuat akun',
+    description:
+        'Kamu tetap bisa memesan tanpa akun. Akun menyimpan alamat dan riwayatmu.',
 };

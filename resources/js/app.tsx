@@ -2,11 +2,10 @@ import { createInertiaApp } from '@inertiajs/react';
 import { Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
 
+import AccountLayout from '@/layouts/account-layout';
 import AdminLayout from '@/layouts/admin-layout';
 import AuthLayout from '@/layouts/auth-layout';
 import HomeLayout from '@/layouts/home-layout';
-import SettingsLayout from '@/layouts/settings/layout';
-import ShopLayout from '@/layouts/shop-layout';
 import StoreLayout from '@/layouts/store-layout';
 
 const appName = import.meta.env.VITE_APP_NAME || 'Sillo';
@@ -22,9 +21,9 @@ void createInertiaApp({
             case name === 'kuis':
                 return null;
             case name === 'dashboard':
-                return ShopLayout;
+            case name.startsWith('akun/'):
             case name.startsWith('settings/'):
-                return [ShopLayout, SettingsLayout];
+                return AccountLayout;
             case name.startsWith('admin/'):
                 return AdminLayout;
             default:

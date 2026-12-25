@@ -21,6 +21,7 @@ import { index as orders } from '@/routes/admin/orders';
 import { index as perfumes } from '@/routes/admin/perfumes';
 import { index as pours } from '@/routes/admin/pours';
 import { index as reports } from '@/routes/admin/reports';
+import { index as reviews } from '@/routes/admin/reviews';
 import { edit as settings } from '@/routes/admin/settings';
 import { index as tags } from '@/routes/admin/tags';
 import { index as vouchers } from '@/routes/admin/vouchers';
@@ -69,6 +70,11 @@ export default function AdminLayout({
                                 { title: 'Tag', href: tags() },
                                 { title: 'Paket coba', href: bundles() },
                                 { title: 'Voucher', href: vouchers() },
+                                {
+                                    title: 'Ulasan',
+                                    href: reviews(),
+                                    count: adminCounts?.reviews,
+                                },
                             ]}
                         />
                         <NavMain

@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\PerfumeController;
 use App\Http\Controllers\Admin\PourController;
 use App\Http\Controllers\Admin\ReportController;
+use App\Http\Controllers\Admin\ReviewController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\TagController;
 use App\Http\Controllers\Admin\TodayController;
@@ -34,6 +35,9 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::resource('paket-coba', BundleController::class)->only(['index', 'store', 'update', 'destroy'])
         ->parameters(['paket-coba' => 'bundle'])->names('bundles');
     Route::resource('voucher', VoucherController::class)->only(['index', 'store', 'update'])->names('vouchers');
+
+    Route::get('ulasan', [ReviewController::class, 'index'])->name('reviews.index');
+    Route::put('ulasan/{review}', [ReviewController::class, 'update'])->name('reviews.update');
 
     Route::get('laporan', [ReportController::class, 'index'])->name('reports.index');
     Route::get('laporan/csv', [ReportController::class, 'csv'])->name('reports.csv');

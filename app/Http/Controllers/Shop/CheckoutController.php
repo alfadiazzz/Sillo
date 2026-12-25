@@ -6,6 +6,7 @@ use App\Exceptions\PaymentUnavailableException;
 use App\Exceptions\ShippingUnavailableException;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Shop\CheckoutRequest;
+use App\Http\Resources\Shop\AddressView;
 use App\Http\Resources\Shop\CartView;
 use App\Models\Setting;
 use App\Services\Checkout\Cart;
@@ -25,7 +26,7 @@ use Inertia\Response;
 
 class CheckoutController extends Controller
 {
-    public function show(Request $request, PricingService $pricing): Response|RedirectResponse
+    public function show(Request $request, PricingService $pricing, ShippingService $shipping): Response|RedirectResponse
     {
         $cart = Cart::of($request);
         $quote = $pricing->quote($cart);
@@ -42,6 +43,7 @@ class CheckoutController extends Controller
             'cart' => CartView::make($quote),
             'checkoutKey' => Str::uuid()->toString(),
             'contact' => $request->user()?->only(['name', 'email']),
+            'addresses' => $request->user() === null ? [] : AddressView::list($request->user(), $shipping),
         ]);
     }
 

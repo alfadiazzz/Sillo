@@ -1,7 +1,8 @@
 <?php
 
-use App\Enums\UserRole;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\Shop\AccountController;
+use App\Http\Controllers\Shop\AddressController;
 use App\Http\Controllers\Shop\CartController;
 use App\Http\Controllers\Shop\CatalogController;
 use App\Http\Controllers\Shop\CheckoutController;
@@ -11,9 +12,8 @@ use App\Http\Controllers\Shop\PackController;
 use App\Http\Controllers\Shop\PaymentNotificationController;
 use App\Http\Controllers\Shop\PerfumeController;
 use App\Http\Controllers\Shop\QuizController;
-use Illuminate\Http\Request;
+use App\Http\Controllers\Shop\ReviewController;
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
 
 Route::get('/', HomeController::class)->name('home');
 Route::get('koleksi', CatalogController::class)->name('catalog');
@@ -52,6 +52,8 @@ Route::controller(OrderController::class)->prefix('pesanan/{order}')->name('orde
     Route::post('batal', 'cancel')->middleware('throttle:10,1')->name('cancel');
     Route::post('diterima', 'complete')->name('complete');
     Route::post('pesan-lagi', 'reorder')->name('reorder');
+    Route::get('ulasan/{perfume:slug}', [ReviewController::class, 'create'])->name('reviews.create')->withoutScopedBindings();
+    Route::post('ulasan/{perfume:slug}', [ReviewController::class, 'store'])->middleware('throttle:10,1')->name('reviews.store')->withoutScopedBindings();
 });
 
 Route::post('midtrans/notifikasi', PaymentNotificationController::class)->name('payment.notification');
@@ -61,10 +63,14 @@ if (app()->environment('local', 'testing') && blank(config('services.midtrans.se
     Route::post('bayar-tiruan/{order}', [FakePaymentController::class, 'store'])->name('fake-payment.store');
 }
 
-Route::get('dashboard', fn (Request $request) => $request->user()?->role === UserRole::Admin
-    ? to_route('admin.index')
-    : Inertia::render('dashboard')
-)->middleware(['auth', 'verified'])->name('dashboard');
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('dashboard', [AccountController::class, 'orders'])->name('dashboard');
+    Route::get('akun/wishlist', [AccountController::class, 'wishlist'])->name('wishlist.index');
+    Route::put('akun/wishlist/{perfume}', [AccountController::class, 'save'])->name('wishlist.store');
+    Route::delete('akun/wishlist/{perfume}', [AccountController::class, 'unsave'])->name('wishlist.destroy');
+    Route::resource('akun/alamat', AddressController::class)->only(['index', 'store', 'update', 'destroy'])
+        ->parameters(['alamat' => 'address'])->names('addresses');
+});
 
 require __DIR__.'/settings.php';
 require __DIR__.'/admin.php';

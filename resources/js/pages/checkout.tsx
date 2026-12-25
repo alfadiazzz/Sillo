@@ -1,6 +1,7 @@
 import { Head, Link, useForm, usePage } from '@inertiajs/react';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
+import { Select } from '@/components/admin/ui';
 import Field, { controlClass } from '@/components/field';
 import DecantRow from '@/components/shop/decant-row';
 import DestinationPicker from '@/components/shop/destination-picker';
@@ -20,7 +21,7 @@ import { SHOP_CONTAINER } from '@/layouts/store-layout';
 import { formatRupiah } from '@/lib/format';
 import { postJson, RequestFailed } from '@/lib/http';
 import { cartMoney } from '@/lib/shop';
-import type { CartData } from '@/lib/shop';
+import type { Address, CartData } from '@/lib/shop';
 import { login } from '@/routes';
 import { show as showCart } from '@/routes/cart';
 import { rates as ratesRoute, store } from '@/routes/checkout';
@@ -117,22 +118,28 @@ export default function CheckoutPage({
     cart,
     checkoutKey,
     contact,
+    addresses,
 }: {
     cart: CartData;
     checkoutKey: string;
     contact: { name: string; email: string } | null;
+    addresses: Address[];
 }) {
     const { auth } = usePage().props;
-    const [place, setPlace] = useState<Destination | null>(null);
+    const usable = addresses.filter(({ place }) => place.served);
+    const [saved, setSaved] = useState<Address | null>(usable[0] ?? null);
+    const [place, setPlace] = useState<Destination | null>(
+        saved?.place ?? null,
+    );
     const [shipping, setShipping] = useState<Shipping>({ state: 'idle' });
     const latest = useRef(0);
     const top = useRef<HTMLDivElement>(null);
     const form = useForm({
         checkout_key: checkoutKey,
-        name: contact?.name ?? '',
+        name: saved?.name ?? contact?.name ?? '',
         email: contact?.email ?? '',
-        phone: '',
-        address: '',
+        phone: saved?.phone ?? '',
+        address: saved?.address ?? '',
         address_note: '',
         destination: '',
         courier: '',
@@ -183,6 +190,26 @@ export default function CheckoutPage({
                 });
             }
         }
+    };
+
+    // Ongkir untuk alamat utama langsung dihitung saat halaman dibuka.
+    useEffect(() => {
+        if (place) {
+            void loadRates(place);
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
+
+    const chooseSaved = (address: Address | null) => {
+        setSaved(address);
+        setPlace(address?.place ?? null);
+        form.setData((data) => ({
+            ...data,
+            name: address?.name ?? contact?.name ?? '',
+            phone: address?.phone ?? '',
+            address: address?.address ?? '',
+        }));
+        void loadRates(address?.place ?? null);
     };
 
     const submit = (event: FormEvent) => {
@@ -320,6 +347,35 @@ export default function CheckoutPage({
                                 untuk memakai alamat tersimpan.
                             </p>
                         )}
+                        {usable.length > 0 && (
+                            <Field
+                                id="alamat-tersimpan"
+                                label="Alamat tersimpan"
+                            >
+                                {(control) => (
+                                    <Select
+                                        {...control}
+                                        value={saved?.id ?? ''}
+                                        onChange={({ target }) =>
+                                            chooseSaved(
+                                                usable.find(
+                                                    ({ id }) =>
+                                                        String(id) ===
+                                                        target.value,
+                                                ) ?? null,
+                                            )
+                                        }
+                                    >
+                                        {usable.map(({ id, label, place }) => (
+                                            <option key={id} value={id}>
+                                                {label}, {place.label}
+                                            </option>
+                                        ))}
+                                        <option value="">Alamat lain</option>
+                                    </Select>
+                                )}
+                            </Field>
+                        )}
                         {input('name', 'Nama penerima', {
                             required: true,
                             maxLength: 100,
@@ -346,6 +402,7 @@ export default function CheckoutPage({
                     </Section>
                     <Section title="Alamat">
                         <DestinationPicker
+                            key={saved?.id ?? 'lain'}
                             value={place}
                             error={errors.destination}
                             onChange={(destination) => {

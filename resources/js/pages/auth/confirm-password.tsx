@@ -1,43 +1,43 @@
 import { Form, Head } from '@inertiajs/react';
-import InputError from '@/components/input-error';
+import Field from '@/components/field';
 import PasswordInput from '@/components/password-input';
-import { Button } from '@/components/ui/button';
-import { Label } from '@/components/ui/label';
-import { Spinner } from '@/components/ui/spinner';
+import { button } from '@/components/shop/ui';
 import { store } from '@/routes/password/confirm';
 
 export default function ConfirmPassword() {
     return (
         <>
             <Head title="Konfirmasi kata sandi" />
-
-            <Form {...store.form()} resetOnSuccess={['password']}>
+            <Form
+                {...store.form()}
+                resetOnSuccess={['password']}
+                className="space-y-4.5"
+            >
                 {({ processing, errors }) => (
-                    <div className="space-y-6">
-                        <div className="grid gap-2">
-                            <Label htmlFor="password">Kata sandi</Label>
-                            <PasswordInput
-                                id="password"
-                                name="password"
-                                placeholder="Kata sandi"
-                                autoComplete="current-password"
-                                autoFocus
-                            />
-
-                            <InputError message={errors.password} />
-                        </div>
-
-                        <div className="flex items-center">
-                            <Button
-                                className="w-full"
-                                disabled={processing}
-                                data-test="confirm-password-button"
-                            >
-                                {processing && <Spinner />}
-                                Lanjut
-                            </Button>
-                        </div>
-                    </div>
+                    <>
+                        <Field
+                            id="password"
+                            label="Kata sandi"
+                            error={errors.password}
+                        >
+                            {(control) => (
+                                <PasswordInput
+                                    {...control}
+                                    name="password"
+                                    required
+                                    autoFocus
+                                    autoComplete="current-password"
+                                />
+                            )}
+                        </Field>
+                        <button
+                            type="submit"
+                            disabled={processing}
+                            className={button('dark', 'w-full')}
+                        >
+                            Lanjut
+                        </button>
+                    </>
                 )}
             </Form>
         </>
@@ -45,7 +45,7 @@ export default function ConfirmPassword() {
 }
 
 ConfirmPassword.layout = {
-    title: 'Konfirmasi kata sandi',
+    title: 'Konfirmasi',
     description:
-        'Halaman ini berisi pengaturan penting. Isi kata sandimu untuk melanjutkan.',
+        'Halaman berikutnya berisi pengaturan penting. Tulis kata sandimu untuk melanjutkan.',
 };

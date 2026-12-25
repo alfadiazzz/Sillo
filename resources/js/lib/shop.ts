@@ -18,6 +18,17 @@ export type PerfumeCardData = {
 export const srcSet = (sources: ImageSource[]) =>
     sources.map(({ url, width }) => `${url} ${width}w`).join(', ');
 
+/** Alamat tersimpan. `place` berbentuk sama dengan hasil pencarian tujuan. */
+export type Address = {
+    id: number;
+    label: string;
+    name: string;
+    phone: string;
+    address: string;
+    is_main: boolean;
+    place: { label: string; token: string; served: boolean };
+};
+
 export type CartLine = {
     key: string;
     name: string;

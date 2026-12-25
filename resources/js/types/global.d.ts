@@ -14,7 +14,11 @@ declare module '@inertiajs/core' {
             sidebarOpen: boolean;
             cartCount: number;
             salesClosed: boolean;
-            adminCounts: { orders: number; pours: number } | null;
+            adminCounts: {
+                orders: number;
+                pours: number;
+                reviews: number;
+            } | null;
             [key: string]: unknown;
         };
     }

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Shop;
 
 use App\Enums\BottleStatus;
 use App\Enums\ImageStatus;
+use App\Enums\ReviewStatus;
 use App\Enums\TagType;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\ImageSources;
@@ -12,10 +13,12 @@ use App\Models\Bottle;
 use App\Models\Perfume;
 use App\Models\PerfumeImage;
 use App\Models\PerfumePrice;
+use App\Models\Review;
 use App\Models\Tag;
 use App\Services\Stock\StockService;
 use App\Support\BrandVideo;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -23,7 +26,10 @@ class PerfumeController extends Controller
 {
     private const SIMILAR = 4;
 
-    public function __invoke(Perfume $perfume, StockService $stock): Response
+    // shortcut: ulasan ke-51 dan seterusnya tidak tampil, tambahkan halaman kalau sudah sebanyak itu.
+    private const REVIEWS = 50;
+
+    public function __invoke(Request $request, Perfume $perfume, StockService $stock): Response
     {
         abort_unless($perfume->is_visible, 404);
 
@@ -52,6 +58,8 @@ class PerfumeController extends Controller
                 'photos' => $this->photos($perfume, $bottles),
                 'video' => BrandVideo::make($perfume->official_video_url),
             ],
+            'wished' => $request->user()?->wishlist()->whereKey($perfume->id)->exists() ?? false,
+            'reviews' => $this->reviews($perfume),
             'similar' => $this->similar($perfume, $stock),
         ]);
     }
@@ -95,6 +103,24 @@ class PerfumeController extends Controller
             'alt' => $image->alt,
             'sources' => ImageSources::make($image),
         ])->all());
+    }
+
+    /** @return array{count: int, average: float|null, items: list<array<string, mixed>>} */
+    private function reviews(Perfume $perfume): array
+    {
+        $shown = Review::query()->where('perfume_id', $perfume->id)->where('status', ReviewStatus::Shown);
+        $average = (clone $shown)->avg('rating');
+
+        return [
+            'count' => (clone $shown)->count(),
+            'average' => $average === null ? null : round((float) $average, 1),
+            'items' => array_values($shown->with('order.items')->latest('id')->limit(self::REVIEWS)->get()
+                ->map(fn (Review $review) => [
+                    ...$review->only(['id', 'name', 'rating', 'body']),
+                    'sizes' => $review->sizes(),
+                    'boughtAt' => $review->order?->created_at,
+                ])->all()),
+        ];
     }
 
     /**

@@ -59,6 +59,7 @@ final class OrderView
             'steps' => $order->statusChanges->sortBy('id')
                 ->mapWithKeys(fn (OrderStatusChange $change) => [$change->status->value => $change->created_at])
                 ->all(),
+            'reviewable' => $order->status === OrderStatus::Completed ? $order->unreviewed() : [],
             'canCancel' => $order->status === OrderStatus::AwaitingPayment,
         ];
     }

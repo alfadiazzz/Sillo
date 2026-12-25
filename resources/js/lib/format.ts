@@ -35,6 +35,16 @@ const day = new Intl.DateTimeFormat('id-ID', {
     timeZone: 'Asia/Jakarta',
 });
 
+const date = new Intl.DateTimeFormat('id-ID', {
+    dateStyle: 'long',
+    timeZone: 'Asia/Jakarta',
+});
+
+/** Tanggal WIB tanpa hari, misalnya "25 Desember 2026". */
+export function formatDate(iso: string): string {
+    return date.format(new Date(iso));
+}
+
 /** Jam WIB, misalnya "18.35". */
 export function formatClock(iso: string): string {
     return clock.format(new Date(iso));

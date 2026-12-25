@@ -150,9 +150,11 @@ export default function Closing() {
                     <div className="absolute inset-x-0 bottom-0 h-56 bg-linear-to-t from-foreground from-40% to-transparent lg:hidden" />
 
                     <div className="relative mx-auto flex h-full max-w-[100rem] flex-col px-5 pt-20 pb-4 md:px-12 md:pt-32 md:pb-12">
-                        <div className="max-w-xs md:max-w-md">
-                            <h2 className="text-4xl leading-[1.08] text-balance md:text-6xl">
-                                Sampai ketemu di wangi berikutnya.
+                        <div className="max-w-72 md:max-w-80">
+                            <h2 className="text-xl leading-[1.15] text-pretty md:text-2xl">
+                                Sampai ketemu di wangi berikutnya. Coba dulu 2,
+                                5, atau 10 ml, lalu simpan yang paling cocok
+                                buatmu.
                             </h2>
                         </div>
                         <img

@@ -142,6 +142,7 @@ Tidak ada pergeseran tata letak atau gulir horizontal. Nama tombol, label isian,
 | Adegan 3D penutup hanya di komputer, HP memakai gambar diam | Aturan yang sama dengan adegan pembuka. |
 | Gulir ditarik oleh kode sendiri, bukan `scroll-snap` CSS | Bagian yang lebih tinggi dari layar, seperti rak parfum, tetap harus bisa digulir bebas. |
 | Latar bagian yang masuk tumbuh ke atas, bukan membesar dari ukuran kecil | Diminta pemilik: sisi kiri dan kanan harus selalu penuh. |
+| "Botol besarnya bisa nanti." menjadi bagian sendiri sebelum adegan penutup, dan penutupnya memakai kalimat lain | Diminta pemilik. |
 | Tarikan, latar membesar, dan tinta mati jika perangkat meminta gerak dikurangi | Aksesibilitas. |
 | Garis kata Sillo raksasa ditebalkan dari 2,2 ke 5 satuan, di pembuka dan penutup | Diminta pemilik. Hanya saat ditampilkan (`components/home/brand.ts`), berkas di `docs/brand` tidak diubah. |
 | Header beranda memakai ikon dua botol selama kata raksasa terlihat | Diminta pemilik, supaya nama Sillo tidak tampil dua kali. |

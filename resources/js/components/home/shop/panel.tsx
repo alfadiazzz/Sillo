@@ -13,12 +13,20 @@ const SURFACE = {
  */
 export default function Panel({
     surface = 'krem',
+    sticky = false,
     className,
     children,
     ...props
-}: ComponentProps<'section'> & { surface?: keyof typeof SURFACE }) {
+}: ComponentProps<'section'> & {
+    surface?: keyof typeof SURFACE;
+    sticky?: boolean;
+}) {
     return (
-        <section data-latar={surface} className="outline-none" {...props}>
+        <section
+            data-latar={surface}
+            className={cn('outline-none', sticky && 'top-0 motion-safe:sticky')}
+            {...props}
+        >
             <div
                 className={cn(
                     'latar-isi relative flex min-h-svh flex-col justify-center',

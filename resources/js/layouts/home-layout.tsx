@@ -11,7 +11,6 @@ import { catalog, home } from '@/routes';
 
 const TONES: Record<Tone, string> = {
     gelap: 'text-[#ede6d6]',
-    larut: 'pointer-events-none opacity-0 focus-within:pointer-events-auto focus-within:opacity-100',
     krem: 'bg-background',
     rak: 'bg-muted',
 };
@@ -41,7 +40,7 @@ export default function HomeLayout({ children }: PropsWithChildren) {
                 Langsung ke isi
             </a>
             <header
-                className={`fixed inset-x-0 top-0 z-40 transition-[color,background-color,opacity] ${TONES[tone]}`}
+                className={`fixed inset-x-0 top-0 z-40 transition-colors ${TONES[tone]}`}
             >
                 <div className="mx-auto flex w-full max-w-[100rem] items-center justify-between px-5 py-3 md:px-12 md:py-5">
                     <Link

@@ -1,5 +1,5 @@
-/** Warna header mengikuti bagian yang ada di belakangnya. `larut` = tinta sedang menutup. */
-export type Tone = 'krem' | 'rak' | 'gelap' | 'larut';
+/** Warna header mengikuti bagian yang ada di belakangnya. */
+export type Tone = 'krem' | 'rak' | 'gelap';
 
 /** Kata Sillo raksasa di pembuka memudar di sekitar titik ini, dalam tinggi layar (lihat film.ts). */
 const WORD_SCREENS = 0.62;
@@ -85,8 +85,6 @@ export function watchHome(
         ) {
             tone = 'gelap';
             bigWord = true;
-        } else if (end > 0.02) {
-            tone = 'larut';
         }
 
         onTone(tone, bigWord);

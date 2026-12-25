@@ -1,7 +1,6 @@
 import { Link } from '@inertiajs/react';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { DISCLAIMER, LINKS } from '@/components/shop-footer';
-import { button } from '@/components/shop/ui';
 import { bigWordUrl } from '../brand';
 import { createInk } from '../ink';
 import { closingProgress } from '../magnet';
@@ -109,7 +108,7 @@ export default function Closing() {
         <footer
             ref={root}
             id="penutup"
-            className="pointer-events-none relative z-10 text-[#f4efe6] motion-safe:-mt-[100svh]"
+            className="pointer-events-none relative z-10 text-[#f4efe6] motion-safe:-mt-[250svh]"
         >
             <div className="sticky top-0 h-svh min-h-[38rem] overflow-hidden">
                 <div
@@ -148,14 +147,8 @@ export default function Closing() {
                     <div className="relative mx-auto flex h-full max-w-[100rem] flex-col px-5 pt-20 pb-4 md:px-12 md:pt-32 md:pb-12">
                         <div className="max-w-xs md:max-w-md">
                             <h2 className="text-4xl leading-[1.08] text-balance md:text-6xl">
-                                Botol besarnya bisa nanti.
+                                Sampai ketemu di wangi berikutnya.
                             </h2>
-                            <a
-                                href="#koleksi"
-                                className={button('gold', 'mt-5 w-fit md:mt-8')}
-                            >
-                                Pilih parfum
-                            </a>
                         </div>
                         <img
                             src={bigWordUrl}

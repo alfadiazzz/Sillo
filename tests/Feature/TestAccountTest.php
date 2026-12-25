@@ -29,7 +29,7 @@ class TestAccountTest extends TestCase
         $this->post(route('two-factor.login.store'), [
             'code' => app(Google2FA::class)->getCurrentOtp(TestAccountSeeder::TWO_FACTOR_SECRET),
         ]);
-        $this->get('/admin')->assertRedirect(route('admin.perfumes.index'));
+        $this->get('/admin')->assertOk();
 
         $readme = file_get_contents(base_path('README.md'));
         foreach (['pembeli@sillo.test', 'admin@sillo.test', TestAccountSeeder::PASSWORD, TestAccountSeeder::TWO_FACTOR_SECRET, TestAccountSeeder::RECOVERY_CODES[0]] as $text) {

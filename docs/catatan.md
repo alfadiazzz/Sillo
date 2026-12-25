@@ -55,9 +55,8 @@ Yang belum ada:
 - Perkiraan pemakaian per ukuran. Dibaca dari pengaturan `usage_estimates`, tetapi halaman admin untuk mengisinya belum dibuat. Selama kosong, barisnya tidak tampil.
 - Halaman parfum. Tombol "Lihat parfum ini" sementara menuju `#koleksi`, dan parfum di koleksi pilihan belum bisa diklik.
 - Kuis, katalog, filter budget, dan paket coba. Pintu masuknya tampil dengan tulisan "Segera dibuka". Isi `href` di `components/home/shop/entrances.tsx` saat halamannya jadi.
-- Jawaban pemilik untuk "Bagaimana menyimpan decant?" dan "Bisakah dikembalikan?", di `components/home/shop/questions.tsx`.
 - Foto botol, harga, stok, dan kesan pribadi parfum asli.
-- Fps di perangkat nyata belum diukur.
+- Angka fps di perangkat nyata. Di HP pemilik adegannya sudah lancar.
 
 Gambar diam di `public/images/beranda` diambil dari adegannya dalam empat bentuk layar, jadi perlu diambil ulang jika kamera, cahaya, atau botol berubah. Untuk mengambilnya di komputer tanpa GPU, build dengan `VITE_SCENE_LOCKED=1` supaya penurunan kualitas otomatis mati.
 
@@ -65,11 +64,11 @@ Gambar `paket-*.webp` memakai botol, material, dan cahaya yang sama, tetapi disu
 
 ### Hasil uji (25 Desember 2026)
 
-Semuanya simulasi di komputer tanpa GPU, bukan perangkat nyata.
+Selain kelancaran di HP, semuanya simulasi di komputer tanpa GPU.
 
 | Syarat | Hasil |
 |---|---|
-| Fps desktop dan HP | Belum terukur. Perlu dicoba di laptop dan HP sungguhan. |
+| Fps desktop dan HP | Lancar di HP menurut pemilik, tipe HP belum dicatat. Angka fps belum diukur. |
 | Headline dan tombol di HP 4G (1,6 Mbps, CPU diperlambat 4 kali) | 2,3 detik, sebelum 3D siap |
 | Lebar 360, 768, 1440 | Tidak ada gulir horizontal, botol tidak terpotong |
 | Gulir cepat, gulir mundur, Tab, "Lewati ke koleksi", kembali dari halaman lain | Berjalan |

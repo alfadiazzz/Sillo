@@ -25,7 +25,8 @@ jobs:
           for i in $(seq 1 30); do curl -fs -o /dev/null http://localhost:8080/up && break; sleep 1; done
           open() { test "$(curl -s -o /tmp/isi -w '%{http_code}' -H 'X-Forwarded-Proto: https' "http://localhost:8080$1")" = "$2" || { echo "$1 bukan $2"; docker logs sillo; exit 1; }; }
           for page in / /koleksi /parfum/mykonos-dark-secret /kuis '/kuis/hasil?untuk=kerja&suasana=panas&suka[]=segar' /paket-coba /keranjang /pengiriman; do open "$page" 200; done
-          for page in /login /register /admin /checkout /lacak; do open "$page" 423; done
+          for page in /login /register /checkout /lacak; do open "$page" 423; done
+          open /admin 302
           open /tidak-ada 404
           open /koleksi 200
           grep -q 'Dark Secret' /tmp/isi

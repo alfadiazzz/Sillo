@@ -7,6 +7,7 @@ import AuthLayout from '@/layouts/auth-layout';
 import HomeLayout from '@/layouts/home-layout';
 import SettingsLayout from '@/layouts/settings/layout';
 import ShopLayout from '@/layouts/shop-layout';
+import StoreLayout from '@/layouts/store-layout';
 
 const appName = import.meta.env.VITE_APP_NAME || 'Sillo';
 
@@ -16,6 +17,8 @@ void createInertiaApp({
         switch (true) {
             case name === 'welcome':
                 return HomeLayout;
+            case ['koleksi', 'parfum', 'error'].includes(name):
+                return StoreLayout;
             case name.startsWith('auth/'):
                 return AuthLayout;
             case name.startsWith('settings/'):

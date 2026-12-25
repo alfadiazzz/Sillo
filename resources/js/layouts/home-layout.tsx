@@ -4,7 +4,7 @@ import type { PropsWithChildren } from 'react';
 import AccountLinks from '@/components/account-links';
 import Logo from '@/components/logo';
 import ShopFooter from '@/components/shop-footer';
-import { home } from '@/routes';
+import { catalog, home } from '@/routes';
 
 /** Beranda memenuhi lebar layar, dan navigasinya menempel di atas adegan. */
 export default function HomeLayout({ children }: PropsWithChildren) {
@@ -45,6 +45,12 @@ export default function HomeLayout({ children }: PropsWithChildren) {
                         aria-label="Utama"
                         className="flex items-center gap-5 md:gap-8"
                     >
+                        <Link
+                            href={catalog()}
+                            className="hidden min-h-11 items-center underline-offset-4 hover:underline md:flex"
+                        >
+                            Koleksi
+                        </Link>
                         <AccountLinks />
                         <a
                             href="#koleksi"

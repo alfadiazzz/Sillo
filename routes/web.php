@@ -1,11 +1,12 @@
 <?php
 
 use App\Enums\UserRole;
+use App\Http\Controllers\HomeController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
-Route::inertia('/', 'welcome')->name('home');
+Route::get('/', HomeController::class)->name('home');
 
 Route::get('dashboard', fn (Request $request) => $request->user()?->role === UserRole::Admin
     ? to_route('admin.index')

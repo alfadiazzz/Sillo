@@ -6,7 +6,13 @@ import { formatMl, SIZES } from '@/lib/format';
 import { create as createBottle, show } from '@/routes/admin/bottles';
 import { index, update } from '@/routes/admin/perfumes';
 import { store as storeImage } from '@/routes/admin/perfumes/images';
-import type { Bottle, PerfumeDetail, Photo, Tag } from '@/types';
+import type {
+    Bottle,
+    PerfumeDetail,
+    Photo,
+    Tag,
+    IngredientOption,
+} from '@/types';
 
 type Props = {
     perfume: PerfumeDetail;
@@ -14,6 +20,7 @@ type Props = {
     bottles: Bottle[];
     available: Record<string, number>;
     tags: Tag[];
+    ingredients: IngredientOption[];
 };
 
 export default function PerfumeEdit({
@@ -22,6 +29,7 @@ export default function PerfumeEdit({
     bottles,
     available,
     tags,
+    ingredients,
 }: Props) {
     return (
         <>
@@ -77,6 +85,7 @@ export default function PerfumeEdit({
                     <PerfumeForm
                         perfume={perfume}
                         tags={tags}
+                        ingredients={ingredients}
                         action={update(perfume.id)}
                     />
                 </section>

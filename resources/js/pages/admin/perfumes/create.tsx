@@ -1,14 +1,24 @@
 import { Head } from '@inertiajs/react';
 import PerfumeForm from '@/components/admin/perfume-form';
 import { create, index, store } from '@/routes/admin/perfumes';
-import type { Tag } from '@/types';
+import type { IngredientOption, Tag } from '@/types';
 
-export default function PerfumeCreate({ tags }: { tags: Tag[] }) {
+export default function PerfumeCreate({
+    tags,
+    ingredients,
+}: {
+    tags: Tag[];
+    ingredients: IngredientOption[];
+}) {
     return (
         <>
             <Head title="Tambah parfum" />
             <h1 className="mb-8 text-4xl">Tambah parfum</h1>
-            <PerfumeForm tags={tags} action={store()} />
+            <PerfumeForm
+                tags={tags}
+                ingredients={ingredients}
+                action={store()}
+            />
         </>
     );
 }

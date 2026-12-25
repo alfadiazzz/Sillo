@@ -1,11 +1,18 @@
 import { Head } from '@inertiajs/react';
 import Opening from '@/components/home/opening';
+import type { Scent, SizeOption } from '@/components/home/types';
 
-export default function Welcome() {
+export default function Welcome({
+    sizes,
+    scents,
+}: {
+    sizes: SizeOption[];
+    scents: Scent[];
+}) {
     return (
         <>
             <Head title="Decant parfum 2, 5, dan 10 ml" />
-            <Opening />
+            <Opening sizes={sizes} scents={scents} />
             {/* Sementara. Bagian toko dibangun setelah adegan selesai. */}
             <section
                 id="koleksi"

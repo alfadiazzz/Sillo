@@ -4,6 +4,7 @@ namespace App\Http\Requests\Admin;
 
 use App\Enums\DecantSize;
 use App\Enums\Gender;
+use App\Enums\SceneIngredient;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Arr;
 use Illuminate\Validation\Rule;
@@ -12,6 +13,13 @@ use Illuminate\Validation\Validator;
 class PerfumeRequest extends FormRequest
 {
     private const VIDEO_HOSTS = ['tiktok.com', 'www.tiktok.com', 'youtube.com', 'www.youtube.com', 'youtu.be'];
+
+    protected function prepareForValidation(): void
+    {
+        if (is_string($this->input('scene_color'))) {
+            $this->merge(['scene_color' => mb_strtolower($this->input('scene_color'))]);
+        }
+    }
 
     /** @return array<string, mixed> */
     public function rules(): array
@@ -38,6 +46,9 @@ class PerfumeRequest extends FormRequest
             }],
             'notes_source_url' => ['nullable', 'url:https', 'max:255'],
             'is_visible' => ['required', 'boolean'],
+            'scene_color' => ['nullable', 'string', 'regex:/^#[0-9a-f]{6}$/'],
+            'scene_ingredients' => ['nullable', 'array'],
+            'scene_ingredients.*' => ['distinct', Rule::enum(SceneIngredient::class)],
             'prices' => ['present', 'array:'.implode(',', $sizes)],
             'prices.*' => ['nullable', 'integer', 'between:1,100000000'],
             'tags' => ['present', 'array'],

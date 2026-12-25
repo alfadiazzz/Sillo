@@ -1,11 +1,33 @@
 import { Component, lazy, Suspense, useEffect, useRef, useState } from 'react';
 import type { PropsWithChildren } from 'react';
+import type { Film } from './film';
+import PanelContent, { panelClass } from './panels';
 import { PARTS } from './parts';
 import type { PartId } from './parts';
+import { FILM_SCREENS } from './steps';
+import type { Choice, Scent, SizeOption } from './types';
 
 const Scene = lazy(() => import('./scene'));
 
-type Mode = 'still' | 'lite' | 'full';
+/** Nama berkas gambar diam tiap langkah di public/images/beranda. */
+const STILLS = [
+    'pembuka',
+    'terurai',
+    'dituang',
+    'ditutup',
+    'ukuran',
+    'wangi',
+] as const;
+
+/** Potongan gambar per bentuk layar, supaya botolnya tidak pernah terpotong. */
+const CROPS = [
+    { crop: 'tegak', media: '(max-aspect-ratio: 62/100)' },
+    { crop: 'sedang', media: '(max-aspect-ratio: 1/1)' },
+    { crop: 'mendatar', media: '(max-aspect-ratio: 3/2)' },
+] as const;
+
+/** `wait` = gambar pembuka tampil dan kode 3D belum diminta. */
+type Mode = 'wait' | 'still' | 'lite' | 'full';
 
 function chooseMode(): Mode {
     const connection = (
@@ -32,7 +54,7 @@ function chooseMode(): Mode {
         : 'full';
 }
 
-/** Kalau adegan gagal dimuat, gambar diam dan teksnya tetap ada. */
+/** Kalau adegan gagal dimuat, versi gambar diam menggantikannya. */
 class SceneBoundary extends Component<
     PropsWithChildren<{ onFail: () => void }>,
     { failed: boolean }
@@ -52,12 +74,52 @@ class SceneBoundary extends Component<
     }
 }
 
-export default function Opening() {
+function Still({ step, className = '' }: { step: number; className?: string }) {
+    const name = STILLS[step];
+
+    return (
+        <picture
+            className={`pointer-events-none absolute inset-0 ${className}`}
+        >
+            {CROPS.map(({ crop, media }) => (
+                <source
+                    key={crop}
+                    media={media}
+                    srcSet={`/images/beranda/${name}-${crop}.webp`}
+                />
+            ))}
+            <img
+                src={`/images/beranda/${name}-lebar.webp`}
+                alt=""
+                fetchPriority={step === 0 ? 'high' : undefined}
+                loading={step === 0 ? undefined : 'lazy'}
+                className="size-full object-cover"
+            />
+        </picture>
+    );
+}
+
+export default function Opening({
+    sizes,
+    scents,
+}: {
+    sizes: SizeOption[];
+    scents: Scent[];
+}) {
     const section = useRef<HTMLElement>(null);
-    const intro = useRef<HTMLDivElement>(null);
+    const panels = useRef<(HTMLElement | null)[]>([]);
     const names = useRef<Partial<Record<PartId, HTMLElement | null>>>({});
-    const [mode, setMode] = useState<Mode>('still');
+    const film = useRef<Film>(null);
+    /** Langkah yang sedang dilihat saat adegan berganti ke gambar diam. */
+    const resumeAt = useRef<number | null>(null);
+    const [mode, setMode] = useState<Mode>('wait');
     const [ready, setReady] = useState(false);
+    const [choice, setChoice] = useState<Choice>({
+        size: 50,
+        scent: scents[0]?.id ?? 0,
+    });
+    const choose = (next: Partial<Choice>) =>
+        setChoice((current) => ({ ...current, ...next }));
 
     useEffect(() => {
         // Kode 3D baru diambil setelah headline dan tombol sempat tergambar.
@@ -72,96 +134,140 @@ export default function Opening() {
         };
     }, []);
 
-    const moving = mode !== 'still';
+    useEffect(() => {
+        const step = resumeAt.current;
+
+        if (mode === 'still' && step) {
+            section.current?.children[step].scrollIntoView();
+            resumeAt.current = null;
+        }
+    }, [mode]);
+
+    const fallBack = () => {
+        const box = section.current?.getBoundingClientRect();
+        // Pembeli yang sudah melewati adegan tidak perlu dipindahkan.
+        resumeAt.current =
+            box && box.bottom > 0 ? (film.current?.current() ?? null) : null;
+        setMode('still');
+    };
+
+    const content = (step: number) => (
+        <PanelContent
+            step={step}
+            sizes={sizes}
+            scents={scents}
+            choice={choice}
+            onChoose={choose}
+        />
+    );
+
+    if (mode === 'still') {
+        return (
+            <section
+                ref={section}
+                id="adegan"
+                aria-label="Botol Sillo"
+                className="bg-foreground text-[#f4efe6]"
+            >
+                {STILLS.map((name, step) => (
+                    <div
+                        key={name}
+                        className="relative h-svh min-h-[34rem] overflow-hidden"
+                    >
+                        <Still step={step} />
+                        <div className={panelClass(step)}>
+                            {step === 1 ? (
+                                <ul
+                                    aria-label="Bagian botol"
+                                    className="space-y-1 text-lg max-md:columns-2 md:space-y-3 md:text-2xl"
+                                >
+                                    {PARTS.map(({ id, name: part }) => (
+                                        <li key={id}>{part}</li>
+                                    ))}
+                                </ul>
+                            ) : (
+                                content(step)
+                            )}
+                        </div>
+                    </div>
+                ))}
+            </section>
+        );
+    }
 
     return (
         <section
             ref={section}
             id="adegan"
             aria-label="Botol Sillo"
-            className={`relative bg-foreground text-[#f4efe6] ${moving ? 'h-[300svh]' : ''}`}
+            style={{ height: `${(FILM_SCREENS + 1) * 100}svh` }}
+            className="relative bg-foreground text-[#f4efe6]"
         >
             <div className="sticky top-0 h-svh overflow-hidden">
-                {moving && (
+                {mode !== 'wait' && (
                     <div className="absolute inset-0">
-                        <SceneBoundary onFail={() => setMode('still')}>
+                        <SceneBoundary onFail={fallBack}>
                             <Suspense fallback={null}>
                                 <Scene
                                     section={section}
-                                    intro={intro}
+                                    panels={panels}
                                     names={names}
+                                    film={film}
                                     lite={mode === 'lite'}
+                                    scents={scents}
+                                    choice={choice}
                                     onReady={() => setReady(true)}
+                                    onTooSlow={fallBack}
                                 />
                             </Suspense>
                         </SceneBoundary>
                     </div>
                 )}
-                <picture
-                    className={`pointer-events-none absolute inset-0 transition-opacity duration-700 ${ready && moving ? 'opacity-0' : ''}`}
-                >
-                    <source
-                        media="(max-aspect-ratio: 1/1)"
-                        srcSet="/images/beranda/pembuka-tegak.webp"
-                    />
-                    <img
-                        src="/images/beranda/pembuka-lebar.webp"
-                        alt=""
-                        fetchPriority="high"
-                        className="size-full object-cover"
-                    />
-                </picture>
+                <Still
+                    step={0}
+                    className={`transition-opacity duration-700 ${ready ? 'opacity-0' : ''}`}
+                />
 
-                <div
-                    ref={intro}
-                    className="absolute inset-x-0 bottom-0 px-5 pb-[max(2rem,7svh)] md:px-12 md:pb-[9svh] lg:px-20"
-                >
-                    <h1 className="text-[2.5rem] leading-[1.05] text-balance md:text-[min(4.5rem,8.5svh)]">
-                        Kenali wanginya dulu.
-                    </h1>
-                    <p className="mt-3 text-lg md:mt-4 md:text-xl">
-                        Decant 2, 5, dan 10 ml dari botol asli.
-                    </p>
-                    <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
-                        <a
-                            href="#koleksi"
-                            className="flex min-h-12 items-center rounded-md bg-emas px-6 font-medium text-foreground hover:bg-[#d4b170]"
-                        >
-                            Pilih parfum
-                        </a>
-                        <a
-                            href="#koleksi"
-                            className="flex min-h-12 items-center underline underline-offset-4"
-                        >
-                            Lewati ke koleksi
-                        </a>
+                {STILLS.map((name, step) => (
+                    <div
+                        key={name}
+                        ref={(element) => {
+                            panels.current[step] = element;
+                        }}
+                        onFocus={(event) => {
+                            // Tombol Tab bisa mencapai langkah yang belum tampil.
+                            if (event.target.matches(':focus-visible')) {
+                                film.current?.goTo(step);
+                            }
+                        }}
+                        className={`${panelClass(step)} ${step === 0 ? '' : 'pointer-events-none opacity-0'}`}
+                    >
+                        {step === 1 ? null : content(step)}
                     </div>
-                </div>
+                ))}
 
-                {moving && (
-                    <ul aria-label="Bagian botol">
-                        {PARTS.map(({ id, name }) => (
-                            <li
-                                key={id}
-                                ref={(element) => {
-                                    names.current[id] = element;
-                                }}
-                                className="invisible absolute top-0 left-0 text-base md:text-xl"
-                            >
-                                {id === 'label' ? (
-                                    <span className="absolute top-2 -translate-x-1/2">
-                                        {name}
-                                    </span>
-                                ) : (
-                                    <span className="absolute flex -translate-y-1/2 items-center gap-3">
-                                        <span className="h-px w-8 bg-current md:w-20" />
-                                        {name}
-                                    </span>
-                                )}
-                            </li>
-                        ))}
-                    </ul>
-                )}
+                <ul aria-label="Bagian botol">
+                    {PARTS.map(({ id, name }) => (
+                        <li
+                            key={id}
+                            ref={(element) => {
+                                names.current[id] = element;
+                            }}
+                            className="invisible absolute top-0 left-0 text-base md:text-xl"
+                        >
+                            {id === 'label' ? (
+                                <span className="absolute top-2 -translate-x-1/2">
+                                    {name}
+                                </span>
+                            ) : (
+                                <span className="absolute flex -translate-y-1/2 items-center gap-3">
+                                    <span className="h-px w-8 bg-current md:w-20" />
+                                    {name}
+                                </span>
+                            )}
+                        </li>
+                    ))}
+                </ul>
             </div>
         </section>
     );

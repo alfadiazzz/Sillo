@@ -35,7 +35,7 @@ Baca berkas ini di awal setiap sesi.
 
 ## Beranda 3D (25 Desember 2026)
 
-Mengikuti `PROMPT-BERANDA new.md`. Baru langkah 1 (pembuka) dan 2 (terurai) yang dibangun, menunggu persetujuan sebelum langkah 3 sampai 6.
+Mengikuti `PROMPT-BERANDA new.md`. Keenam langkah adegan dan versi gambar diamnya sudah dibangun. Bagian toko di bawahnya belum.
 
 | Keputusan | Alasan |
 |---|---|
@@ -44,5 +44,15 @@ Mengikuti `PROMPT-BERANDA new.md`. Baru langkah 1 (pembuka) dan 2 (terurai) yang
 | Botol berdiri di tepi huruf "o" | Kedua huruf "l" berbentuk botol di logo harus tetap terlihat. |
 | Kata SILLO memudar saat botol terurai | Kalau tetap ada, nama bagian menimpa hurufnya. |
 | Cairan tetap penuh di langkah 2 | Botol yang tiba-tiba kosong terasa janggal. Dikosongkan di awal langkah 3. |
+| Parfum di langkah 6 dipilih lewat kolom `scene_color` di formulir admin | Parfum tanpa warna adegan, tersembunyi, atau habis tidak ikut. Paling banyak tiga, urut id. |
+| Bahan yang belum punya model dilewati | Supaya bahan yang tampil selalu sesuai notes parfumnya. |
+| Kualitas turun bertahap saat di bawah 30 fps, lalu berganti ke gambar diam di langkah yang sama | Di bawah 10 fps langsung ke gambar diam, karena resolusi lebih rendah tidak akan cukup. |
+| Gambar diam langkah 6 memakai botol berlabel polos | Gambarnya tetap, sedangkan parfumnya bisa diganti dari admin. |
 
-Belum ada: langkah 3 sampai 6, versi gambar diam untuk langkah 2 dan seterusnya, penurunan kualitas otomatis saat fps rendah, dan bagian toko. Gambar diam pembuka di `public/images/beranda` diambil dari adegannya, jadi perlu diambil ulang jika kamera, cahaya, atau botol berubah.
+Yang belum ada:
+
+- Perkiraan pemakaian per ukuran. Dibaca dari pengaturan `usage_estimates`, tetapi halaman admin untuk mengisinya belum dibuat. Selama kosong, barisnya tidak tampil.
+- Halaman parfum. Tombol "Lihat parfum ini" sementara menuju `#koleksi`.
+- Fps di perangkat nyata belum diukur.
+
+Gambar diam di `public/images/beranda` diambil dari adegannya dalam empat bentuk layar, jadi perlu diambil ulang jika kamera, cahaya, atau botol berubah. Untuk mengambilnya di komputer tanpa GPU, build dengan `VITE_SCENE_LOCKED=1` supaya penurunan kualitas otomatis mati.

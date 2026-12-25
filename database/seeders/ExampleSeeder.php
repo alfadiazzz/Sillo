@@ -27,6 +27,13 @@ class ExampleSeeder extends Seeder
         ['Garam Laut', 'Asin, bersih, dan terang.', 'Segar', 'Ceria', 'Santai', [39_000, 88_000, 165_000], [[100, 0]]],
     ];
 
+    /** Warna cairan dan bahan untuk adegan beranda, menurut urutan parfum di atas. */
+    private const SCENES = [
+        0 => ['#8a4a16', ['cedarwood', 'kayu-manis']],
+        1 => ['#c9b45a', ['bergamot', 'lemon']],
+        2 => ['#c98a2e', ['neroli', 'teh-hitam']],
+    ];
+
     public function run(StockService $stock): void
     {
         if (! app()->environment('local', 'testing')) {
@@ -42,6 +49,8 @@ class ExampleSeeder extends Seeder
                 'brand' => 'Merek Contoh',
                 'tagline' => $tagline,
                 'is_visible' => true,
+                'scene_color' => self::SCENES[$i][0] ?? null,
+                'scene_ingredients' => self::SCENES[$i][1] ?? null,
             ]);
 
             if (! $perfume->wasRecentlyCreated) {

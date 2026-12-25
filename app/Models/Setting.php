@@ -31,4 +31,14 @@ class Setting extends Model
     {
         return (int) (static::query()->find('shrinkage')->value ?? 3);
     }
+
+    /**
+     * Perkiraan pemakaian per ukuran yang ditulis pemilik. Kosong berarti tidak ditampilkan.
+     *
+     * @return array<int|string, string>
+     */
+    public static function usageEstimates(): array
+    {
+        return (array) (static::query()->find('usage_estimates')->value ?? []);
+    }
 }

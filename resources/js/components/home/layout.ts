@@ -3,12 +3,12 @@ import type { Pose } from './film';
 export const FOV = 30;
 export const WALL_Z = -2.5;
 
-/** Lebar kata SILLO di kata-sillo.svg, dari tepi "S" sampai tepi "o". */
-export const WORD_UNITS = 1344;
-/** Tinggi huruf terbesar, yaitu "S" dan "o". */
-const WORD_RATIO = 351 / WORD_UNITS;
-/** Jarak pusat kata ke sisi kiri "o". Botol berdiri di sini supaya kedua "l" tetap terlihat. */
-const BOTTLE_OFFSET = 396 / WORD_UNITS;
+/** Lebar kata SILLO di berkas logo, dari tepi "S" sampai tepi "o". */
+export const WORD_UNITS = 211;
+/** Tinggi huruf terbesar, yaitu "o" beserta garisnya. */
+const WORD_RATIO = 58.2 / WORD_UNITS;
+/** Jarak pusat kata ke tepi kiri "o". Botol berdiri di sini supaya kedua "l" tetap terlihat. */
+const BOTTLE_OFFSET = 53 / WORD_UNITS;
 
 const TAN = Math.tan((FOV / 2) * (Math.PI / 180));
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;

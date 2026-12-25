@@ -1,7 +1,7 @@
 import { Link } from '@inertiajs/react';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { DISCLAIMER, LINKS } from '@/components/shop-footer';
-import { bigWordUrl } from '../brand';
+import { closingWordUrl } from '../brand';
 import { createInk } from '../ink';
 import { closingProgress } from '../magnet';
 import { chooseMode, SceneBoundary, Still } from '../opening';
@@ -158,7 +158,7 @@ export default function Closing() {
                             </h2>
                         </div>
                         <img
-                            src={bigWordUrl}
+                            src={closingWordUrl}
                             alt=""
                             width={1344}
                             height={351}

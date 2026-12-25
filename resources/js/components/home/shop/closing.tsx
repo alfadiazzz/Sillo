@@ -169,7 +169,7 @@ export default function Closing() {
                                         <li key={title}>
                                             <Link
                                                 href={href}
-                                                className="flex min-h-11 items-center underline-offset-4 hover:underline lg:min-h-9"
+                                                className="flex min-h-11 items-center underline-offset-4 hover:underline lg:min-h-9 lg:justify-end"
                                             >
                                                 {title}
                                             </Link>

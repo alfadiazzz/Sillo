@@ -177,7 +177,7 @@ export default function Closing() {
                                     ))}
                                 </ul>
                             </nav>
-                            <p className="mt-1 text-sm text-pretty text-[#dcd8cb] lg:mt-1.5 lg:max-w-60">
+                            <p className="mt-1 text-sm text-pretty text-[#dcd8cb] lg:mt-1.5 lg:max-w-60 lg:text-right">
                                 {DISCLAIMER}
                             </p>
                         </div>

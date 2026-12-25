@@ -27,6 +27,26 @@ Saat pertama masuk, admin diminta mengaktifkan verifikasi dua langkah. Simpan ko
 
 Di komputer sendiri, email tidak dikirim. Isinya ditulis ke `storage/logs/laravel.log`.
 
+## Akun tes
+
+Hanya untuk komputer sendiri. Repo ini terbuka untuk umum, jadi jangan memakai akun ini di server, dan jangan memakai kata sandinya di tempat lain. Seeder-nya menolak jalan kalau `APP_ENV` bukan `local`.
+
+```bash
+php artisan db:seed --class=TestAccountSeeder
+```
+
+| Akun    | Email                | Kata sandi         |
+| ------- | -------------------- | ------------------ |
+| Pembeli | `pembeli@sillo.test` | `sillo-lokal-2026` |
+| Admin   | `admin@sillo.test`   | `sillo-lokal-2026` |
+
+Admin wajib memakai verifikasi dua langkah. Setelah mengisi email dan kata sandi, pilih salah satu cara:
+
+- **Kode dari HP.** Buka Google Authenticator atau aplikasi sejenis, pilih "Masukkan kunci penyiapan", lalu isi kunci `SILLOKOMPUTERLOK` dengan jenis "Berdasarkan waktu". Ketik enam angka yang muncul.
+- **Kode pemulihan.** Tekan "masuk dengan kode pemulihan", lalu isi `lokal-satu`. Tiap kode hanya bisa dipakai sekali. Kode berikutnya: `lokal-dua`, `lokal-tiga`, `lokal-empat`, `lokal-lima`, `lokal-enam`, `lokal-tujuh`, `lokal-delapan`.
+
+Kalau kodenya habis atau kata sandinya terlanjur diganti, jalankan lagi perintah di atas. Akun lain tidak ikut berubah.
+
 ## Tes
 
 ```bash

@@ -22,6 +22,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string|null $top_notes
  * @property string|null $middle_notes
  * @property string|null $base_notes
+ * @property string|null $tagline
+ * @property string|null $impression
  */
 #[Fillable([
     'name', 'slug', 'brand', 'tagline', 'gender', 'concentration', 'release_year', 'top_notes',

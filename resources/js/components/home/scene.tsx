@@ -1,5 +1,5 @@
 import { useGLTF } from '@react-three/drei';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import type { RefObject } from 'react';
 import { ACESFilmicToneMapping, VSMShadowMap } from 'three';
@@ -72,6 +72,33 @@ function FrameWatch({ onSlow }: { onSlow: (hopeless: boolean) => void }) {
     return null;
 }
 
+/**
+ * Menyiapkan shader semua benda sebelum frame pertama tanpa menahan halaman,
+ * termasuk benda yang baru muncul di langkah berikutnya.
+ */
+function Prepare({ onDone }: { onDone: () => void }) {
+    const gl = useThree((state) => state.gl);
+    const scene = useThree((state) => state.scene);
+    const camera = useThree((state) => state.camera);
+    const done = useRef(onDone);
+
+    useEffect(() => {
+        let gone = false;
+
+        void gl.compileAsync(scene, camera).then(() => {
+            if (!gone) {
+                done.current();
+            }
+        });
+
+        return () => {
+            gone = true;
+        };
+    }, [gl, scene, camera]);
+
+    return null;
+}
+
 export default function Scene({
     section,
     panels,
@@ -99,6 +126,7 @@ export default function Scene({
     const invalidate = useRef<(() => void) | null>(null);
     const [labels, setLabels] = useState<CanvasTexture[] | null>(null);
     const [visible, setVisible] = useState(true);
+    const [compiled, setCompiled] = useState(false);
     const steps = [lite ? 1.5 : 2, 1, 0.75];
     const [level, setLevel] = useState(0);
 
@@ -174,7 +202,7 @@ export default function Scene({
     return (
         <Canvas
             aria-hidden="true"
-            frameloop={visible ? 'demand' : 'never'}
+            frameloop={visible && compiled ? 'demand' : 'never'}
             dpr={[Math.min(1, steps[level]), steps[level]]}
             shadows={{ type: VSMShadowMap }}
             camera={{ fov: FOV, near: 0.5, far: 60 }}
@@ -186,6 +214,8 @@ export default function Scene({
             }}
             onCreated={(state) => {
                 invalidate.current = state.invalidate;
+                // Pemeriksaan ini menahan halaman sampai tiap shader selesai.
+                state.gl.debug.checkShaderErrors = import.meta.env.DEV;
             }}
         >
             <FrameWatch onSlow={slower} />
@@ -199,6 +229,7 @@ export default function Scene({
                     choice={choice}
                     onReady={onReady}
                 />
+                <Prepare onDone={() => setCompiled(true)} />
             </Suspense>
         </Canvas>
     );

@@ -78,6 +78,9 @@ Alamatnya `/parfum/{slug}` dan `/koleksi`. Desainnya ada di Figma "Sillo", salin
 |---|---|
 | Bagian atas halaman parfum memakai botol decant Sillo, bukan foto botol asli seperti di PRD 6.4 | Disetujui pemilik. Foto botol asli dan foto kode batch tampil di sebelah penunjuk isi. |
 | Cairan di `public/images/botol` tembus pandang, warnanya dari `scene_color` | Satu gambar cukup untuk semua parfum. Parfum tanpa warna memakai warna emas. |
+| Bagian atas halaman parfum setinggi layar, sisi kirinya digelapkan | Diminta pemilik. Bagian krem tidak mengintip, dan tulisan di area beli mudah dibaca. |
+| Bayangan botol di dinding pada `lebar-*.webp` dan `kosong-lebar-*.webp` digambar ulang | Bayangan hasil render mirip lampu. Kalau gambarnya dirender ulang, perbaikan ini ikut hilang. |
+| "Notes utama" di bagian atas adalah notes pertama dari top, middle, dan base | Tulis notes yang paling terasa di urutan pertama saat mengisi data parfum. |
 | Bagian yang datanya kosong tidak ditampilkan | Tidak ada isian pengganti yang bisa dikira data asli. |
 | Judul "Kesan pemilik parfum" selalu disertai sumbernya | Isinya rangkuman ulasan Shopee dan Tokopedia, bukan ulasan pelanggan Sillo. Baris sumbernya tetap di kode (`components/impression-source.tsx`), jadi jangan mengisi kolom ini dengan pendapat lain. |
 | Sumber notes ditulis dengan nama situsnya | Sebagian notes tidak berasal dari situs resmi merek. |

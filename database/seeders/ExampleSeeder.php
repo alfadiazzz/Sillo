@@ -37,6 +37,16 @@ class ExampleSeeder extends Seeder
         2 => ['#c98a2e', ['neroli', 'teh-hitam']],
     ];
 
+    /** Top, middle, base notes dan waktu pakai, menurut urutan parfum di atas. */
+    private const DETAILS = [
+        ['Bergamot, lada hitam', 'Cedarwood, kayu manis', 'Sandalwood, amber', 'Malam hari, cuaca sejuk'],
+        ['Bergamot, lemon', 'Daun hijau, melati', 'Tanah basah, musk', 'Pagi sampai siang, kerja'],
+        ['Neroli, lemon', 'Melati, teh hitam', 'Musk, cedarwood', 'Siang hari, kerja'],
+        ['Kopi, kapulaga', 'Karamel, kayu manis', 'Vanila, tonka bean', 'Sore sampai malam, santai'],
+        ['Jeruk bali, bergamot', 'Neroli, daun hijau', 'Musk, cedarwood', 'Siang hari, olahraga'],
+        ['Garam laut, lemon', 'Lavender, sage', 'Musk, driftwood', 'Siang hari, santai'],
+    ];
+
     public function run(StockService $stock): void
     {
         if (! app()->environment('local', 'testing')) {
@@ -73,6 +83,7 @@ class ExampleSeeder extends Seeder
                 'tagline' => $tagline,
                 'is_visible' => true,
                 'impression' => $i === 0 ? '[CONTOH] Rangkuman ulasan pembeli tentang parfum ini tampil di sini.' : null,
+                ...array_combine(['top_notes', 'middle_notes', 'base_notes', 'best_for'], self::DETAILS[$i]),
                 'scene_color' => self::SCENES[$i][0] ?? null,
                 'scene_ingredients' => self::SCENES[$i][1] ?? null,
             ]);

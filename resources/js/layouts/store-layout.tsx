@@ -51,7 +51,12 @@ export default function StoreLayout({ children }: PropsWithChildren) {
                     <div
                         className={`${SHOP_CONTAINER} flex items-center justify-between py-1.5 md:py-5`}
                     >
-                        <Link href={home()} aria-label="Sillo, ke beranda">
+                        {/* Berkas logo punya ruang kosong di kiri, jadi digeser supaya hurufnya sejajar dengan isi. */}
+                        <Link
+                            href={home()}
+                            aria-label="Sillo, ke beranda"
+                            className="-ml-1.25 md:-ml-1.75"
+                        >
                             <Logo
                                 on={dark ? 'dark' : 'light'}
                                 className="w-20 md:w-28"

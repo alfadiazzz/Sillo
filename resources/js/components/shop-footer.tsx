@@ -3,12 +3,15 @@ import Logo from '@/components/logo';
 import { privacy, returns, shipping } from '@/routes/policy';
 import { show as track } from '@/routes/track';
 
-const LINKS = [
+export const LINKS = [
     { title: 'Lacak pesanan', href: track() },
     { title: 'Pengiriman', href: shipping() },
     { title: 'Pengembalian', href: returns() },
     { title: 'Privasi', href: privacy() },
 ];
+
+export const DISCLAIMER =
+    'Sillo menuang ulang parfum dari botol milik sendiri dan tidak berafiliasi dengan merek yang dijual.';
 
 export default function ShopFooter({
     container = 'mx-auto w-full max-w-7xl px-5 md:px-12',
@@ -39,10 +42,7 @@ export default function ShopFooter({
                             </Link>
                         ))}
                     </nav>
-                    <p className="text-sm text-[#c9c6b9]">
-                        Sillo menuang ulang parfum dari botol milik sendiri dan
-                        tidak berafiliasi dengan merek yang dijual.
-                    </p>
+                    <p className="text-sm text-[#c9c6b9]">{DISCLAIMER}</p>
                 </div>
             </div>
         </footer>

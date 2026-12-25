@@ -1,6 +1,5 @@
 import Seo from '@/components/seo';
 import Opening from '@/components/home/opening';
-import Closing from '@/components/home/shop/closing';
 import Entrances from '@/components/home/shop/entrances';
 import Picks from '@/components/home/shop/picks';
 import Questions from '@/components/home/shop/questions';
@@ -36,7 +35,6 @@ export default function Welcome({
             {spotlight && <Impression perfume={spotlight} />}
             <SamplePack />
             <Questions />
-            <Closing />
         </>
     );
 }

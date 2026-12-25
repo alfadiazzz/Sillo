@@ -3,28 +3,23 @@ import { useEffect, useState } from 'react';
 import type { PropsWithChildren } from 'react';
 import AccountLinks from '@/components/account-links';
 import Logo from '@/components/logo';
-import ShopFooter from '@/components/shop-footer';
+import { watchHome } from '@/components/home/magnet';
+import type { Tone } from '@/components/home/magnet';
+import Closing from '@/components/home/shop/closing';
 import { catalog, home } from '@/routes';
+
+const TONES: Record<Tone, string> = {
+    gelap: 'text-[#ede6d6]',
+    larut: 'pointer-events-none opacity-0 focus-within:pointer-events-auto focus-within:opacity-100',
+    krem: 'bg-background',
+    rak: 'bg-muted',
+};
 
 /** Beranda memenuhi lebar layar, dan navigasinya menempel di atas adegan. */
 export default function HomeLayout({ children }: PropsWithChildren) {
-    const [overScene, setOverScene] = useState(true);
+    const [tone, setTone] = useState<Tone>('gelap');
 
-    useEffect(() => {
-        const scene = document.getElementById('adegan');
-
-        if (!scene) {
-            return;
-        }
-
-        const observer = new IntersectionObserver(
-            ([entry]) => setOverScene(entry.isIntersecting),
-            { rootMargin: '0px 0px -95% 0px' },
-        );
-        observer.observe(scene);
-
-        return () => observer.disconnect();
-    }, []);
+    useEffect(() => watchHome(setTone), []);
 
     return (
         <div className="flex min-h-svh flex-col">
@@ -35,11 +30,14 @@ export default function HomeLayout({ children }: PropsWithChildren) {
                 Langsung ke isi
             </a>
             <header
-                className={`fixed inset-x-0 top-0 z-40 text-[#ede6d6] transition-colors ${overScene ? '' : 'bg-foreground'}`}
+                className={`fixed inset-x-0 top-0 z-40 transition-[color,background-color,opacity] ${TONES[tone]}`}
             >
                 <div className="mx-auto flex w-full max-w-[100rem] items-center justify-between px-5 py-3 md:px-12 md:py-5">
                     <Link href={home()} aria-label="Sillo, ke beranda">
-                        <Logo on="dark" className="w-20 md:w-28" />
+                        <Logo
+                            on={tone === 'gelap' ? 'dark' : 'light'}
+                            className="w-20 md:w-28"
+                        />
                     </Link>
                     <nav
                         aria-label="Utama"
@@ -66,7 +64,7 @@ export default function HomeLayout({ children }: PropsWithChildren) {
                 {children}
             </main>
 
-            <ShopFooter />
+            <Closing />
         </div>
     );
 }

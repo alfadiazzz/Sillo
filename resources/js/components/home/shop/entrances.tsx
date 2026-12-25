@@ -1,4 +1,5 @@
 import { Link } from '@inertiajs/react';
+import Panel from './panel';
 import { catalog } from '@/routes';
 import { show as quiz } from '@/routes/quiz';
 
@@ -28,27 +29,29 @@ const rowClass =
 
 export default function Entrances() {
     return (
-        <section className="mx-auto max-w-7xl px-5 py-20 md:px-12 md:py-32">
-            <h2 className="text-4xl leading-tight md:text-6xl">
-                Mau mulai dari mana?
-            </h2>
-            <ul className="mt-10 border-b border-border md:mt-16">
-                {ENTRANCES.map(({ title, text, action, href }) => (
-                    <li key={title}>
-                        <Link href={href} className={`group ${rowClass}`}>
-                            <span className="font-display text-2xl font-light md:text-4xl">
-                                {title}
-                            </span>
-                            <span className="text-lg text-muted-foreground">
-                                {text}
-                            </span>
-                            <span className="mt-2 font-medium underline underline-offset-4 group-hover:decoration-2 md:mt-0 md:text-right">
-                                {action}
-                            </span>
-                        </Link>
-                    </li>
-                ))}
-            </ul>
-        </section>
+        <Panel>
+            <div className="mx-auto w-full max-w-7xl px-5 py-20 md:px-12 md:py-32">
+                <h2 className="text-4xl leading-tight md:text-6xl">
+                    Mau mulai dari mana?
+                </h2>
+                <ul className="mt-10 border-b border-border md:mt-16">
+                    {ENTRANCES.map(({ title, text, action, href }) => (
+                        <li key={title}>
+                            <Link href={href} className={`group ${rowClass}`}>
+                                <span className="font-display text-2xl font-light md:text-4xl">
+                                    {title}
+                                </span>
+                                <span className="text-lg text-muted-foreground">
+                                    {text}
+                                </span>
+                                <span className="mt-2 font-medium underline underline-offset-4 group-hover:decoration-2 md:mt-0 md:text-right">
+                                    {action}
+                                </span>
+                            </Link>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        </Panel>
     );
 }

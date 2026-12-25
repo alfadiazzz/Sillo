@@ -29,7 +29,7 @@ const CROPS = [
 /** `wait` = gambar pembuka tampil dan kode 3D belum diminta. */
 type Mode = 'wait' | 'still' | 'lite' | 'full';
 
-function chooseMode(): Mode {
+export function chooseMode(): Mode {
     const connection = (
         navigator as Navigator & { connection?: { saveData?: boolean } }
     ).connection;
@@ -55,7 +55,7 @@ function chooseMode(): Mode {
 }
 
 /** Kalau adegan gagal dimuat, versi gambar diam menggantikannya. */
-class SceneBoundary extends Component<
+export class SceneBoundary extends Component<
     PropsWithChildren<{ onFail: () => void }>,
     { failed: boolean }
 > {
@@ -74,9 +74,16 @@ class SceneBoundary extends Component<
     }
 }
 
-function Still({ step, className = '' }: { step: number; className?: string }) {
-    const name = STILLS[step];
-
+export function Still({
+    name,
+    first = false,
+    className = '',
+}: {
+    name: string;
+    /** Gambar pembuka dimuat lebih dulu. */
+    first?: boolean;
+    className?: string;
+}) {
     return (
         <picture
             className={`pointer-events-none absolute inset-0 ${className}`}
@@ -91,8 +98,8 @@ function Still({ step, className = '' }: { step: number; className?: string }) {
             <img
                 src={`/images/beranda/${name}-lebar.webp`}
                 alt=""
-                fetchPriority={step === 0 ? 'high' : undefined}
-                loading={step === 0 ? undefined : 'lazy'}
+                fetchPriority={first ? 'high' : undefined}
+                loading={first ? undefined : 'lazy'}
                 className="size-full object-cover"
             />
         </picture>
@@ -166,6 +173,7 @@ export default function Opening({
             <section
                 ref={section}
                 id="adegan"
+                data-latar="gelap"
                 aria-label="Botol Sillo"
                 className="bg-foreground text-[#f4efe6]"
             >
@@ -174,7 +182,7 @@ export default function Opening({
                         key={name}
                         className="relative h-svh min-h-[34rem] overflow-hidden"
                     >
-                        <Still step={step} />
+                        <Still name={name} first={step === 0} />
                         <div className={panelClass(step)}>
                             {step === 1 ? (
                                 <ul
@@ -199,6 +207,7 @@ export default function Opening({
         <section
             ref={section}
             id="adegan"
+            data-latar="gelap"
             aria-label="Botol Sillo"
             style={{ height: `${(FILM_SCREENS + 1) * 100}svh` }}
             className="relative bg-foreground text-[#f4efe6]"
@@ -224,7 +233,8 @@ export default function Opening({
                     </div>
                 )}
                 <Still
-                    step={0}
+                    name={STILLS[0]}
+                    first
                     className={`transition-opacity duration-700 ${ready ? 'opacity-0' : ''}`}
                 />
 

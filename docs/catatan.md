@@ -132,3 +132,19 @@ Tidak ada pergeseran tata letak atau gulir horizontal. Nama tombol, label isian,
 - Email lewat SMTP sungguhan.
 - Cetak label di printer.
 - Server produksi. Panduannya ada di [TAYANG.md](TAYANG.md).
+
+## Penutup beranda dan gulir magnet (26 Desember 2026)
+
+| Keputusan | Alasan |
+|---|---|
+| Penutup beranda sekaligus menjadi footer-nya | Diminta: hijau memenuhi layar tanpa sisa bagian lain. Halaman lain tetap memakai footer biasa. |
+| Lima foto di lantai adalah render dari model 3D Sillo | Foto asli belum ada. Ganti `public/images/beranda/foto-*.webp` (800 x 600) dengan nama yang sama. |
+| Adegan 3D penutup hanya di komputer, HP memakai gambar diam | Aturan yang sama dengan adegan pembuka. |
+| Gulir ditarik oleh kode sendiri, bukan `scroll-snap` CSS | Bagian yang lebih tinggi dari layar, seperti rak parfum, tetap harus bisa digulir bebas. |
+| Tarikan, latar membesar, dan tinta mati jika perangkat meminta gerak dikurangi | Aksesibilitas. |
+
+Gambar `penutup-*.webp` diambil dari adegannya, jadi perlu diambil ulang jika kamera, cahaya, botol, atau foto lantainya berubah.
+
+Tes header keamanan gagal selama `composer dev` menyala, karena CSP memang dilonggarkan untuk server Vite. Matikan dulu sebelum menjalankan tes.
+
+Diperiksa di Chrome dengan roda gulir, sentuhan, dan tombol Tab. Safari dan HP sungguhan belum dicoba.

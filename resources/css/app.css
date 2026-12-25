@@ -111,6 +111,32 @@
     }
 }
 
+/* Bagian beranda. --masuk 0 sampai 1 diisi components/home/magnet.ts, --dari = warna bagian sebelumnya. */
+.latar {
+    --dari: var(--background);
+    overflow: clip;
+    background: var(--dari);
+}
+
+[data-latar='gelap'] + .latar {
+    --dari: #232b26;
+}
+
+[data-latar='rak'] + .latar {
+    --dari: var(--muted);
+}
+
+.latar-isi {
+    scale: calc(0.84 + 0.16 * var(--masuk, 1));
+    transform-origin: top;
+    border-radius: calc((1 - var(--masuk, 1)) * 4rem);
+    overflow: clip;
+}
+
+.penutup-diam {
+    scale: calc(1.16 - 0.16 * var(--buka, 1));
+}
+
 /* Animasi pembuka 1,5 detik di beranda. Garis logonya tergambar, lalu cairannya naik. */
 .pembuka {
     display: none;

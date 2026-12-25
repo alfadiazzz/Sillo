@@ -1,10 +1,11 @@
 import { Link } from '@inertiajs/react';
 import { button } from '@/components/shop/ui';
+import Panel from './panel';
 import { show as pack } from '@/routes/pack';
 
 export default function SamplePack() {
     return (
-        <section className="relative overflow-hidden bg-foreground text-[#f4efe6] max-sm:aspect-[9/16] sm:max-lg:aspect-square lg:h-[min(56rem,56vw)]">
+        <Panel surface="gelap" className="overflow-hidden">
             <picture className="absolute inset-0">
                 <source
                     media="(max-width: 639px)"
@@ -21,7 +22,7 @@ export default function SamplePack() {
                     className="size-full object-cover"
                 />
             </picture>
-            <div className="relative mx-auto flex h-full max-w-7xl flex-col px-5 pt-16 md:px-12 md:pt-20 lg:justify-center lg:pt-0">
+            <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col px-5 pt-24 md:px-12 lg:justify-center lg:pt-0">
                 <h2 className="max-w-2xl text-4xl leading-tight text-balance md:text-6xl lg:max-w-xl lg:text-5xl xl:text-6xl">
                     Lima wangi,{' '}
                     <span className="whitespace-nowrap">masing-masing</span> 2
@@ -38,6 +39,6 @@ export default function SamplePack() {
                     Susun paketmu
                 </Link>
             </div>
-        </section>
+        </Panel>
     );
 }

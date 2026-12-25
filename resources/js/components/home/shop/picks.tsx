@@ -3,6 +3,7 @@ import { BottleTile } from '@/components/shop/bottle';
 import { formatRupiah } from '@/lib/format';
 import { srcSet } from '@/lib/shop';
 import { perfume as perfumePage } from '@/routes';
+import Panel from './panel';
 import type { Pick } from '../types';
 
 const list = new Intl.ListFormat('id-ID', { type: 'conjunction' });
@@ -36,12 +37,8 @@ function Photo({ perfume }: { perfume: Pick }) {
 
 export default function Picks({ picks }: { picks: Pick[] }) {
     return (
-        <section
-            id="koleksi"
-            tabIndex={-1}
-            className="scroll-mt-16 bg-muted outline-none"
-        >
-            <div className="mx-auto max-w-7xl px-5 py-20 md:px-12 md:py-32">
+        <Panel surface="rak" id="koleksi" tabIndex={-1}>
+            <div className="mx-auto w-full max-w-7xl px-5 py-20 md:px-12 md:py-32">
                 <h2 className="text-4xl leading-tight md:text-6xl">
                     Yang sedang ada di rak
                 </h2>
@@ -90,6 +87,6 @@ export default function Picks({ picks }: { picks: Pick[] }) {
                     </ul>
                 )}
             </div>
-        </section>
+        </Panel>
     );
 }

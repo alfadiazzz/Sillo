@@ -76,7 +76,7 @@ function FrameWatch({ onSlow }: { onSlow: (hopeless: boolean) => void }) {
  * Menyiapkan shader semua benda sebelum frame pertama tanpa menahan halaman,
  * termasuk benda yang baru muncul di langkah berikutnya.
  */
-function Prepare({ onDone }: { onDone: () => void }) {
+export function Prepare({ onDone }: { onDone: () => void }) {
     const gl = useThree((state) => state.gl);
     const scene = useThree((state) => state.scene);
     const camera = useThree((state) => state.camera);

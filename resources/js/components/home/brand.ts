@@ -1,12 +1,10 @@
 import icon from '../../../../docs/brand/svg/sillo-ikon-latar-hijau.svg?raw';
-import logo from '../../../../docs/brand/svg/sillo-logo-untuk-latar-gelap.svg?raw';
+import bigWord from './kata-sillo.svg?raw';
 
 const toUrl = (svg: string) => `data:image/svg+xml,${encodeURIComponent(svg)}`;
 
-/** Kata Sillo raksasa: bentuk dari berkas logo, garisnya ditebalkan dan tepi kosongnya dipotong. */
-export const bigWord = logo
-    .replace('stroke-width="2.2"', 'stroke-width="5"')
-    .replace('viewBox="40 58 243 91"', 'viewBox="54 72.5 215 62"');
+/** Kata Sillo raksasa: S, I, dan O dari font Inter Display Bold, dua "l" tetap tabung seperti di logo. */
+export { bigWord };
 
 export const bigWordUrl = toUrl(bigWord);
 

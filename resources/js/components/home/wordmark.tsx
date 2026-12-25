@@ -3,12 +3,11 @@ import type { RefObject } from 'react';
 import { ShapeGeometry } from 'three';
 import type { BufferGeometry, MeshStandardMaterial } from 'three';
 import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
-import type { StrokeStyle } from 'three/addons/loaders/SVGLoader.js';
 import { bigWord } from './brand';
 import { WORD_UNITS } from './layout';
 
-/** Pusat huruf di berkas logo. */
-const CENTER = { x: 161.5, y: 103.5 };
+/** Pusat huruf di kata-sillo.svg. */
+const CENTER = { x: 672, y: 175.5 };
 
 type Piece = { geometry: BufferGeometry; color: string };
 
@@ -44,49 +43,20 @@ function toWall(source: BufferGeometry): BufferGeometry {
     return geometry;
 }
 
-function readLogo(): Piece[] {
-    const pieces: Piece[] = [];
-
-    for (const path of new SVGLoader().parse(bigWord).paths) {
-        const style = path.userData?.style as StrokeStyle & {
-            stroke?: string;
-            fill?: string;
-        };
-
-        if (style.stroke && style.stroke !== 'none') {
-            for (const subPath of path.subPaths) {
-                const geometry = SVGLoader.pointsToStroke(
-                    subPath.getPoints(48),
-                    style,
-                );
-
-                if (geometry) {
-                    pieces.push({ geometry, color: style.stroke });
-                }
-            }
-        }
-
-        if (style.fill && style.fill !== 'none') {
-            pieces.push({
-                geometry: new ShapeGeometry(path.toShapes(), 24),
-                color: style.fill,
-            });
-        }
-    }
-
-    return pieces.map(({ geometry, color }) => ({
-        geometry: toWall(geometry),
-        color,
+function readWord(): Piece[] {
+    return new SVGLoader().parse(bigWord).paths.map((path) => ({
+        geometry: toWall(new ShapeGeometry(path.toShapes(), 24)),
+        color: (path.userData as { style: { fill: string } }).style.fill,
     }));
 }
 
-/** Kata SILLO raksasa, bentuknya dibaca langsung dari berkas logo. */
+/** Kata SILLO raksasa, bentuknya dibaca langsung dari kata-sillo.svg. */
 export default function Wordmark({
     materialsRef,
 }: {
     materialsRef: RefObject<MeshStandardMaterial[]>;
 }) {
-    const pieces = useMemo(readLogo, []);
+    const pieces = useMemo(readWord, []);
 
     useEffect(
         () => () => pieces.forEach(({ geometry }) => geometry.dispose()),

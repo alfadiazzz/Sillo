@@ -151,7 +151,7 @@ export default function Closing() {
 
                     <div className="relative mx-auto flex h-full max-w-[100rem] flex-col px-5 pt-20 pb-4 md:px-12 md:pt-32 md:pb-12">
                         <div className="max-w-72 md:max-w-80">
-                            <h2 className="text-xl leading-[1.15] text-pretty md:text-2xl">
+                            <h2 className="text-xl leading-[1.15] text-pretty md:text-2xl [@media(max-height:30rem)]:text-base">
                                 Ada wangi yang mengingatkan kita pada rumah,
                                 hujan, atau seseorang. Semoga kamu menemukan
                                 wangimu.
@@ -160,9 +160,9 @@ export default function Closing() {
                         <img
                             src={bigWordUrl}
                             alt=""
-                            width={215}
-                            height={62}
-                            className="mx-auto mt-auto h-auto w-full max-w-[140svh] shrink-0 [@media(max-height:30rem)]:max-w-[90svh]"
+                            width={1344}
+                            height={351}
+                            className="mx-auto mt-auto h-auto w-full max-w-[150svh] shrink-0 [@media(max-height:30rem)]:max-w-[90svh]"
                         />
                         <div className="mt-4 flex flex-col gap-x-16 lg:absolute lg:top-32 lg:right-12 lg:mt-0 lg:flex-row-reverse">
                             <nav aria-label="Bantuan">

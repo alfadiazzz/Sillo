@@ -1,34 +1,27 @@
 import { Link, usePage } from '@inertiajs/react';
-import { dashboard, login, logout } from '@/routes';
+import { dashboard, login } from '@/routes';
 import { index as admin } from '@/routes/admin';
+import { show as cart } from '@/routes/cart';
 
 const linkClass =
-    'flex min-h-11 items-center hover:underline underline-offset-4';
+    'flex min-h-11 items-center whitespace-nowrap hover:underline underline-offset-4';
 
+/** Keranjang dan akun. Tombol keluar ada di halaman akun dan di menu admin. */
 export default function AccountLinks() {
-    const { auth } = usePage().props;
-
-    if (!auth.user) {
-        return (
-            <Link href={login()} className={linkClass}>
-                Masuk
-            </Link>
-        );
-    }
-
-    const isAdmin = auth.user.role === 'admin';
+    const { auth, cartCount } = usePage().props;
+    const [href, label] = !auth.user
+        ? [login(), 'Masuk']
+        : auth.user.role === 'admin'
+          ? [admin(), 'Admin']
+          : [dashboard(), 'Akun'];
 
     return (
         <>
-            <Link href={isAdmin ? admin() : dashboard()} className={linkClass}>
-                {isAdmin ? 'Admin' : 'Akun'}
+            <Link href={cart()} className={linkClass}>
+                Keranjang{cartCount > 0 && ` (${cartCount})`}
             </Link>
-            <Link
-                href={logout()}
-                as="button"
-                className={`cursor-pointer ${linkClass}`}
-            >
-                Keluar
+            <Link href={href} className={linkClass}>
+                {label}
             </Link>
         </>
     );

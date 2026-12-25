@@ -12,6 +12,8 @@ declare module '@inertiajs/core' {
             name: string;
             auth: Auth;
             sidebarOpen: boolean;
+            cartCount: number;
+            salesClosed: boolean;
             [key: string]: unknown;
         };
     }

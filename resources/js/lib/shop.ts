@@ -17,3 +17,49 @@ export type PerfumeCardData = {
 
 export const srcSet = (sources: ImageSource[]) =>
     sources.map(({ url, width }) => `${url} ${width}w`).join(', ');
+
+export type CartLine = {
+    key: string;
+    name: string;
+    brand: string;
+    slug: string | null;
+    color: string | null;
+    size: number;
+    quantity: number;
+    price: number;
+    seenPrice: number;
+    soldOut: boolean;
+};
+
+export type CartPack = {
+    key: string;
+    name: string;
+    perfumes: CartLine[];
+    /** harga sebelum diskon paket */
+    total: number;
+    price: number;
+    seenTotal: number;
+    soldOut: boolean;
+};
+
+export type CartData = {
+    lines: CartLine[];
+    packs: CartPack[];
+    count: number;
+    itemsTotal: number;
+    packDiscount: number;
+    voucher: { code: string; label: string; problem: string | null } | null;
+    voucherDiscount: number;
+    total: number;
+    soldOut: boolean;
+};
+
+export const cartMoney = (cart: CartData, shipping: number | null = null) => ({
+    count: cart.count,
+    items: cart.itemsTotal,
+    packDiscount: cart.packDiscount,
+    voucherCode: cart.voucher?.code ?? null,
+    voucherDiscount: cart.voucherDiscount,
+    shipping,
+    total: cart.total + (shipping ?? 0),
+});

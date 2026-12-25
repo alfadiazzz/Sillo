@@ -1,17 +1,19 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, router, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import ImpressionSource from '@/components/impression-source';
-import { BottleScene } from '@/components/shop/bottle';
+import { BottleScene, BottleTile } from '@/components/shop/bottle';
 import BrandVideo from '@/components/shop/brand-video';
 import type { BrandVideoData } from '@/components/shop/brand-video';
 import PerfumeCard from '@/components/shop/perfume-card';
+import { button, Stepper, textLink } from '@/components/shop/ui';
 import VolumeGauge from '@/components/volume-gauge';
 import { SHOP_CONTAINER } from '@/layouts/store-layout';
 import { formatMl, formatRupiah } from '@/lib/format';
 import { srcSet } from '@/lib/shop';
 import type { PerfumeCardData, Photo } from '@/lib/shop';
 import { catalog } from '@/routes';
+import { show as showCart, store as addToCart } from '@/routes/cart';
 
 /** Volume dalam persepuluh ml. */
 type Size = { size: number; price: number; available: number };
@@ -63,7 +65,63 @@ function Section({
     );
 }
 
-function SizePicker({ sizes }: { sizes: Size[] }) {
+type Added = { size: number; quantity: number; price: number };
+
+function AddedPanel({
+    perfume,
+    added,
+    onClose,
+}: {
+    perfume: Perfume;
+    added: Added;
+    onClose: () => void;
+}) {
+    return (
+        <div
+            role="status"
+            className="absolute inset-x-5 top-16 z-10 rounded-md bg-background p-5 text-foreground shadow-lg md:top-21 md:right-12 md:left-auto md:w-100 xl:right-20"
+        >
+            <p className="font-medium">Sudah masuk keranjang</p>
+            <div className="mt-3.5 flex items-center gap-3.5">
+                <BottleTile
+                    name={perfume.name}
+                    brand={perfume.brand}
+                    color={perfume.color}
+                    empty={false}
+                    className="w-14 shrink-0"
+                />
+                <div>
+                    <p className="font-medium">{perfume.name}</p>
+                    <p className="text-muted-foreground">
+                        {formatMl(added.size)}, {added.quantity} decant
+                    </p>
+                    <p>{formatRupiah(added.price * added.quantity)}</p>
+                </div>
+            </div>
+            <div className="mt-4.5 flex items-center gap-4.5">
+                <Link href={showCart()} className={button('dark', 'flex-1')}>
+                    Lihat keranjang
+                </Link>
+                <button type="button" onClick={onClose} className={textLink}>
+                    Lanjut memilih
+                </button>
+            </div>
+        </div>
+    );
+}
+
+function SizePicker({
+    perfumeId,
+    sizes,
+    onAdded,
+}: {
+    perfumeId: number;
+    sizes: Size[];
+    onAdded: (added: Added) => void;
+}) {
+    const { salesClosed, errors } = usePage().props;
+    const [quantity, setQuantity] = useState(1);
+    const [busy, setBusy] = useState(false);
     const buyable = sizes.filter(({ available }) => available > 0);
     const [chosen, setChosen] = useState(
         (buyable.find(({ size }) => size === 50) ?? buyable[0])?.size,
@@ -89,7 +147,10 @@ function SizePicker({ sizes }: { sizes: Size[] }) {
                             type="button"
                             aria-pressed={selected}
                             disabled={available === 0}
-                            onClick={() => setChosen(size)}
+                            onClick={() => {
+                                setChosen(size);
+                                setQuantity(1);
+                            }}
                             className={`min-h-17 flex-1 rounded-md border px-3 py-2 text-left leading-[1.45] transition-colors md:px-4 ${
                                 selected
                                     ? 'border-[#f4efe6] bg-[#f4efe6] text-foreground'
@@ -120,13 +181,54 @@ function SizePicker({ sizes }: { sizes: Size[] }) {
                     ? `Stoknya cukup untuk ${current.available} decant ${formatMl(current.size)}.`
                     : 'Isi botolnya tidak cukup lagi untuk satu decant.'}
             </p>
-            {current && (
-                <div className="mt-5 md:mt-8">
-                    <p className="font-medium">Pemesanan belum dibuka</p>
-                    <p className="text-[#d9d5c7]">
-                        Keranjang dan pembayaran sedang disiapkan.
-                    </p>
+            {current && salesClosed && (
+                <p className="mt-5 font-medium">
+                    Penjualan sedang ditutup, jadi parfum ini belum bisa
+                    dipesan.
+                </p>
+            )}
+            {current && !salesClosed && (
+                <div className="mt-5 flex max-w-104 gap-2.5 md:mt-7">
+                    <Stepper
+                        dark
+                        value={quantity}
+                        max={Math.min(20, current.available)}
+                        label={`decant ${formatMl(current.size)}`}
+                        disabled={busy}
+                        onChange={setQuantity}
+                    />
+                    <button
+                        type="button"
+                        disabled={busy}
+                        onClick={() =>
+                            router.post(
+                                addToCart(),
+                                {
+                                    perfume: perfumeId,
+                                    size: current.size,
+                                    quantity,
+                                },
+                                {
+                                    preserveScroll: true,
+                                    onStart: () => setBusy(true),
+                                    onFinish: () => setBusy(false),
+                                    onSuccess: () => {
+                                        onAdded({ ...current, quantity });
+                                        setQuantity(1);
+                                    },
+                                },
+                            )
+                        }
+                        className={button('gold', 'flex-1 px-2')}
+                    >
+                        Masukkan keranjang
+                    </button>
                 </div>
+            )}
+            {errors.quantity && (
+                <p role="alert" className="mt-3 max-w-104">
+                    {errors.quantity}
+                </p>
             )}
         </>
     );
@@ -134,9 +236,17 @@ function SizePicker({ sizes }: { sizes: Size[] }) {
 
 function Hero({ perfume }: { perfume: Perfume }) {
     const soldOut = perfume.sizes.every(({ available }) => available === 0);
+    const [added, setAdded] = useState<Added | null>(null);
 
     return (
         <section className="relative overflow-hidden bg-[#1f2925] text-[#ede6d6] lg:min-h-[max(48.75rem,43vw)]">
+            {added && (
+                <AddedPanel
+                    perfume={perfume}
+                    added={added}
+                    onClose={() => setAdded(null)}
+                />
+            )}
             <div className="relative h-115 overflow-hidden lg:absolute lg:inset-0 lg:h-full">
                 <BottleScene
                     name={perfume.name}
@@ -177,7 +287,12 @@ function Hero({ perfume }: { perfume: Perfume }) {
                             {perfume.tagline}
                         </p>
                     )}
-                    <SizePicker key={perfume.id} sizes={perfume.sizes} />
+                    <SizePicker
+                        key={perfume.id}
+                        perfumeId={perfume.id}
+                        sizes={perfume.sizes}
+                        onAdded={setAdded}
+                    />
                 </div>
             </div>
         </section>
@@ -387,7 +502,7 @@ export default function PerfumePage({
                     content={`Decant ${perfume.name} dari ${perfume.brand}, ${sizes} ml, dituang dari botol asli. ${perfume.tagline ?? ''}`.trim()}
                 />
             </Head>
-            <Hero perfume={perfume} />
+            <Hero key={perfume.id} perfume={perfume} />
             {perfume.bottles && (
                 <SourceBottle perfume={perfume} bottles={perfume.bottles} />
             )}

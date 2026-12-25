@@ -21,6 +21,30 @@ export function formatRupiah(amount: number): string {
     return `Rp${number.format(amount)}`;
 }
 
+const clock = new Intl.DateTimeFormat('id-ID', {
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZone: 'Asia/Jakarta',
+});
+
+const day = new Intl.DateTimeFormat('id-ID', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'Asia/Jakarta',
+});
+
+/** Jam WIB, misalnya "18.35". */
+export function formatClock(iso: string): string {
+    return clock.format(new Date(iso));
+}
+
+/** Tanggal WIB, misalnya "Jumat, 25 Desember 2026". */
+export function formatDay(iso: string): string {
+    return day.format(new Date(iso));
+}
+
 export function formatDateTime(iso: string): string {
     return dateTime.format(new Date(iso));
 }

@@ -17,16 +17,16 @@ void createInertiaApp({
         switch (true) {
             case name === 'welcome':
                 return HomeLayout;
-            case ['koleksi', 'parfum', 'error'].includes(name):
-                return StoreLayout;
             case name.startsWith('auth/'):
                 return AuthLayout;
+            case name === 'dashboard':
+                return ShopLayout;
             case name.startsWith('settings/'):
                 return [ShopLayout, SettingsLayout];
             case name.startsWith('admin/'):
                 return AdminLayout;
             default:
-                return ShopLayout;
+                return StoreLayout;
         }
     },
     strictMode: true,

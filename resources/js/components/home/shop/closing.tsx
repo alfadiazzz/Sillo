@@ -164,7 +164,7 @@ export default function Closing() {
                             height={62}
                             className="mx-auto mt-auto h-auto w-full max-w-[140svh] shrink-0 [@media(max-height:30rem)]:max-w-[90svh]"
                         />
-                        <div className="mt-4 flex flex-col gap-x-16 lg:absolute lg:top-32 lg:right-12 lg:mt-0 lg:flex-row">
+                        <div className="mt-4 flex flex-col gap-x-16 lg:absolute lg:top-32 lg:right-12 lg:mt-0 lg:flex-row-reverse">
                             <nav aria-label="Bantuan">
                                 <ul className="grid grid-cols-2 gap-x-6 sm:grid-cols-4 lg:grid-cols-1">
                                     {LINKS.map(({ title, href }) => (

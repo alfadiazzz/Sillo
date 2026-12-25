@@ -26,12 +26,6 @@ Baca berkas ini di awal setiap sesi.
 - Di dalam transaksi, kunci diambil dulu, baru data dibaca. MariaDB 11.6 ke atas menolak kunci atas data yang sudah berubah sejak snapshot dibuat.
 - Tes bersamaan memakai dua proses PHP. Saat `lockForUpdate` dihapus, tes ini gagal, jadi tesnya memang menguji kuncinya.
 
-### Belum ada
-
-- Halaman pengaturan. Susut masih memakai nilai bawaan 3 (0,3 ml) dari `Setting::shrinkage()`.
-- Kolom pembeli, alamat, dan uang di `orders`. Ditambahkan di tahap 3.
-- `StockService::pour` belum memeriksa status pesanan. Pemeriksaannya masuk ke alur tuang di tahap 4.
-
 ## Beranda 3D (25 Desember 2026)
 
 Mengikuti `PROMPT-BERANDA new.md`. Keenam langkah adegan, versi gambar diamnya, dan bagian toko di bawahnya sudah dibangun.
@@ -52,8 +46,7 @@ Mengikuti `PROMPT-BERANDA new.md`. Keenam langkah adegan, versi gambar diamnya, 
 
 Yang belum ada:
 
-- Perkiraan pemakaian per ukuran. Dibaca dari pengaturan `usage_estimates`, tetapi halaman admin untuk mengisinya belum dibuat. Selama kosong, barisnya tidak tampil.
-- Kuis dan paket coba. Pintu masuknya tampil dengan tulisan "Segera dibuka". Isi `href` di `components/home/shop/entrances.tsx` saat halamannya jadi.
+- Perkiraan pemakaian per ukuran. Diisi pemilik di `/admin/pengaturan`. Selama kosong, barisnya tidak tampil.
 - Foto dan stok botol parfum asli.
 - Angka fps di perangkat nyata. Di HP pemilik adegannya sudah lancar.
 
@@ -97,10 +90,45 @@ Alamatnya `/parfum/{slug}` dan `/koleksi`. Desainnya ada di Figma "Sillo", salin
 | Filter dihitung di PHP tanpa pembagian halaman | Stok dihitung per botol, dan isi rak hanya puluhan parfum. |
 | Kelompok tag `kegunaan` belum jadi filter | Tidak ada di desain. |
 
-Yang belum ada:
-
-- Tombol beli. Tempatnya berisi "Pemesanan belum dibuka" sampai tahap 3.
-- Ulasan pembeli dan wishlist, di tahap 6.
-- Data terstruktur dan sitemap untuk mesin pencari, di tahap 7.
-
 Dicoba di Chromium pada lebar 360, 768, 1024, 1440, dan 1920: tidak ada gulir horizontal atau error console, selain status 404 di halaman 404. Pemutar TikTok belum dicoba sampai videonya berjalan, karena jaringan tempat mencobanya tidak bisa membuka TikTok.
+
+## Transaksi sampai siap tayang, tahap 3 sampai 7 (26 Desember 2026)
+
+| Keputusan | Alasan |
+|---|---|
+| Pembayaran dan ongkir memakai versi tiruan selama kuncinya kosong, dan hanya di `local` atau `testing` | Di server, kunci yang kosong harus terlihat sebagai kesalahan. |
+| Pesanan tanpa akun masuk ke akun saat halaman Pesanan dibuka, setelah emailnya terverifikasi | Orang lain tidak bisa mengambil pesanan dengan mendaftar memakai email pembeli. |
+| Ulasan memakai nama depan penerima, dan pembeli diberi tahu di formulirnya | Nama lengkap tidak ikut terbuka di toko. |
+| Pembeli tanpa akun juga bisa menulis ulasan dari halaman pesanannya | Yang dibuktikan adalah pesanannya, bukan akunnya. |
+| Halaman "Tulis ulasan" mengikuti hasil edit pemilik di Figma | Layar 39. |
+| Kata sandi baru ditulis sekali, dengan tombol "Lihat" | Sesuai desain. Server tetap menerima konfirmasinya dari formulir. |
+| Bagian "Kapan dikirim" di halaman Pengiriman diisi dari `/admin/pengaturan` | Pemilik belum menentukan waktunya, jadi bagiannya tidak tampil selama kosong. |
+| Data produk tidak memuat nilai kalau belum ada ulasan | Tidak ada nilai buatan. |
+| `robots.txt` dan sitemap dibuat oleh aplikasi | Alamatnya mengikuti `APP_URL`. |
+| Header `Link` untuk preload dibuang | Ukurannya sekitar 8 KB dan bisa ditolak nginx. HTML sudah memuat preload yang sama. |
+| CSP hanya berlaku pada hasil build | Server Vite memakai port lain dan skrip sisipan. |
+| Animasi pembuka hanya di beranda, memakai berkas logo asli | Pengunjung yang datang dari Google ke halaman parfum tidak perlu menunggu. |
+| Warna, kata, dan ukuran label 50 x 30 mm masih contoh | Kertas label belum ditentukan pemilik. |
+
+### Hasil uji (26 Desember 2026)
+
+Alur kuis, paket coba, checkout tanpa akun, pembayaran tiruan, daftar tuang, resi, selesai, dan ulasan berjalan penuh di lebar 360 px.
+
+Kecepatan pada simulasi HP (1,6 Mbps, jeda 150 ms, CPU diperlambat 4 kali, dengan gzip dan SSR):
+
+| Halaman | LCP |
+|---|---|
+| Beranda | 1,2 detik |
+| Koleksi | 2,4 detik |
+| Parfum | 2,1 detik |
+| Kuis | 0,8 detik |
+| Paket coba | 2,2 detik |
+
+Tidak ada pergeseran tata letak atau gulir horizontal. Nama tombol, label isian, urutan judul, dan kontras teks di latar polos diperiksa dengan skrip. Pembaca layar sungguhan belum dicoba.
+
+### Belum terbukti
+
+- Midtrans dan RajaOngkir asli, termasuk kode layanan AnterAja, pemisah beberapa kurir, nama kolom tujuan, dan alamat Midtrans yang diizinkan CSP.
+- Email lewat SMTP sungguhan.
+- Cetak label di printer.
+- Server produksi. Panduannya ada di [TAYANG.md](TAYANG.md).

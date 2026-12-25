@@ -1,0 +1,131 @@
+# Panduan tayang
+
+Untuk satu VPS kecil dengan Ubuntu. Hosting bersama biasa umumnya tidak cukup, karena toko ini butuh Node.js dan queue yang terus menyala.
+
+Jangan menayangkan toko sebelum bagian "Sebelum menerima uang" di bawah selesai.
+
+## Yang dibutuhkan di server
+
+- PHP 8.3 atau lebih baru dengan ekstensi `gd` (mendukung WebP), `mysql`, `mbstring`, `intl`, `curl`, dan `zip`
+- MySQL 8 atau MariaDB, Node.js 22, Composer, nginx, dan Supervisor
+- Domain dengan HTTPS
+
+## Isi `.env`
+
+Salin `.env.example`, jalankan `php artisan key:generate`, lalu ubah baris berikut. Kunci hanya ditulis di berkas ini, tidak pernah di repo.
+
+| Baris | Isi |
+|---|---|
+| `APP_ENV` | `production` |
+| `APP_DEBUG` | `false` |
+| `APP_URL` | Alamat toko dengan `https://`. Dipakai di email, sitemap, dan data produk. |
+| `LOG_LEVEL` | `warning` |
+| `SESSION_SECURE_COOKIE` | `true` |
+| `DB_*` | Database dan pengguna khusus Sillo, bukan `root` |
+| `MAIL_*` | SMTP sungguhan. Tanpa ini pembeli tidak menerima email apa pun. |
+| `MIDTRANS_SERVER_KEY`, `MIDTRANS_CLIENT_KEY` | Kunci sandbox dulu |
+| `MIDTRANS_PRODUCTION` | `false` sampai pemilik memutuskan menerima uang sungguhan |
+| `RAJAONGKIR_API_KEY` | Kunci RajaOngkir V2 |
+
+Pembayaran dan ongkir tiruan tidak jalan di luar komputer lokal. Kalau kuncinya kosong, checkout gagal dengan jelas dan tidak diam-diam memakai angka palsu.
+
+## Memasang dan memperbarui
+
+```bash
+composer install --no-dev --optimize-autoloader
+npm ci
+npm run build:ssr
+php artisan migrate --force
+php artisan storage:link
+php artisan optimize
+php artisan queue:restart
+php artisan inertia:stop-ssr
+```
+
+Perintah terakhir membuat Supervisor menyalakan SSR lagi dengan kode baru. Cadangkan database sebelum setiap `migrate`.
+
+Admin pertama dibuat dengan `php artisan sillo:make-admin email-kamu@contoh.com`. Jangan menjalankan `db:seed` di server.
+
+## Proses yang harus terus menyala
+
+`/etc/supervisor/conf.d/sillo.conf`:
+
+```ini
+[program:sillo-queue]
+command=php /var/www/sillo/artisan queue:work --tries=3 --max-time=3600
+user=www-data
+autostart=true
+autorestart=true
+
+[program:sillo-ssr]
+command=php /var/www/sillo/artisan inertia:start-ssr
+user=www-data
+autostart=true
+autorestart=true
+stopasgroup=true
+killasgroup=true
+```
+
+- **Queue** mengirim email dan memproses foto.
+- **SSR** merender halaman di server untuk Google. Kalau mati, toko tetap jalan tetapi halamannya dirender di browser.
+
+Penjadwal dipasang di cron milik `www-data`. Tanpa baris ini, pesanan yang tidak dibayar tidak melepas stok.
+
+```
+* * * * * cd /var/www/sillo && php artisan schedule:run >> /dev/null 2>&1
+```
+
+## nginx
+
+Bagian yang penting saja. Versi PHP dan sertifikat disesuaikan dengan server.
+
+```nginx
+root /var/www/sillo/public;
+index index.php;
+client_max_body_size 20m;
+
+gzip on;
+gzip_types text/css application/javascript application/json image/svg+xml application/xml;
+
+location /build/ {
+    expires 1y;
+    add_header Cache-Control "public, immutable";
+}
+
+location / {
+    try_files $uri $uri/ /index.php?$query_string;
+}
+
+location ~ \.php$ {
+    include fastcgi_params;
+    fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+    fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
+}
+```
+
+Kompresi gzip wajib. Tanpa gzip, halaman utama tampil sekitar 3 detik di jaringan 4G lambat, dan dengan gzip sekitar 1,2 detik.
+
+Kalau memakai Cloudflare atau perantara lain, atur `trustProxies` di `bootstrap/app.php`. Tanpa itu, pembatasan percobaan menganggap semua pembeli berasal dari satu alamat IP.
+
+## Cadangan
+
+Dua hal yang tidak bisa dibuat ulang: database dan foto di `storage/app`. Buat cadangan tiap malam dan simpan salinannya di luar server.
+
+```bash
+mysqldump --single-transaction sillo | gzip > /var/backups/sillo-$(date +\%F).sql.gz
+tar -czf /var/backups/sillo-foto-$(date +\%F).tar.gz -C /var/www/sillo storage/app
+```
+
+Coba pulihkan sekali ke database kosong sebelum toko dibuka. Cadangan yang belum pernah dipulihkan belum tentu bisa dipakai.
+
+## Sebelum menerima uang
+
+1. Isi semua pengaturan di `/admin/pengaturan`: berat kemasan, kota asal, kurir yang sudah memastikan menerima parfum, kontak, dan waktu pengiriman.
+2. Di dashboard Midtrans sandbox, isi alamat notifikasi `https://domain-kamu/midtrans/notifikasi`.
+3. Bayar satu pesanan sandbox untuk tiap cara bayar. Pastikan jendela Midtrans terbuka dan status pesanan berubah sendiri. Kalau jendelanya kosong, lihat console browser: alamat yang ditolak perlu ditambahkan di `app/Http/Middleware/SecurityHeaders.php`.
+4. Cek ongkir ke beberapa kota dan bandingkan dengan situs kurirnya. Kode layanan AnterAja belum pernah dicoba dengan kunci asli.
+5. Lacak satu resi sungguhan.
+6. Pastikan email pesanan sampai dan tidak masuk spam.
+7. Setelah semuanya benar dan pemilik setuju, ganti ke kunci produksi dan ubah `MIDTRANS_PRODUCTION` menjadi `true`.
+
+Kalau ada masalah setelah dibuka, pakai "Tutup penjualan" di pengaturan. Checkout baru ditolak, tetapi pesanan yang sudah dibayar tetap bisa diproses.

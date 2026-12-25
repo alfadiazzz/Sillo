@@ -49,7 +49,7 @@ class ExampleSeeder extends Seeder
                 'brand' => 'Merek Contoh',
                 'tagline' => $tagline,
                 'is_visible' => true,
-                'impression' => $i === 0 ? '[CONTOH] Kesan pribadimu tentang parfum ini tampil di sini, dengan bahasamu sendiri.' : null,
+                'impression' => $i === 0 ? '[CONTOH] Rangkuman ulasan pembeli tentang parfum ini tampil di sini.' : null,
                 'scene_color' => self::SCENES[$i][0] ?? null,
                 'scene_ingredients' => self::SCENES[$i][1] ?? null,
             ]);

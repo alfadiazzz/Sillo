@@ -1,3 +1,6 @@
+import { Link } from '@inertiajs/react';
+import { catalog } from '@/routes';
+
 /** `href` kosong berarti halamannya belum dibuat, jadi barisnya belum bisa diklik. */
 const ENTRANCES = [
     {
@@ -10,13 +13,13 @@ const ENTRANCES = [
         title: 'Lihat semua koleksi',
         text: 'Parfum yang sedang ada di rak, dengan harganya.',
         action: 'Buka koleksi',
-        href: '#koleksi',
+        href: catalog.url(),
     },
     {
         title: 'Sesuai budget',
         text: 'Tentukan batas harga, lihat yang masuk.',
         action: 'Atur budget',
-        href: null,
+        href: `${catalog.url()}#harga`,
     },
 ];
 
@@ -54,9 +57,12 @@ export default function Entrances() {
                     return (
                         <li key={title}>
                             {href ? (
-                                <a href={href} className={`group ${rowClass}`}>
+                                <Link
+                                    href={href}
+                                    className={`group ${rowClass}`}
+                                >
                                     {content}
-                                </a>
+                                </Link>
                             ) : (
                                 <div className={rowClass}>{content}</div>
                             )}

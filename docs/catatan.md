@@ -47,15 +47,14 @@ Mengikuti `PROMPT-BERANDA new.md`. Keenam langkah adegan, versi gambar diamnya, 
 | Bahan yang belum punya model dilewati | Supaya bahan yang tampil selalu sesuai notes parfumnya. |
 | Kualitas turun bertahap saat di bawah 30 fps, lalu berganti ke gambar diam di langkah yang sama | Di bawah 10 fps langsung ke gambar diam, karena resolusi lebih rendah tidak akan cukup. |
 | Koleksi pilihan berisi enam parfum terbaru yang bisa dibeli | Belum ada pilihan manual dari admin. |
-| Bagian kesan pribadi memakai parfum pertama yang sudah punya kesan | Hilang sendiri kalau belum ada parfum yang bisa dibeli. |
+| Bagian kesan pemilik parfum memakai parfum pertama yang sudah punya kesan | Hilang sendiri kalau belum ada parfum yang bisa dibeli. |
 | Gambar diam langkah 6 memakai botol berlabel polos | Gambarnya tetap, sedangkan parfumnya bisa diganti dari admin. |
 
 Yang belum ada:
 
 - Perkiraan pemakaian per ukuran. Dibaca dari pengaturan `usage_estimates`, tetapi halaman admin untuk mengisinya belum dibuat. Selama kosong, barisnya tidak tampil.
-- Halaman parfum. Tombol "Lihat parfum ini" sementara menuju `#koleksi`, dan parfum di koleksi pilihan belum bisa diklik.
-- Kuis, katalog, filter budget, dan paket coba. Pintu masuknya tampil dengan tulisan "Segera dibuka". Isi `href` di `components/home/shop/entrances.tsx` saat halamannya jadi.
-- Foto botol, harga, stok, dan kesan pribadi parfum asli.
+- Kuis dan paket coba. Pintu masuknya tampil dengan tulisan "Segera dibuka". Isi `href` di `components/home/shop/entrances.tsx` saat halamannya jadi.
+- Foto dan stok botol parfum asli.
 - Angka fps di perangkat nyata. Di HP pemilik adegannya sudah lancar.
 
 Gambar diam di `public/images/beranda` diambil dari adegannya dalam empat bentuk layar, jadi perlu diambil ulang jika kamera, cahaya, atau botol berubah. Untuk mengambilnya di komputer tanpa GPU, build dengan `VITE_SCENE_LOCKED=1` supaya penurunan kualitas otomatis mati.
@@ -77,3 +76,31 @@ Selain kelancaran di HP, semuanya simulasi di komputer tanpa GPU.
 | Lighthouse mobile, Performance | 92 sampai 93 dengan gambar diam, 64 sampai 65 dengan 3D. Target 80 belum tercapai untuk 3D. Tanpa beban gambar GPU, perkiraannya 71 sampai 76. |
 | Error console | Tidak ada |
 | Memori setelah 5 kali keluar-masuk | Tetap 13,4 MB |
+
+## Halaman parfum dan katalog (25 Desember 2026)
+
+Alamatnya `/parfum/{slug}` dan `/koleksi`. Desainnya ada di Figma "Sillo", salinannya di `docs/desain/parfum-katalog`.
+
+| Keputusan | Alasan |
+|---|---|
+| Bagian atas halaman parfum memakai botol decant Sillo, bukan foto botol asli seperti di PRD 6.4 | Disetujui pemilik. Foto botol asli dan foto kode batch tampil di sebelah penunjuk isi. |
+| Cairan di `public/images/botol` tembus pandang, warnanya dari `scene_color` | Satu gambar cukup untuk semua parfum. Parfum tanpa warna memakai warna emas. |
+| Bagian yang datanya kosong tidak ditampilkan | Tidak ada isian pengganti yang bisa dikira data asli. |
+| Judul "Kesan pemilik parfum" selalu disertai sumbernya | Isinya rangkuman ulasan Shopee dan Tokopedia, bukan ulasan pelanggan Sillo. Baris sumbernya tetap di kode (`components/impression-source.tsx`), jadi jangan mengisi kolom ini dengan pendapat lain. |
+| Sumber notes ditulis dengan nama situsnya | Sebagian notes tidak berasal dari situs resmi merek. |
+| Pemutar TikTok atau YouTube baru dimuat setelah ditekan | Pembeli tidak dilacak sebelum memilih memutar. |
+| "Wanginya berdekatan" dihitung dari jumlah tag aroma yang sama | Hanya parfum yang bisa dibeli, paling banyak empat. |
+| Filter tersimpan di alamat, isian yang tidak dikenal diabaikan | Hasil filter bisa dibagikan, dan tautan lama tetap terbuka. |
+| Di dalam satu kelompok filter cukup cocok salah satu, antar kelompok harus cocok semua | Buah atau Manis, dan untuk Malam. |
+| Kalau ukuran dipilih, harga dan urutan ikut ukuran itu | Hanya parfum yang bisa dibeli dalam ukuran itu yang tampil. |
+| Parfum habis tetap tampil di urutan paling belakang | Bisa disembunyikan lewat filter. |
+| Filter dihitung di PHP tanpa pembagian halaman | Stok dihitung per botol, dan isi rak hanya puluhan parfum. |
+| Kelompok tag `kegunaan` belum jadi filter | Tidak ada di desain. |
+
+Yang belum ada:
+
+- Tombol beli. Tempatnya berisi "Pemesanan belum dibuka" sampai tahap 3.
+- Ulasan pembeli dan wishlist, di tahap 6.
+- Data terstruktur dan sitemap untuk mesin pencari, di tahap 7.
+
+Dicoba di Chromium pada lebar 360, 768, 1024, 1440, dan 1920: tidak ada gulir horizontal atau error console, selain status 404 di halaman 404. Pemutar TikTok belum dicoba sampai videonya berjalan, karena jaringan tempat mencobanya tidak bisa membuka TikTok.

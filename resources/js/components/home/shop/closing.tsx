@@ -152,9 +152,9 @@ export default function Closing() {
                     <div className="relative mx-auto flex h-full max-w-[100rem] flex-col px-5 pt-20 pb-4 md:px-12 md:pt-32 md:pb-12">
                         <div className="max-w-72 md:max-w-80">
                             <h2 className="text-xl leading-[1.15] text-pretty md:text-2xl">
-                                Sampai ketemu di wangi berikutnya. Coba dulu 2,
-                                5, atau 10 ml, lalu simpan yang paling cocok
-                                buatmu.
+                                Ada wangi yang mengingatkan kita pada rumah,
+                                hujan, atau seseorang. Semoga kamu menemukan
+                                wangimu.
                             </h2>
                         </div>
                         <img

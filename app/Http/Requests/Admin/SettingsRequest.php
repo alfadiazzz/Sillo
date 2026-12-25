@@ -45,6 +45,7 @@ class SettingsRequest extends FormRequest
             'contact' => ['present', 'array:email,whatsapp'],
             'contact.email' => ['nullable', 'email', 'max:255'],
             'contact.whatsapp' => ['nullable', 'regex:'.Phone::PATTERN],
+            'shipping_time' => ['nullable', 'string', 'max:300'],
             'usage_estimates' => ['present', 'array:20,50,100'],
             'usage_estimates.*' => ['nullable', 'string', 'max:80'],
         ];
@@ -81,6 +82,7 @@ class SettingsRequest extends FormRequest
                 'transfer' => (int) $fees['transfer'],
             ],
             'contact' => ['email' => $data['contact']['email'] ?? null, 'whatsapp' => $data['contact']['whatsapp'] ?? null],
+            'shipping_time' => $data['shipping_time'] ?? '',
             'usage_estimates' => array_filter($data['usage_estimates']),
             ...($data['origin'] ?? null) === null ? [] : ['origin' => Destination::open($data['origin'], 'origin')],
             'has_example_values' => false,

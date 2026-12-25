@@ -1,4 +1,5 @@
-import { Head, Link, router, usePage } from '@inertiajs/react';
+import Seo from '@/components/seo';
+import { Link, router, usePage } from '@inertiajs/react';
 import { Check } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { BottleTile } from '@/components/shop/bottle';
@@ -66,12 +67,10 @@ export default function SamplePackPage({
 
     return (
         <>
-            <Head title="Paket coba">
-                <meta
-                    name="description"
-                    content="Pilih lima parfum berbeda, masing-masing 2 ml, coba di rumah, lalu tentukan favoritmu."
-                />
-            </Head>
+            <Seo
+                title="Paket coba"
+                description="Pilih lima parfum berbeda, masing-masing 2 ml, coba di rumah, lalu tentukan favoritmu."
+            />
             <section className="relative h-160 overflow-hidden bg-foreground text-[#ede6d6] md:h-140">
                 <picture>
                     <source

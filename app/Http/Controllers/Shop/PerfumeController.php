@@ -9,11 +9,13 @@ use App\Enums\TagType;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\ImageSources;
 use App\Http\Resources\Shop\PerfumeCard;
+use App\Http\Resources\Shop\ProductSchema;
 use App\Models\Bottle;
 use App\Models\Perfume;
 use App\Models\PerfumeImage;
 use App\Models\PerfumePrice;
 use App\Models\Review;
+use App\Models\Setting;
 use App\Models\Tag;
 use App\Services\Stock\StockService;
 use App\Support\BrandVideo;
@@ -37,6 +39,14 @@ class PerfumeController extends Controller
         $available = $stock->availability([$perfume->id])[$perfume->id];
         $bottles = $perfume->bottles()->where('status', BottleStatus::Active)->orderBy('id')->get();
 
+        $sizes = array_values($perfume->prices->sortBy('size')->map(fn (PerfumePrice $price) => [
+            'size' => $price->size,
+            'price' => $price->price,
+            'available' => $available[$price->size],
+        ])->all());
+        $photos = $this->photos($perfume, $bottles);
+        $reviews = $this->reviews($perfume);
+
         return Inertia::render('parfum', [
             'perfume' => [
                 ...$perfume->only([
@@ -49,17 +59,14 @@ class PerfumeController extends Controller
                     'middle' => $perfume->middle_notes,
                     'base' => $perfume->base_notes,
                 ],
-                'sizes' => array_values($perfume->prices->sortBy('size')->map(fn (PerfumePrice $price) => [
-                    'size' => $price->size,
-                    'price' => $price->price,
-                    'available' => $available[$price->size],
-                ])->all()),
+                'sizes' => $sizes,
                 'bottles' => $this->bottles($bottles),
-                'photos' => $this->photos($perfume, $bottles),
+                'photos' => $photos,
                 'video' => BrandVideo::make($perfume->official_video_url),
             ],
             'wished' => $request->user()?->wishlist()->whereKey($perfume->id)->exists() ?? false,
-            'reviews' => $this->reviews($perfume),
+            'reviews' => $reviews,
+            'schema' => ProductSchema::make($perfume, $sizes, $photos, $reviews, Setting::salesClosed()),
             'similar' => $this->similar($perfume, $stock),
         ]);
     }

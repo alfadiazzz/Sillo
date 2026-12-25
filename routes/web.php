@@ -11,13 +11,22 @@ use App\Http\Controllers\Shop\OrderController;
 use App\Http\Controllers\Shop\PackController;
 use App\Http\Controllers\Shop\PaymentNotificationController;
 use App\Http\Controllers\Shop\PerfumeController;
+use App\Http\Controllers\Shop\PolicyController;
 use App\Http\Controllers\Shop\QuizController;
 use App\Http\Controllers\Shop\ReviewController;
+use App\Http\Controllers\Shop\SitemapController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
 Route::get('koleksi', CatalogController::class)->name('catalog');
 Route::get('parfum/{perfume:slug}', PerfumeController::class)->name('perfume');
+
+foreach (['shipping' => 'pengiriman', 'returns' => 'pengembalian', 'privacy' => 'privasi'] as $name => $page) {
+    Route::get($page, PolicyController::class)->defaults('page', $page)->name("policy.{$name}");
+}
+
+Route::get('sitemap.xml', [SitemapController::class, 'sitemap'])->name('sitemap');
+Route::get('robots.txt', [SitemapController::class, 'robots'])->name('robots');
 
 Route::get('kuis', [QuizController::class, 'show'])->name('quiz.show');
 Route::get('kuis/hasil', [QuizController::class, 'result'])->name('quiz.result');

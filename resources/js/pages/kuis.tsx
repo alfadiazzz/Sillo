@@ -1,4 +1,5 @@
-import { Head, Link, router } from '@inertiajs/react';
+import Seo from '@/components/seo';
+import { Link, router } from '@inertiajs/react';
 import { Check } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import Logo from '@/components/logo';
@@ -154,12 +155,10 @@ export default function Quiz({
 
     return (
         <div className="relative flex min-h-svh flex-col bg-[#1f2925] text-[#ede6d6] md:bg-foreground">
-            <Head title="Bantu aku pilih">
-                <meta
-                    name="description"
-                    content="Jawab lima pertanyaan, lalu dapat saran parfum dari koleksi yang sedang ada."
-                />
-            </Head>
+            <Seo
+                title="Bantu aku pilih"
+                description="Jawab lima pertanyaan, lalu dapat saran parfum dari koleksi yang sedang ada."
+            />
             <img
                 src="/images/halaman/kuis.webp"
                 alt=""

@@ -1,4 +1,5 @@
-import { Head, Link, router, usePage } from '@inertiajs/react';
+import Seo from '@/components/seo';
+import { Link, router, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import ImpressionSource from '@/components/impression-source';
@@ -589,11 +590,13 @@ export default function PerfumePage({
     perfume,
     wished,
     reviews,
+    schema,
     similar,
 }: {
     perfume: Perfume;
     wished: boolean;
     reviews: Reviews;
+    schema: Record<string, unknown>;
     similar: PerfumeCardData[];
 }) {
     const sizes = list.format(
@@ -602,12 +605,12 @@ export default function PerfumePage({
 
     return (
         <>
-            <Head title={`${perfume.name}, ${perfume.brand}`}>
-                <meta
-                    name="description"
-                    content={`Decant ${perfume.name} dari ${perfume.brand}, ${sizes} ml, dituang dari botol asli. ${perfume.tagline ?? ''}`.trim()}
-                />
-            </Head>
+            <Seo
+                title={`${perfume.name}, ${perfume.brand}`}
+                description={`Decant ${perfume.name} dari ${perfume.brand}, ${sizes} ml, dituang dari botol asli. ${perfume.tagline ?? ''}`.trim()}
+                image={perfume.photos[0]?.sources.at(-1)?.url}
+                schema={schema}
+            />
             <Hero key={perfume.id} perfume={perfume} wished={wished} />
             {perfume.bottles && (
                 <SourceBottle perfume={perfume} bottles={perfume.bottles} />

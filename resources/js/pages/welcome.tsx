@@ -1,4 +1,4 @@
-import { Head } from '@inertiajs/react';
+import Seo from '@/components/seo';
 import Opening from '@/components/home/opening';
 import Closing from '@/components/home/shop/closing';
 import Entrances from '@/components/home/shop/entrances';
@@ -26,12 +26,10 @@ export default function Welcome({
 }) {
     return (
         <>
-            <Head title="Decant parfum 2, 5, dan 10 ml">
-                <meta
-                    name="description"
-                    content="Decant parfum 2, 5, dan 10 ml, dituang dari botol asli koleksi pribadi."
-                />
-            </Head>
+            <Seo
+                title="Decant parfum 2, 5, dan 10 ml"
+                description="Decant parfum 2, 5, dan 10 ml, dituang dari botol asli koleksi pribadi."
+            />
             <Opening sizes={sizes} scents={scents} />
             <Entrances />
             <Picks picks={picks} />

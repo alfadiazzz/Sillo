@@ -1,4 +1,5 @@
-import { Head, router } from '@inertiajs/react';
+import Seo from '@/components/seo';
+import { router } from '@inertiajs/react';
 import { ChevronDown, Search, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import CatalogFilters, { GROUPS } from '@/components/shop/catalog-filters';
@@ -170,12 +171,10 @@ export default function CatalogPage({
 
     return (
         <div className={`${SHOP_CONTAINER} pt-5 pb-18 md:pt-10 md:pb-28`}>
-            <Head title="Koleksi">
-                <meta
-                    name="description"
-                    content="Semua parfum di rak Sillo dengan harga decant 2, 5, dan 10 ml. Saring menurut aroma, suasana, ukuran, dan harga."
-                />
-            </Head>
+            <Seo
+                title="Koleksi"
+                description="Semua parfum di rak Sillo dengan harga decant 2, 5, dan 10 ml. Saring menurut aroma, suasana, ukuran, dan harga."
+            />
             <h1 className="text-[2.75rem] leading-none md:text-[5.25rem]">
                 Koleksi
             </h1>

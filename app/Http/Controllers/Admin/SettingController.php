@@ -18,7 +18,7 @@ class SettingController extends Controller
     {
         $keys = [
             'sales_closed', 'shrinkage', 'packaging_cost', 'weights', 'couriers', 'blocked_provinces',
-            'payment_fees', 'contact', 'usage_estimates', 'has_example_values',
+            'payment_fees', 'contact', 'shipping_time', 'usage_estimates', 'has_example_values',
         ];
         /** @var array{label: string}|null $origin */
         $origin = Setting::read('origin');

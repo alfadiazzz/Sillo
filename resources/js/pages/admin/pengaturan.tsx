@@ -20,6 +20,7 @@ type Settings = {
     blocked_provinces: string[];
     payment_fees: { qris: number; gopay: number; transfer: number };
     contact: { email: string | null; whatsapp: string | null };
+    shipping_time: string;
     usage_estimates: Record<string, string>;
     has_example_values: boolean;
 };
@@ -57,6 +58,7 @@ export default function SettingsPage({
             email: settings.contact.email ?? '',
             whatsapp: settings.contact.whatsapp ?? '',
         },
+        shipping_time: settings.shipping_time,
         usage_estimates: Object.fromEntries(
             SIZES.map((size) => [size, settings.usage_estimates[size] ?? '']),
         ),
@@ -317,6 +319,21 @@ export default function SettingsPage({
                             { type: 'tel', placeholder: 'Belum diisi' },
                         )}
                     </Two>
+                </Block>
+                <Block
+                    title="Waktu pengiriman"
+                    text="Tampil di halaman Pengiriman. Kalau kosong, bagiannya tidak ditampilkan."
+                >
+                    {input(
+                        'shipping_time',
+                        'Kapan paket diserahkan ke kurir',
+                        data.shipping_time,
+                        (value) => form.setData('shipping_time', value),
+                        {
+                            maxLength: 300,
+                            placeholder: 'Berapa hari sejak pembayaran masuk',
+                        },
+                    )}
                 </Block>
                 <Block
                     title="Perkiraan pemakaian"

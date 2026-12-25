@@ -110,3 +110,55 @@
         outline-offset: 3px;
     }
 }
+
+/* Animasi pembuka 1,5 detik di beranda. Garis logonya tergambar, lalu cairannya naik. */
+.pembuka {
+    display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .putar-pembuka .pembuka {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        display: grid;
+        place-items: center;
+        background: var(--foreground);
+        pointer-events: none;
+        animation: pembuka-pergi 0.35s ease-in 1.15s forwards;
+    }
+
+    .pembuka svg {
+        width: min(60vw, 22rem);
+    }
+
+    .pembuka g:first-child > * {
+        stroke-dasharray: 180;
+        animation: pembuka-garis 0.8s ease-out backwards;
+    }
+
+    .pembuka g:last-child > * {
+        transform-box: fill-box;
+        transform-origin: bottom;
+        animation: pembuka-isi 0.6s ease-out 0.5s backwards;
+    }
+}
+
+@keyframes pembuka-garis {
+    from {
+        stroke-dashoffset: 180;
+    }
+}
+
+@keyframes pembuka-isi {
+    from {
+        transform: scaleY(0);
+    }
+}
+
+@keyframes pembuka-pergi {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}

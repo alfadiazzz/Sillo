@@ -34,6 +34,8 @@ class Setting extends Model
         // Persen disimpan per sepuluh ribu, jadi 0,7% sama dengan 70.
         'payment_fees' => ['qris' => 70, 'gopay' => 200, 'transfer' => 4000],
         'contact' => ['email' => null, 'whatsapp' => null],
+        // Tulisan pemilik tentang berapa lama sampai paket diserahkan ke kurir. Kosong berarti tidak ditampilkan.
+        'shipping_time' => '',
         'usage_estimates' => [],
         'pack_discount' => 0,
         'sales_closed' => false,

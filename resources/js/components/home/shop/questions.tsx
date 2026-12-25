@@ -9,7 +9,7 @@ const QUESTIONS = [
     },
     {
         question: 'Bagaimana menyimpan decant?',
-        answer: 'Simpan di tempat yang tidak terkena sinar matahari langsung.',
+        answer: 'Simpan di tempat yang sejuk dan lembap, jauh dari sinar matahari langsung.',
     },
     {
         question: 'Bagaimana pengirimannya?',

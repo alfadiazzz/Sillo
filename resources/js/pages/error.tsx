@@ -7,6 +7,10 @@ const MESSAGES: Record<number, { title: string; text: string }> = {
         title: 'Halaman ini tidak ada',
         text: 'Tautannya mungkin salah ketik, atau parfumnya sudah tidak ditampilkan.',
     },
+    423: {
+        title: 'Bagian ini belum dibuka',
+        text: 'Akun dan pemesanan baru bisa dipakai setelah Sillo dibuka. Koleksinya sudah bisa kamu lihat.',
+    },
     503: {
         title: 'Toko sedang diperbarui',
         text: 'Coba buka lagi beberapa menit lagi.',

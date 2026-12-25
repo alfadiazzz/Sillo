@@ -15,6 +15,7 @@ declare module '@inertiajs/core' {
             sidebarOpen: boolean;
             cartCount: number;
             salesClosed: boolean;
+            showcase: boolean;
             adminCounts: {
                 orders: number;
                 pours: number;

@@ -4,6 +4,17 @@ Untuk satu VPS kecil dengan Ubuntu. Hosting bersama biasa umumnya tidak cukup, k
 
 Jangan menayangkan toko sebelum bagian "Sebelum menerima uang" di bawah selesai.
 
+## Versi pamer di Vercel
+
+Hanya untuk melihat-lihat, tanpa biaya. Akun, pesanan, pembayaran, dan admin tidak dibuka, dan Google diminta tidak memasukkannya ke pencarian.
+
+1. Buka https://vercel.com/new dan masuk dengan akun GitHub pemilik repo.
+2. Impor repo Sillo, lalu tekan Deploy. Tidak ada kunci yang perlu diisi.
+
+Vercel membangun `Dockerfile.vercel` setiap kali `main` berubah. Datanya dari `database/data/pamer.json`, tanpa harga beli. Mengubah parfum di admin lokal tidak mengubah versi pamer sebelum berkas itu diperbarui. Pull request yang merusak image-nya ketahuan dari pemeriksaan `pamer`.
+
+Bagian lain di panduan ini untuk toko yang sungguhan.
+
 ## Yang dibutuhkan di server
 
 - PHP 8.3 atau lebih baru dengan ekstensi `gd` (mendukung WebP), `mysql`, `mbstring`, `intl`, `curl`, dan `zip`

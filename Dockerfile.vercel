@@ -1,0 +1,51 @@
+# Versi pamer Sillo untuk Vercel. Bukan untuk toko yang menerima pesanan, lihat docs/TAYANG.md.
+FROM dunglas/frankenphp:1-php8.4-bookworm AS base
+RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
+    && install-php-extensions intl zip
+WORKDIR /app
+ENV APP_ENV=production \
+    APP_DEBUG=false \
+    APP_LOCALE=id \
+    APP_NAME=Sillo \
+    SILLO_SHOWCASE=true \
+    INERTIA_SSR_ENABLED=false \
+    DB_CONNECTION=sqlite \
+    DB_DATABASE=/app/database/pamer.sqlite \
+    SESSION_DRIVER=cookie \
+    SESSION_SECURE_COOKIE=true \
+    CACHE_STORE=file \
+    QUEUE_CONNECTION=sync \
+    MAIL_MAILER=log \
+    LOG_CHANNEL=stderr
+
+FROM base AS build
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+COPY --from=node:22-bookworm-slim /usr/local/bin/node /usr/local/bin/node
+COPY --from=node:22-bookworm-slim /usr/local/lib/node_modules /usr/local/lib/node_modules
+RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
+    && ln -s ../lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx
+COPY composer.json composer.lock ./
+RUN composer install --no-dev --no-interaction --no-progress --no-scripts --prefer-dist
+COPY package.json package-lock.json ./
+RUN npm install --no-audit --no-fund
+COPY . .
+RUN mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
+    && composer dump-autoload --no-dev --classmap-authoritative
+# Kunci dibuat saat membangun supaya semua salinan server memakai kunci yang sama. APP_KEY dari Vercel tetap didahulukan.
+RUN echo "APP_KEY=" > .env && php artisan key:generate --force \
+    && touch database/pamer.sqlite \
+    && php artisan migrate --force \
+    && php artisan db:seed --class=ShowcaseSeeder --force \
+    && npm run build \
+    && php artisan view:cache \
+    && rm -rf node_modules storage/framework/cache/data/*
+
+FROM base AS runtime
+COPY --from=build --chown=www-data:www-data /app /app
+COPY Caddyfile /etc/frankenphp/Caddyfile
+RUN setcap CAP_NET_BIND_SERVICE=+eip /usr/local/bin/frankenphp \
+    && mkdir -p /config/caddy /data/caddy \
+    && chown -R www-data:www-data /config/caddy /data/caddy
+ENV PORT=80
+USER www-data
+CMD ["sh", "-c", "export APP_URL=\"${APP_URL:-https://${VERCEL_PROJECT_PRODUCTION_URL:-localhost}}\"; exec frankenphp run --config /etc/frankenphp/Caddyfile"]

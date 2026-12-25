@@ -17,7 +17,7 @@ const DARK = ['parfum', 'paket-coba'];
 export default function StoreLayout({ children }: PropsWithChildren) {
     const {
         component,
-        props: { salesClosed },
+        props: { salesClosed, showcase },
     } = usePage();
     const dark = DARK.includes(component);
     const checkout = component === 'checkout';
@@ -34,9 +34,13 @@ export default function StoreLayout({ children }: PropsWithChildren) {
                 <div className="bg-foreground text-[#ede6d6]">
                     <p className={`${SHOP_CONTAINER} py-3`}>
                         <strong className="font-medium">
-                            Penjualan sedang ditutup.
+                            {showcase
+                                ? 'Sillo belum dibuka.'
+                                : 'Penjualan sedang ditutup.'}
                         </strong>{' '}
-                        Pesanan yang sudah dibayar tetap kami kirim.
+                        {showcase
+                            ? 'Kamu bisa melihat koleksinya, tetapi belum bisa memesan.'
+                            : 'Pesanan yang sudah dibayar tetap kami kirim.'}
                     </p>
                 </div>
             )}

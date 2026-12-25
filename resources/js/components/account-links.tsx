@@ -8,7 +8,7 @@ const linkClass =
 
 /** Keranjang dan akun. Tombol keluar ada di halaman akun dan di menu admin. */
 export default function AccountLinks() {
-    const { auth, cartCount } = usePage().props;
+    const { auth, cartCount, showcase } = usePage().props;
     const [href, label] = !auth.user
         ? [login(), 'Masuk']
         : auth.user.role === 'admin'
@@ -20,9 +20,11 @@ export default function AccountLinks() {
             <Link href={cart()} className={linkClass}>
                 Keranjang{cartCount > 0 && ` (${cartCount})`}
             </Link>
-            <Link href={href} className={linkClass}>
-                {label}
-            </Link>
+            {!showcase && (
+                <Link href={href} className={linkClass}>
+                    {label}
+                </Link>
+            )}
         </>
     );
 }

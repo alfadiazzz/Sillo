@@ -1,3 +1,7 @@
+import { Link } from '@inertiajs/react';
+import { button } from '@/components/shop/ui';
+import { show as pack } from '@/routes/pack';
+
 export default function SamplePack() {
     return (
         <section className="relative overflow-hidden bg-foreground text-[#f4efe6] max-sm:aspect-[9/16] sm:max-lg:aspect-square lg:h-[min(56rem,56vw)]">
@@ -27,8 +31,12 @@ export default function SamplePack() {
                     Pilih lima parfum berbeda, coba di rumah, lalu tentukan
                     favoritmu.
                 </p>
-                {/* Halaman paket coba belum dibuat. */}
-                <p className="mt-5 text-[#c9c6b9]">Paket coba segera dibuka.</p>
+                <Link
+                    href={pack()}
+                    className={button('gold', 'mt-6 self-start')}
+                >
+                    Susun paketmu
+                </Link>
             </div>
         </section>
     );

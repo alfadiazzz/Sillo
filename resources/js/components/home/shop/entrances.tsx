@@ -1,13 +1,13 @@
 import { Link } from '@inertiajs/react';
 import { catalog } from '@/routes';
+import { show as quiz } from '@/routes/quiz';
 
-/** `href` kosong berarti halamannya belum dibuat, jadi barisnya belum bisa diklik. */
 const ENTRANCES = [
     {
         title: 'Bantu aku pilih',
         text: 'Jawab lima pertanyaan, dapat beberapa saran.',
         action: 'Mulai kuis',
-        href: null,
+        href: quiz.url(),
     },
     {
         title: 'Lihat semua koleksi',
@@ -33,42 +33,21 @@ export default function Entrances() {
                 Mau mulai dari mana?
             </h2>
             <ul className="mt-10 border-b border-border md:mt-16">
-                {ENTRANCES.map(({ title, text, action, href }) => {
-                    const content = (
-                        <>
+                {ENTRANCES.map(({ title, text, action, href }) => (
+                    <li key={title}>
+                        <Link href={href} className={`group ${rowClass}`}>
                             <span className="font-display text-2xl font-light md:text-4xl">
                                 {title}
                             </span>
                             <span className="text-lg text-muted-foreground">
                                 {text}
                             </span>
-                            {href ? (
-                                <span className="mt-2 font-medium underline underline-offset-4 group-hover:decoration-2 md:mt-0 md:text-right">
-                                    {action}
-                                </span>
-                            ) : (
-                                <span className="mt-2 text-muted-foreground md:mt-0 md:text-right">
-                                    Segera dibuka
-                                </span>
-                            )}
-                        </>
-                    );
-
-                    return (
-                        <li key={title}>
-                            {href ? (
-                                <Link
-                                    href={href}
-                                    className={`group ${rowClass}`}
-                                >
-                                    {content}
-                                </Link>
-                            ) : (
-                                <div className={rowClass}>{content}</div>
-                            )}
-                        </li>
-                    );
-                })}
+                            <span className="mt-2 font-medium underline underline-offset-4 group-hover:decoration-2 md:mt-0 md:text-right">
+                                {action}
+                            </span>
+                        </Link>
+                    </li>
+                ))}
             </ul>
         </section>
     );

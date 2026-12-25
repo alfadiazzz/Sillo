@@ -39,6 +39,12 @@ class PricingService
         return new Quote(array_values($lines), $packs, $itemsTotal, $packDiscount, $voucher, $problem, $voucherDiscount);
     }
 
+    /** Diskon satu paket coba, dibulatkan ke rupiah terdekat. */
+    public static function packDiscount(int $subtotal): int
+    {
+        return intdiv($subtotal * (int) Setting::read('pack_discount') + 50, 100);
+    }
+
     /** @return array<string, QuoteLine> */
     private function lines(Cart $cart): array
     {
@@ -87,14 +93,13 @@ class PricingService
      */
     private function packs(Cart $cart, array $lines): array
     {
-        $percent = (int) Setting::read('pack_discount');
         $packs = [];
 
         foreach ($cart->packs as $key => $pack) {
             $contents = array_filter($lines, fn (QuoteLine $line) => $line->pack === $key);
             $soldOut = collect($contents)->contains(fn (QuoteLine $line) => $line->soldOut);
             $subtotal = array_sum(array_map(fn (QuoteLine $line) => $line->subtotal(), $contents));
-            $discount = $soldOut ? 0 : intdiv($subtotal * $percent + 50, 100);
+            $discount = $soldOut ? 0 : self::packDiscount($subtotal);
 
             // Paket hanya dijual utuh, jadi satu isi yang habis menghentikan seluruh paketnya.
             foreach ($contents as $line) {

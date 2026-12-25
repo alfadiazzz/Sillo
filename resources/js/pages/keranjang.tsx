@@ -24,6 +24,7 @@ import {
     store as applyVoucher,
 } from '@/routes/cart/voucher';
 import { show as checkout } from '@/routes/checkout';
+import { show as quiz } from '@/routes/quiz';
 
 const rowClass = 'flex gap-3.5 border-t border-border py-4.5 md:gap-6 md:py-6';
 
@@ -274,7 +275,7 @@ function Empty() {
                 <Link href={catalog()} className={button()}>
                     Lihat koleksi
                 </Link>
-                <Link href="/kuis" className={textLink}>
+                <Link href={quiz()} className={textLink}>
                     Bantu aku pilih
                 </Link>
             </div>

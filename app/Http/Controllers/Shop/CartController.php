@@ -56,6 +56,30 @@ class CartController extends Controller
         return back();
     }
 
+    /** Hasil kuis dalam ukuran 2 ml. Yang sudah ada di keranjang tidak ditambah lagi. */
+    public function storeSamples(Request $request, StockService $stock): RedirectResponse
+    {
+        $data = $request->validate([
+            'perfumes' => ['required', 'array', 'max:5'],
+            'perfumes.*' => ['integer', 'distinct'],
+        ]);
+        $size = DecantSize::Ml2->value;
+        $cart = Cart::of($request);
+        $perfumes = Perfume::query()->where('is_visible', true)->whereKey($data['perfumes'])->with('prices')->get();
+        $available = $stock->availability($perfumes->modelKeys());
+
+        foreach ($perfumes as $perfume) {
+            $price = $perfume->prices->firstWhere('size', $size)?->price;
+
+            if ($price !== null && $available[$perfume->id][$size] > 0 && ! isset($cart->lines["{$perfume->id}-{$size}"])
+                && ! $cart->add($perfume->id, $size, 1, $price)) {
+                throw ValidationException::withMessages(['cart' => 'Keranjangmu sudah penuh. Selesaikan pesanan ini dulu.']);
+            }
+        }
+
+        return to_route('cart.show');
+    }
+
     public function update(Request $request, string $key): RedirectResponse
     {
         $data = $request->validate(['quantity' => ['required', 'integer', 'between:1,'.Cart::MAX_QUANTITY]]);

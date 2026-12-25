@@ -7,8 +7,10 @@ use App\Http\Controllers\Shop\CatalogController;
 use App\Http\Controllers\Shop\CheckoutController;
 use App\Http\Controllers\Shop\FakePaymentController;
 use App\Http\Controllers\Shop\OrderController;
+use App\Http\Controllers\Shop\PackController;
 use App\Http\Controllers\Shop\PaymentNotificationController;
 use App\Http\Controllers\Shop\PerfumeController;
+use App\Http\Controllers\Shop\QuizController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -17,9 +19,15 @@ Route::get('/', HomeController::class)->name('home');
 Route::get('koleksi', CatalogController::class)->name('catalog');
 Route::get('parfum/{perfume:slug}', PerfumeController::class)->name('perfume');
 
+Route::get('kuis', [QuizController::class, 'show'])->name('quiz.show');
+Route::get('kuis/hasil', [QuizController::class, 'result'])->name('quiz.result');
+Route::get('paket-coba', [PackController::class, 'show'])->name('pack.show');
+Route::post('paket-coba', [PackController::class, 'store'])->name('pack.store');
+
 Route::controller(CartController::class)->prefix('keranjang')->name('cart.')->group(function () {
     Route::get('/', 'show')->name('show');
     Route::post('/', 'store')->name('store');
+    Route::post('coba', 'storeSamples')->name('samples');
     Route::post('voucher', 'applyVoucher')->middleware('throttle:20,1')->name('voucher.store');
     Route::delete('voucher', 'removeVoucher')->name('voucher.destroy');
     Route::patch('{key}', 'update')->name('update');

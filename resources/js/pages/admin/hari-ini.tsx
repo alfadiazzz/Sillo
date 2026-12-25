@@ -1,6 +1,6 @@
 import { Head, Link } from '@inertiajs/react';
 import { adminHeading, AdminTitle } from '@/components/admin/ui';
-import { button, Notice, textLink } from '@/components/shop/ui';
+import { button, inlineLink, Notice, textLink } from '@/components/shop/ui';
 import VolumeGauge from '@/components/volume-gauge';
 import {
     formatDateTime,
@@ -86,7 +86,7 @@ export default function Today({
                     className="mb-8"
                 >
                     Berat paket, kota asal, dan kurir belum kamu pastikan.{' '}
-                    <Link href={settings()} className={textLink}>
+                    <Link href={settings()} className={inlineLink}>
                         Buka pengaturan
                     </Link>
                 </Notice>

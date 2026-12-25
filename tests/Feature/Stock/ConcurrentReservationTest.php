@@ -5,6 +5,9 @@ namespace Tests\Feature\Stock;
 use App\Models\Bottle;
 use App\Models\Order;
 use App\Models\Perfume;
+use App\Models\Setting;
+use App\Models\Voucher;
+use App\Models\VoucherUse;
 use Illuminate\Foundation\Testing\DatabaseTruncation;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
@@ -54,9 +57,34 @@ class ConcurrentReservationTest extends TestCase
         }
     }
 
+    public function test_the_last_voucher_use_goes_to_one_of_two_simultaneous_checkouts(): void
+    {
+        Setting::put('weights', ['20' => 10, '50' => 15, '100' => 25, 'box' => 100]);
+        Setting::put('origin', ['id' => 2, 'label' => 'Menteng, Jakarta Pusat']);
+        Setting::put('couriers', ['jne:REG']);
+        $jobs = [];
+
+        for ($i = 0; $i < self::ROUNDS; $i++) {
+            $perfume = Perfume::factory()->create();
+            $perfume->prices()->create(['size' => 50, 'price' => 50_000]);
+            Bottle::factory()->for($perfume)->create();
+            $jobs[] = 'voucher:'.Voucher::factory()->create(['code' => "BALAP{$i}", 'value' => 10, 'quota' => 1])->code.":{$perfume->id}";
+        }
+
+        [$first, $second] = $this->race($jobs, $jobs);
+
+        for ($i = 0; $i < self::ROUNDS; $i++) {
+            $outcome = [$first[$i], $second[$i]];
+            sort($outcome);
+            $this->assertSame(['berhasil', 'habis'], $outcome, 'Giliran '.($i + 1));
+        }
+
+        $this->assertSame([self::ROUNDS, self::ROUNDS], [VoucherUse::count(), Order::count()]);
+    }
+
     /**
-     * @param  list<int>  $a
-     * @param  list<int>  $b
+     * @param  list<int|string>  $a
+     * @param  list<int|string>  $b
      * @return array{list<string>, list<string>}
      */
     private function race(array $a, array $b): array

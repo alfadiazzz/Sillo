@@ -1,44 +1,49 @@
-// Components
-import { Form, Head } from '@inertiajs/react';
-import TextLink from '@/components/text-link';
-import { Button } from '@/components/ui/button';
-import { Spinner } from '@/components/ui/spinner';
+import { Form, Head, Link, setLayoutProps, usePage } from '@inertiajs/react';
+import { button, Notice, textLink } from '@/components/shop/ui';
 import { logout } from '@/routes';
+import { edit } from '@/routes/profile';
 import { send } from '@/routes/verification';
 
 export default function VerifyEmail({ status }: { status?: string }) {
+    const { auth } = usePage().props;
+
+    setLayoutProps({
+        title: 'Cek emailmu',
+        description: `Kami mengirim tautan ke ${auth.user.email}. Buka tautan itu supaya pesanan lamamu ikut masuk ke akun ini.`,
+    });
+
     return (
         <>
-            <Head title="Verifikasi email" />
-
+            <Head title="Cek emailmu" />
             {status === 'verification-link-sent' && (
-                <div className="mb-4 text-center text-sm font-medium text-foreground">
-                    Tautan verifikasi baru sudah dikirim ke emailmu.
-                </div>
+                <Notice
+                    role="status"
+                    title="Tautan baru sudah dikirim"
+                    className="mb-6"
+                />
             )}
-
-            <Form {...send.form()} className="space-y-6 text-center">
+            <Form {...send.form()}>
                 {({ processing }) => (
-                    <>
-                        <Button disabled={processing} variant="secondary">
-                            {processing && <Spinner />}
-                            Kirim ulang email verifikasi
-                        </Button>
-
-                        <TextLink
-                            href={logout()}
-                            className="mx-auto block text-sm"
-                        >
-                            Keluar
-                        </TextLink>
-                    </>
+                    <button
+                        type="submit"
+                        disabled={processing}
+                        className={button('line', 'w-full')}
+                    >
+                        Kirim ulang
+                    </button>
                 )}
             </Form>
+            <p className="mt-4.5 text-muted-foreground">
+                Tidak ada? Cek folder spam dulu.
+            </p>
+            <div className="mt-2 flex gap-6">
+                <Link href={edit()} className={textLink}>
+                    Ganti alamat email
+                </Link>
+                <Link href={logout()} as="button" className={textLink}>
+                    Keluar
+                </Link>
+            </div>
         </>
     );
 }
-
-VerifyEmail.layout = {
-    title: 'Verifikasi email',
-    description: 'Buka email dari kami, lalu klik tautan verifikasinya.',
-};

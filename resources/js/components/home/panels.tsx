@@ -1,5 +1,7 @@
+import { Link } from '@inertiajs/react';
 import type { ReactNode } from 'react';
 import { formatMl, formatRupiah } from '@/lib/format';
+import { perfume as perfumePage } from '@/routes';
 import type { Choice, Scent, SizeOption } from './types';
 
 const titleClass =
@@ -172,13 +174,12 @@ function Scents({
                     </div>
                 ))}
             </div>
-            {/* Halaman parfum belum ada, jadi tombol ini sementara menuju koleksi. */}
-            <a
-                href="#koleksi"
+            <Link
+                href={perfumePage(current.slug)}
                 className="mt-3 inline-flex min-h-11 items-center rounded-md bg-emas px-5 font-medium text-foreground hover:bg-[#d4b170] md:mt-6 md:min-h-12 md:px-6"
             >
                 Lihat parfum ini
-            </a>
+            </Link>
         </>
     );
 }

@@ -88,6 +88,41 @@ class StockService
     }
 
     /**
+     * Permintaan yang tidak muat kalau semuanya dibeli bersama, dengan cara pilih botol yang sama
+     * seperti `reserve`. Hanya perkiraan untuk keranjang, tanpa kunci dan tanpa menahan stok.
+     *
+     * @template TKey of array-key
+     *
+     * @param  array<TKey, array{perfume: int, size: int, quantity: int}>  $wants
+     * @return list<TKey>
+     */
+    public function shortages(array $wants): array
+    {
+        $shrinkage = Setting::shrinkage();
+        $bottles = Bottle::query()
+            ->whereIn('perfume_id', array_column($wants, 'perfume'))
+            ->where('status', BottleStatus::Active)
+            ->get();
+        $short = [];
+
+        foreach (collect($wants)->sortByDesc('size') as $key => $want) {
+            for ($i = 0; $i < $want['quantity']; $i++) {
+                $volume = $want['size'] + $shrinkage;
+                $bottle = $this->pick($bottles->toBase(), $want['perfume'], $volume);
+
+                if ($bottle === null) {
+                    $short[] = $key;
+                    break;
+                }
+
+                $bottle->reserved += $volume;
+            }
+        }
+
+        return $short;
+    }
+
+    /**
      * Menahan ml untuk semua item pesanan, atau tidak sama sekali.
      * Memanggilnya lagi untuk pesanan yang masih tertahan tidak mengubah apa pun.
      *
@@ -96,13 +131,14 @@ class StockService
     public function reserve(Order $order): void
     {
         $shrinkage = Setting::shrinkage();
+        $packaging = (int) Setting::read('packaging_cost');
         $decants = $this->decantsOf($order);
         $bottleIds = Bottle::query()
             ->whereIn('perfume_id', $decants->pluck('perfume_id')->unique())
             ->where('status', BottleStatus::Active)
             ->pluck('id');
 
-        DB::transaction(function () use ($order, $shrinkage, $decants, $bottleIds) {
+        DB::transaction(function () use ($order, $shrinkage, $packaging, $decants, $bottleIds) {
             $this->lockOrder($order->id);
             $bottles = $this->lockBottles($bottleIds)
                 ->filter(fn (Bottle $bottle) => $bottle->status === BottleStatus::Active);
@@ -113,16 +149,15 @@ class StockService
 
             foreach ($decants as $item) {
                 $volume = $item->size + $shrinkage;
-                $bottle = $bottles
-                    ->filter(fn (Bottle $bottle) => $bottle->perfume_id === $item->perfume_id && $bottle->free >= $volume)
-                    ->sortBy([['free', 'asc'], ['id', 'asc']])
-                    ->first() ?? throw new InsufficientStockException($item->perfume_id, $item->size);
+                $bottle = $this->pick($bottles, $item->perfume_id, $volume)
+                    ?? throw new InsufficientStockException($item->perfume_id, $item->size);
 
                 (new BottleAllocation)->forceFill([
                     'order_item_id' => $item->id,
                     'bottle_id' => $bottle->id,
                     'size' => $item->size,
                     'shrinkage' => $shrinkage,
+                    'cost' => (int) round($volume * $bottle->purchase_price / $bottle->initial_volume) + $packaging,
                     'status' => AllocationStatus::Reserved,
                 ])->save();
 
@@ -236,6 +271,19 @@ class StockService
             ->flatMap(fn (OrderItem $item) => array_fill(0, $item->quantity, $item))
             ->values()
             ->toBase();
+    }
+
+    /**
+     * Botol dengan volume bebas paling kecil yang masih cukup, supaya botol lama habis dulu.
+     *
+     * @param  Collection<int, Bottle>  $bottles
+     */
+    private function pick(Collection $bottles, int $perfumeId, int $volume): ?Bottle
+    {
+        return $bottles
+            ->filter(fn (Bottle $bottle) => $bottle->perfume_id === $perfumeId && $bottle->free >= $volume)
+            ->sortBy([['free', 'asc'], ['id', 'asc']])
+            ->first();
     }
 
     private function lockOrder(int $id): void

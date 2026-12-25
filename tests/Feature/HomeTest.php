@@ -114,7 +114,9 @@ class HomeTest extends TestCase
 
         $this->get('/')->assertInertia(fn (Assert $page) => $page
             ->where('picks.0.sizes', [20, 50])
-            ->where('picks.0.price', 40_000));
+            ->where('picks.0.price', 40_000)
+            ->where('picks.0.color', '#c6a15b')
+            ->has('picks.0.slug'));
     }
 
     public function test_a_pick_uses_its_first_finished_photo(): void

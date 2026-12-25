@@ -2,7 +2,7 @@ import { Form, Head, setLayoutProps } from '@inertiajs/react';
 import { REGEXP_ONLY_DIGITS } from 'input-otp';
 import { useMemo, useState } from 'react';
 import InputError from '@/components/input-error';
-import { Button } from '@/components/ui/button';
+import { button, textLink } from '@/components/shop/ui';
 import { Input } from '@/components/ui/input';
 import {
     InputOTP,
@@ -25,14 +25,14 @@ export default function TwoFactorChallenge() {
             return {
                 title: 'Kode pemulihan',
                 description: 'Isi salah satu kode pemulihan yang kamu simpan.',
-                toggleText: 'masuk dengan kode dari aplikasi',
+                toggleText: 'Masuk dengan kode dari aplikasi',
             };
         }
 
         return {
             title: 'Kode verifikasi',
             description: 'Isi 6 angka dari aplikasi autentikator di HP-mu.',
-            toggleText: 'masuk dengan kode pemulihan',
+            toggleText: 'Masuk dengan kode pemulihan',
         };
     }, [showRecoveryInput]);
 
@@ -65,7 +65,8 @@ export default function TwoFactorChallenge() {
                                     <Input
                                         name="recovery_code"
                                         type="text"
-                                        placeholder="Kode pemulihan"
+                                        aria-label="Kode pemulihan"
+                                        className="h-12"
                                         autoFocus={showRecoveryInput}
                                         required
                                     />
@@ -74,10 +75,11 @@ export default function TwoFactorChallenge() {
                                     />
                                 </>
                             ) : (
-                                <div className="flex flex-col items-center justify-center space-y-3 text-center">
-                                    <div className="flex w-full items-center justify-center">
+                                <div className="space-y-3">
+                                    <div className="flex">
                                         <InputOTP
                                             name="code"
+                                            aria-label="Kode 6 angka"
                                             maxLength={OTP_MAX_LENGTH}
                                             value={code}
                                             onChange={(value) => setCode(value)}
@@ -102,26 +104,21 @@ export default function TwoFactorChallenge() {
                                 </div>
                             )}
 
-                            <Button
+                            <button
                                 type="submit"
-                                className="w-full"
                                 disabled={processing}
+                                className={button('dark', 'w-full')}
                             >
                                 Lanjut
-                            </Button>
+                            </button>
 
-                            <div className="text-center text-sm text-muted-foreground">
-                                <span>atau </span>
-                                <button
-                                    type="button"
-                                    className="cursor-pointer text-foreground underline decoration-neutral-300 underline-offset-4 transition-colors duration-300 ease-out hover:decoration-current! dark:decoration-neutral-500"
-                                    onClick={() =>
-                                        toggleRecoveryMode(clearErrors)
-                                    }
-                                >
-                                    {authConfigContent.toggleText}
-                                </button>
-                            </div>
+                            <button
+                                type="button"
+                                className={textLink}
+                                onClick={() => toggleRecoveryMode(clearErrors)}
+                            >
+                                {authConfigContent.toggleText}
+                            </button>
                         </>
                     )}
                 </Form>

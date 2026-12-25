@@ -15,6 +15,7 @@ use Illuminate\Support\Carbon;
  * @property int $bottle_id
  * @property int $size persepuluh ml
  * @property int $shrinkage persepuluh ml
+ * @property int $cost rupiah, modal decant saat dipesan
  * @property AllocationStatus $status
  * @property Carbon|null $poured_at
  * @property-read int $volume
@@ -27,6 +28,7 @@ class BottleAllocation extends Model
         return [
             'size' => 'integer',
             'shrinkage' => 'integer',
+            'cost' => 'integer',
             'status' => AllocationStatus::class,
             'poured_at' => 'datetime',
         ];

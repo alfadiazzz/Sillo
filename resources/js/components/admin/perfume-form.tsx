@@ -202,7 +202,8 @@ export default function PerfumeForm({
                 </div>
                 <Field
                     id="impression"
-                    label="Kesan pribadimu"
+                    label="Kesan pemilik parfum"
+                    hint="Rangkuman ulasan pembeli di Shopee dan Tokopedia. Di toko, sumbernya ditulis otomatis di bawah kesan ini."
                     error={errors.impression}
                 >
                     {(props) => (
@@ -221,8 +222,8 @@ export default function PerfumeForm({
                     {text('best_for', 'Cocok dipakai kapan')}
                     {text(
                         'longevity',
-                        'Ketahanan menurut pengalamanmu',
-                        'Di toko ditandai sebagai pendapat pribadi.',
+                        'Ketahanan menurut pembeli',
+                        'Di toko ditambah kalimat "Di kulitmu bisa berbeda."',
                     )}
                     {text(
                         'official_video_url',

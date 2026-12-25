@@ -9,10 +9,12 @@ export default function VolumeGauge({
     remaining,
     initial,
     className = '',
+    captionClassName,
 }: {
     remaining: number;
     initial: number;
     className?: string;
+    captionClassName?: string;
 }) {
     const share = initial > 0 ? Math.min(1, remaining / initial) : 0;
     // Ujung cairan membulat, jadi tingginya tidak boleh kurang dari lebarnya.
@@ -43,7 +45,7 @@ export default function VolumeGauge({
                     className="fill-emas-tua"
                 />
             </svg>
-            <figcaption>
+            <figcaption className={captionClassName}>
                 Sisa sekitar {formatMl(Math.round(remaining / 10) * 10)} dari{' '}
                 {formatMl(initial)}
             </figcaption>

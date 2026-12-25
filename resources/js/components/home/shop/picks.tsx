@@ -1,23 +1,32 @@
+import { Link } from '@inertiajs/react';
+import { BottleTile } from '@/components/shop/bottle';
 import { formatRupiah } from '@/lib/format';
+import { srcSet } from '@/lib/shop';
+import { perfume as perfumePage } from '@/routes';
+import Panel from './panel';
 import type { Pick } from '../types';
 
 const list = new Intl.ListFormat('id-ID', { type: 'conjunction' });
 
-function Photo({ image }: { image: Pick['image'] }) {
+/** Botol Sillo berlabel nama parfum menggantikan foto yang belum ada. */
+function Photo({ perfume }: { perfume: Pick }) {
+    const { image } = perfume;
+
     if (!image || image.sources.length === 0) {
         return (
-            <div className="flex aspect-[4/5] items-end rounded-md bg-background p-3 text-sm text-muted-foreground md:p-5">
-                Foto botol belum ada
-            </div>
+            <BottleTile
+                name={perfume.name}
+                brand={perfume.brand}
+                color={perfume.color}
+                empty={perfume.soldOut}
+            />
         );
     }
 
     return (
         <img
             src={image.sources[0].url}
-            srcSet={image.sources
-                .map(({ url, width }) => `${url} ${width}w`)
-                .join(', ')}
+            srcSet={srcSet(image.sources)}
             sizes="(min-width: 768px) 30vw, 40vw"
             alt={image.alt}
             loading="lazy"
@@ -28,12 +37,8 @@ function Photo({ image }: { image: Pick['image'] }) {
 
 export default function Picks({ picks }: { picks: Pick[] }) {
     return (
-        <section
-            id="koleksi"
-            tabIndex={-1}
-            className="scroll-mt-16 bg-muted outline-none"
-        >
-            <div className="mx-auto max-w-7xl px-5 py-20 md:px-12 md:py-32">
+        <Panel surface="rak" id="koleksi" tabIndex={-1}>
+            <div className="mx-auto w-full max-w-7xl px-5 py-20 md:px-12 md:py-32">
                 <h2 className="text-4xl leading-tight md:text-6xl">
                     Yang sedang ada di rak
                 </h2>
@@ -47,12 +52,17 @@ export default function Picks({ picks }: { picks: Pick[] }) {
                         {picks.map((perfume) => (
                             <li
                                 key={perfume.id}
-                                className="grid grid-cols-[2fr_3fr] items-center gap-5 md:block"
+                                className="group relative grid grid-cols-[2fr_3fr] items-center gap-5 md:block"
                             >
-                                <Photo image={perfume.image} />
+                                <Photo perfume={perfume} />
                                 <div className="md:mt-5">
                                     <h3 className="text-2xl leading-snug md:text-3xl">
-                                        {perfume.name}
+                                        <Link
+                                            href={perfumePage(perfume.slug)}
+                                            className="inline-block py-0.5 underline-offset-4 group-hover:underline after:absolute after:inset-0"
+                                        >
+                                            {perfume.name}
+                                        </Link>
                                     </h3>
                                     <p>{perfume.brand}</p>
                                     {perfume.tagline && (
@@ -77,6 +87,6 @@ export default function Picks({ picks }: { picks: Pick[] }) {
                     </ul>
                 )}
             </div>
-        </section>
+        </Panel>
     );
 }

@@ -10,8 +10,16 @@ declare module '@inertiajs/core' {
     export interface InertiaConfig {
         sharedPageProps: {
             name: string;
+            siteUrl: string;
             auth: Auth;
             sidebarOpen: boolean;
+            cartCount: number;
+            salesClosed: boolean;
+            adminCounts: {
+                orders: number;
+                pours: number;
+                reviews: number;
+            } | null;
             [key: string]: unknown;
         };
     }

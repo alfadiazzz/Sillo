@@ -11,6 +11,8 @@ export type LabelText = { name: string; brand: string };
 
 async function loadImage(src: string): Promise<HTMLImageElement> {
     const image = new Image();
+    // Server Vite memakai port lain, dan gambar tanpa ini tidak bisa jadi tekstur.
+    image.crossOrigin = 'anonymous';
     image.src = src;
     await image.decode();
 

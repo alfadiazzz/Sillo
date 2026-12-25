@@ -17,13 +17,14 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string $brand
  * @property Gender $gender
  * @property bool $is_visible
- * @property string|null $scene_color warna cairan di beranda, hanya parfum yang mengisinya yang tampil di adegan
+ * @property string|null $scene_color warna cairan di beranda, dipakai di beranda dan gambar botol di toko
  * @property list<string>|null $scene_ingredients nilai SceneIngredient
  * @property string|null $top_notes
  * @property string|null $middle_notes
  * @property string|null $base_notes
  * @property string|null $tagline
  * @property string|null $impression
+ * @property string|null $official_video_url
  */
 #[Fillable([
     'name', 'slug', 'brand', 'tagline', 'gender', 'concentration', 'release_year', 'top_notes',
@@ -49,6 +50,20 @@ class Perfume extends Model
     public function prices(): HasMany
     {
         return $this->hasMany(PerfumePrice::class);
+    }
+
+    /**
+     * Ukuran yang punya harga dan stoknya cukup, dalam persepuluh ml.
+     *
+     * @param  array<int, int>  $available  jumlah decant per ukuran dari StockService
+     * @return list<int>
+     */
+    public function buyableSizes(array $available): array
+    {
+        return array_values($this->prices->pluck('size')
+            ->filter(fn (int $size) => $available[$size] > 0)
+            ->sort()
+            ->all());
     }
 
     /** @return HasMany<Bottle, $this> */

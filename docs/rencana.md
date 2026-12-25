@@ -93,20 +93,22 @@ Batas waktu 60 menit dikirim ke Snap **dengan `start_time`** dari waktu pesanan 
 
 ## 5. Tahapan
 
+Centang berarti kode dan tesnya sudah ada. Midtrans dan RajaOngkir baru dicoba dengan versi tiruan, karena kuncinya belum ada.
+
 Setiap tahap ditutup dengan tes lulus, uji di browser 360 px dan desktop, pembaruan `docs/catatan.md`, lalu laporan. Aku menunggu persetujuanmu sebelum lanjut.
 
 ### Tahap 1. Fondasi
 
 Hasil: kamu bisa masuk ke `/admin`, menambah parfum dan botol, mengoreksi stok, dan melihat riwayatnya.
 
-- [ ] **1.1 Proyek.** Starter kit React, `docs/` dan aset merek tanpa perubahan, `.env.example` tanpa nilai asli, tes di MySQL atau MariaDB, `docs/catatan.md`. Selesai jika tes bawaan lulus dan `npm run build:ssr` berhasil.
-- [ ] **1.2 Tema.** Warna PRD sebagai variabel Tailwind, huruf lokal, logo dari `docs/brand/svg`, tata letak toko dan admin.
-- [ ] **1.3 Role dan 2FA.** `users.role` bernilai `customer` atau `admin`. Admin dibuat lewat perintah `sillo:make-admin`, tidak bisa lewat pendaftaran. Tes:
+- [x] **1.1 Proyek.** Starter kit React, `docs/` dan aset merek tanpa perubahan, `.env.example` tanpa nilai asli, tes di MySQL atau MariaDB, `docs/catatan.md`. Selesai jika tes bawaan lulus dan `npm run build:ssr` berhasil.
+- [x] **1.2 Tema.** Warna PRD sebagai variabel Tailwind, huruf lokal, logo dari `docs/brand/svg`, tata letak toko dan admin.
+- [x] **1.3 Role dan 2FA.** `users.role` bernilai `customer` atau `admin`. Admin dibuat lewat perintah `sillo:make-admin`, tidak bisa lewat pendaftaran. Tes:
   - tamu dialihkan ke halaman masuk, pengguna biasa mendapat 403 di `/admin`
   - admin tanpa 2FA diarahkan untuk mengaktifkannya
   - mengirim `role=admin` saat mendaftar tidak berpengaruh
-- [ ] **1.4 Data.** Migrasi `perfumes`, `perfume_images`, `tags`, `perfume_tag`, `perfume_prices`, `bottles`, `stock_movements`, `orders`, `order_items`, `bottle_allocations`, `settings`. Tabel pesanan dibuat sekarang karena layanan stok membutuhkannya.
-- [ ] **1.5 `StockService`.** Tes ditulis dan gagal dulu, baru kodenya:
+- [x] **1.4 Data.** Migrasi `perfumes`, `perfume_images`, `tags`, `perfume_tag`, `perfume_prices`, `bottles`, `stock_movements`, `orders`, `order_items`, `bottle_allocations`, `settings`. Tabel pesanan dibuat sekarang karena layanan stok membutuhkannya.
+- [x] **1.5 `StockService`.** Tes ditulis dan gagal dulu, baru kodenya:
   - bebas 700, ukuran 50: tersedia 13
   - satu botol 100, dua decant 50: ditolak, tidak ada yang tertahan *(syarat 2)*
   - dua botol 30, satu decant 50: ditolak *(syarat 3)*
@@ -116,54 +118,54 @@ Hasil: kamu bisa masuk ke `/admin`, menambah parfum dan botol, mengoreksi stok, 
   - `release` dua kali: `reserved` tidak menjadi negatif
   - `adjust` tanpa alasan, atau di bawah `reserved`: ditolak
   - setelah rangkaian acak, jumlah `stock_movements` sama dengan isi botol
-- [ ] **1.6 Tes bersamaan.** Dua proses PHP terpisah memesan 5 ml dari botol bebas 53, diulang 20 kali. Setiap kali tepat satu berhasil *(syarat 1)*. Tes ini gagal, bukan dilewati, jika databasenya SQLite.
-- [ ] **1.7 Admin parfum dan botol.** Data, harga per ukuran, foto, tag, koreksi, riwayat. Unggahan hanya gambar dan diperiksa isinya. Data contoh bertanda "[CONTOH]" dan hanya bisa dijalankan di lokal.
+- [x] **1.6 Tes bersamaan.** Dua proses PHP terpisah memesan 5 ml dari botol bebas 53, diulang 20 kali. Setiap kali tepat satu berhasil *(syarat 1)*. Tes ini gagal, bukan dilewati, jika databasenya SQLite.
+- [x] **1.7 Admin parfum dan botol.** Data, harga per ukuran, foto, tag, koreksi, riwayat. Unggahan hanya gambar dan diperiksa isinya. Data contoh bertanda "[CONTOH]" dan hanya bisa dijalankan di lokal.
 
 ### Tahap 2. Toko
 
-- [ ] **2.1 `BottleGauge`** dengan properti `sisa` dan `isiAwal`: bentuk botol dari logo dan teks untuk pembaca layar. Diuji untuk kosong, penuh, dan beberapa botol.
-- [ ] **2.2 Beranda dan satu halaman parfum. Berhenti di sini dan tunjukkan kepadamu.**
-- [ ] **2.3 Katalog.** Cari, filter, dan urutan tersimpan di URL. Parfum habis berlabel "Habis" dan bisa disembunyikan. Ketersediaan dihitung dalam satu query agar tidak lambat.
-- [ ] **2.4 Keadaan halaman.** Kosong, memuat, gagal, dan habis di setiap halaman, ditambah SSR untuk halaman toko.
+- [x] **2.1 `BottleGauge`** dengan properti `sisa` dan `isiAwal`: bentuk botol dari logo dan teks untuk pembaca layar. Diuji untuk kosong, penuh, dan beberapa botol.
+- [x] **2.2 Beranda dan satu halaman parfum. Berhenti di sini dan tunjukkan kepadamu.**
+- [x] **2.3 Katalog.** Cari, filter, dan urutan tersimpan di URL. Parfum habis berlabel "Habis" dan bisa disembunyikan. Ketersediaan dihitung dalam satu query agar tidak lambat.
+- [x] **2.4 Keadaan halaman.** Kosong, memuat, gagal, dan habis di setiap halaman, ditambah SSR untuk halaman toko.
 
 ### Tahap 3. Transaksi
 
-- [ ] **3.1 Harga.** `PricingService` menghitung di server. Tes: harga palsu dari browser tidak mengubah total *(syarat 7)*.
-- [ ] **3.2 Keranjang dan checkout tamu.** Stok diperiksa ulang. Klik ganda tidak membuat dua pesanan.
-- [ ] **3.3 Ongkir.** Semua kurir nonaktif secara bawaan. Jika RajaOngkir gagal, tampil pesan dan tombol coba lagi, tidak pernah Rp0.
-- [ ] **3.4 Pembayaran** sesuai 4.3. Tes: notifikasi sama tiga kali, tanda tangan salah, `pending` setelah `settlement`, jumlah tidak cocok *(syarat 5)*, terlambat dengan stok ada dan habis *(syarat 6)*.
-- [ ] **3.5 Kedaluwarsa** lewat scheduler tiap menit *(syarat 4)*.
-- [ ] **3.6 Email dan lacak pesanan tamu.** Nomor pesanan sulit ditebak dan percobaan dibatasi. Pesanan orang lain tidak bisa dibuka *(syarat 11)*.
-- [ ] **3.7 Tutup penjualan** *(syarat 10)*.
+- [x] **3.1 Harga.** `PricingService` menghitung di server. Tes: harga palsu dari browser tidak mengubah total *(syarat 7)*.
+- [x] **3.2 Keranjang dan checkout tamu.** Stok diperiksa ulang. Klik ganda tidak membuat dua pesanan.
+- [x] **3.3 Ongkir.** Semua kurir nonaktif secara bawaan. Jika RajaOngkir gagal, tampil pesan dan tombol coba lagi, tidak pernah Rp0.
+- [x] **3.4 Pembayaran** sesuai 4.3. Tes: notifikasi sama tiga kali, tanda tangan salah, `pending` setelah `settlement`, jumlah tidak cocok *(syarat 5)*, terlambat dengan stok ada dan habis *(syarat 6)*.
+- [x] **3.5 Kedaluwarsa** lewat scheduler tiap menit *(syarat 4)*.
+- [x] **3.6 Email dan lacak pesanan tamu.** Nomor pesanan sulit ditebak dan percobaan dibatasi. Pesanan orang lain tidak bisa dibuka *(syarat 11)*.
+- [x] **3.7 Tutup penjualan** *(syarat 10)*.
 
 ### Tahap 4. Operasional
 
-- [ ] **4.1 Dashboard dan detail pesanan**, termasuk mencatat refund manual.
-- [ ] **4.2 Daftar tuang** per botol. Pesanan menjadi `dituang` setelah semua itemnya selesai.
-- [ ] **4.3 Label** siap cetak.
-- [ ] **4.4 Resi, pelacakan, dan selesai otomatis** setelah 7 hari.
-- [ ] **4.5 Laporan dan CSV.** Tes rumus untung dengan angka tetap. Mengubah harga parfum tidak mengubah laporan lama *(syarat 9)*. Sel CSV yang diawali `=`, `+`, `-`, atau `@` diamankan.
+- [x] **4.1 Dashboard dan detail pesanan**, termasuk mencatat refund manual.
+- [x] **4.2 Daftar tuang** per botol. Pesanan menjadi `dituang` setelah semua itemnya selesai.
+- [x] **4.3 Label** siap cetak.
+- [x] **4.4 Resi, pelacakan, dan selesai otomatis** setelah 7 hari.
+- [x] **4.5 Laporan dan CSV.** Tes rumus untung dengan angka tetap. Mengubah harga parfum tidak mengubah laporan lama *(syarat 9)*. Sel CSV yang diawali `=`, `+`, `-`, atau `@` diamankan.
 
 ### Tahap 5. Penemuan
 
-- [ ] **5.1 Kuis.** Lima pertanyaan dan skor dari tag. Aroma yang dihindari selalu menyingkirkan parfum. Jika yang cocok kurang dari tiga, tampilkan apa adanya.
-- [ ] **5.2 Paket coba.** Lima parfum berbeda ukuran 2 ml atau paket susunan admin, dengan aturan stok yang sama.
-- [ ] **5.3 Voucher.** Satu per pesanan, dihitung setelah diskon paket, tidak memotong ongkir. Kuota aman saat dipakai bersamaan.
-- [ ] **5.4 Uji alur penuh** dari kuis sampai kirim di layar HP *(syarat 12)*.
+- [x] **5.1 Kuis.** Lima pertanyaan dan skor dari tag. Aroma yang dihindari selalu menyingkirkan parfum. Jika yang cocok kurang dari tiga, tampilkan apa adanya.
+- [x] **5.2 Paket coba.** Lima parfum berbeda ukuran 2 ml atau paket susunan admin, dengan aturan stok yang sama.
+- [x] **5.3 Voucher.** Satu per pesanan, dihitung setelah diskon paket, tidak memotong ongkir. Kuota aman saat dipakai bersamaan.
+- [x] **5.4 Uji alur penuh** dari kuis sampai kirim di layar HP *(syarat 12)*.
 
 ### Tahap 6. Akun
 
-- [ ] **6.1 Alamat, riwayat pesanan, dan wishlist.** Pesanan tamu masuk ke akun hanya setelah emailnya terverifikasi.
-- [ ] **6.2 Ulasan.** Hanya dari pesanan selesai, satu per parfum per pesanan, tampil setelah disetujui. Admin wajib memilih alasan penolakan: spam atau kata kasar.
+- [x] **6.1 Alamat, riwayat pesanan, dan wishlist.** Pesanan tamu masuk ke akun hanya setelah emailnya terverifikasi.
+- [x] **6.2 Ulasan.** Hanya dari pesanan selesai, satu per parfum per pesanan, tampil setelah disetujui. Admin wajib memilih alasan penolakan: spam atau kata kasar.
 
 ### Tahap 7. Siap tayang
 
-- [ ] **7.1 SEO.** Judul, deskripsi, data produk terstruktur, sitemap.
-- [ ] **7.2 Aksesibilitas** WCAG 2.1 AA: keyboard dan pembaca layar.
-- [ ] **7.3 Kecepatan.** LCP di bawah 2,5 detik pada simulasi HP 4G.
-- [ ] **7.4 Keamanan.** Pemeriksaan menyeluruh, pembatasan percobaan, dan header.
-- [ ] **7.5 Animasi pembuka** 1,5 detik sesuai PRD.
-- [ ] **7.6 Halaman kebijakan** dan panduan tayang: SSR, queue, scheduler, dan cadangan database.
+- [x] **7.1 SEO.** Judul, deskripsi, data produk terstruktur, sitemap.
+- [x] **7.2 Aksesibilitas** WCAG 2.1 AA: keyboard dan pembaca layar.
+- [x] **7.3 Kecepatan.** LCP di bawah 2,5 detik pada simulasi HP 4G.
+- [x] **7.4 Keamanan.** Pemeriksaan menyeluruh, pembatasan percobaan, dan header.
+- [x] **7.5 Animasi pembuka** 1,5 detik sesuai PRD.
+- [x] **7.6 Halaman kebijakan** dan panduan tayang: SSR, queue, scheduler, dan cadangan database.
 
 Mode produksi Midtrans baru dinyalakan setelah kamu bilang siap.
 

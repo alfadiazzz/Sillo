@@ -1,114 +1,99 @@
-import { Form, Head } from '@inertiajs/react';
-import InputError from '@/components/input-error';
+import { Form, Head, Link } from '@inertiajs/react';
+import Field from '@/components/field';
 import PasswordInput from '@/components/password-input';
-import TextLink from '@/components/text-link';
-import { Button } from '@/components/ui/button';
+import { button, inlineLink, Notice, textLink } from '@/components/shop/ui';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Spinner } from '@/components/ui/spinner';
 import { register } from '@/routes';
 import { store } from '@/routes/login';
 import { request } from '@/routes/password';
+import { show as track } from '@/routes/track';
 
-type Props = {
+export default function Login({
+    status,
+    canResetPassword,
+}: {
     status?: string;
     canResetPassword: boolean;
-};
-
-export default function Login({ status, canResetPassword }: Props) {
+}) {
     return (
         <>
             <Head title="Masuk" />
-
+            {status && <Notice role="status" title={status} className="mb-6" />}
             <Form
                 {...store.form()}
                 resetOnSuccess={['password']}
-                className="flex flex-col gap-6"
+                className="space-y-4.5"
             >
                 {({ processing, errors }) => (
                     <>
-                        <div className="grid gap-6">
-                            <div className="grid gap-2">
-                                <Label htmlFor="email">Alamat email</Label>
+                        <Field id="email" label="Email" error={errors.email}>
+                            {(control) => (
                                 <Input
-                                    id="email"
+                                    {...control}
                                     type="email"
                                     name="email"
                                     required
                                     autoFocus
-                                    tabIndex={1}
                                     autoComplete="email"
                                     placeholder="nama@email.com"
+                                    className="h-12"
                                 />
-                                <InputError message={errors.email} />
-                            </div>
-
-                            <div className="grid gap-2">
-                                <div className="flex items-center">
-                                    <Label htmlFor="password">Kata sandi</Label>
-                                    {canResetPassword && (
-                                        <TextLink
-                                            href={request()}
-                                            className="ml-auto text-sm"
-                                            tabIndex={5}
-                                        >
-                                            Lupa kata sandi?
-                                        </TextLink>
-                                    )}
-                                </div>
+                            )}
+                        </Field>
+                        <Field
+                            id="password"
+                            label="Kata sandi"
+                            error={errors.password}
+                        >
+                            {(control) => (
                                 <PasswordInput
-                                    id="password"
+                                    {...control}
                                     name="password"
                                     required
-                                    tabIndex={2}
                                     autoComplete="current-password"
-                                    placeholder="Kata sandi"
+                                    placeholder="Kata sandimu"
                                 />
-                                <InputError message={errors.password} />
-                            </div>
-
-                            <div className="flex items-center space-x-3">
-                                <Checkbox
-                                    id="remember"
-                                    name="remember"
-                                    tabIndex={3}
-                                />
-                                <Label htmlFor="remember">Ingat aku</Label>
-                            </div>
-
-                            <Button
-                                type="submit"
-                                className="mt-4 w-full"
-                                tabIndex={4}
-                                disabled={processing}
-                                data-test="login-button"
-                            >
-                                {processing && <Spinner />}
-                                Masuk
-                            </Button>
+                            )}
+                        </Field>
+                        <div className="flex items-center justify-between gap-4">
+                            <label className="flex min-h-11 cursor-pointer items-center gap-3">
+                                <Checkbox name="remember" />
+                                Ingat aku
+                            </label>
+                            {canResetPassword && (
+                                <Link href={request()} className={textLink}>
+                                    Lupa kata sandi?
+                                </Link>
+                            )}
                         </div>
-
-                        <div className="text-center text-sm text-muted-foreground">
-                            Belum punya akun?{' '}
-                            <TextLink href={register()} tabIndex={5}>
-                                Daftar
-                            </TextLink>
-                        </div>
+                        <button
+                            type="submit"
+                            disabled={processing}
+                            className={button('dark', 'w-full')}
+                        >
+                            Masuk
+                        </button>
                     </>
                 )}
             </Form>
-
-            {status && (
-                <div className="mb-4 text-center text-sm font-medium text-foreground">
-                    {status}
-                </div>
-            )}
+            <p className="mt-6 text-muted-foreground">
+                Belum punya akun?{' '}
+                <Link href={register()} className={inlineLink}>
+                    Daftar
+                </Link>
+            </p>
+            <p className="mt-4 text-muted-foreground">
+                Memesan tanpa akun?{' '}
+                <Link href={track()} className={inlineLink}>
+                    Lacak pesanan
+                </Link>
+            </p>
         </>
     );
 }
 
 Login.layout = {
-    title: 'Masuk ke akunmu',
-    description: 'Pakai email dan kata sandi yang kamu daftarkan',
+    title: 'Masuk',
+    description: 'Untuk melihat pesanan, wishlist, dan alamat tersimpan.',
 };

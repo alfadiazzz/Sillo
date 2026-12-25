@@ -4,7 +4,7 @@ import { ShapeGeometry } from 'three';
 import type { BufferGeometry, MeshStandardMaterial } from 'three';
 import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
 import type { StrokeStyle } from 'three/addons/loaders/SVGLoader.js';
-import logo from '../../../../docs/brand/svg/sillo-logo-untuk-latar-gelap.svg?raw';
+import { bigWord } from './brand';
 import { WORD_UNITS } from './layout';
 
 /** Pusat huruf di berkas logo. */
@@ -47,7 +47,7 @@ function toWall(source: BufferGeometry): BufferGeometry {
 function readLogo(): Piece[] {
     const pieces: Piece[] = [];
 
-    for (const path of new SVGLoader().parse(logo).paths) {
+    for (const path of new SVGLoader().parse(bigWord).paths) {
         const style = path.userData?.style as StrokeStyle & {
             stroke?: string;
             fill?: string;
@@ -80,7 +80,7 @@ function readLogo(): Piece[] {
     }));
 }
 
-/** Kata SILLO raksasa, dibaca langsung dari berkas logo tanpa digambar ulang. */
+/** Kata SILLO raksasa, bentuknya dibaca langsung dari berkas logo. */
 export default function Wordmark({
     materialsRef,
 }: {

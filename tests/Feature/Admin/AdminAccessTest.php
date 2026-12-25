@@ -61,7 +61,7 @@ class AdminAccessTest extends TestCase
 
     public function test_admin_with_two_factor_can_enter(): void
     {
-        $this->actingAs(User::factory()->admin()->create())->get('/admin')->assertRedirect(route('admin.perfumes.index'));
+        $this->actingAs(User::factory()->admin()->create())->get('/admin')->assertOk();
         $this->get(route('admin.perfumes.index'))->assertOk();
     }
 

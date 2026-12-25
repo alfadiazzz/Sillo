@@ -14,7 +14,9 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property int $size persepuluh ml
  * @property int $quantity
  * @property int $unit_price rupiah
- * @property int|null $unit_cost rupiah
+ * @property int $discount rupiah, untuk seluruh item
+ * @property int $payment_fee rupiah, untuk seluruh item
+ * @property int|null $pack nomor paket coba di pesanan ini
  */
 class OrderItem extends Model
 {
@@ -25,7 +27,8 @@ class OrderItem extends Model
             'size' => 'integer',
             'quantity' => 'integer',
             'unit_price' => 'integer',
-            'unit_cost' => 'integer',
+            'discount' => 'integer',
+            'payment_fee' => 'integer',
         ];
     }
 
@@ -33,6 +36,12 @@ class OrderItem extends Model
     public function order(): BelongsTo
     {
         return $this->belongsTo(Order::class);
+    }
+
+    /** @return BelongsTo<Perfume, $this> */
+    public function perfume(): BelongsTo
+    {
+        return $this->belongsTo(Perfume::class);
     }
 
     /** @return HasMany<BottleAllocation, $this> */

@@ -1,3 +1,5 @@
+import type { ImageSource, PerfumeCardData } from '@/lib/shop';
+
 export type SizeOption = {
     /** Persepuluh ml. */
     size: number;
@@ -7,6 +9,7 @@ export type SizeOption = {
 
 export type Scent = {
     id: number;
+    slug: string;
     name: string;
     brand: string;
     color: string;
@@ -18,21 +21,14 @@ export type Scent = {
 export type Choice = { size: number; scent: number };
 
 /** Parfum di bagian koleksi pilihan. */
-export type Pick = {
-    id: number;
-    name: string;
-    brand: string;
-    tagline: string | null;
+export type Pick = PerfumeCardData & {
     price: number;
-    sizes: number[];
-    image: {
-        alt: string;
-        sources: { url: string; width: number }[];
-    } | null;
+    image: { alt: string; sources: ImageSource[] } | null;
 };
 
-/** Parfum di bagian kesan pribadi. Volume dalam persepuluh ml. */
+/** Parfum di bagian kesan pemilik parfum. Volume dalam persepuluh ml. */
 export type Spotlight = {
+    slug: string;
     name: string;
     brand: string;
     impression: string | null;

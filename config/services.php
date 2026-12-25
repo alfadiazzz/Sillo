@@ -35,4 +35,15 @@ return [
         ],
     ],
 
+    // Kosong di komputer lokal berarti memakai versi tiruan. Lihat AppServiceProvider.
+    'midtrans' => [
+        'server_key' => env('MIDTRANS_SERVER_KEY'),
+        'client_key' => env('MIDTRANS_CLIENT_KEY'),
+        'production' => (bool) env('MIDTRANS_PRODUCTION', false),
+    ],
+
+    'rajaongkir' => [
+        'key' => env('RAJAONGKIR_API_KEY'),
+    ],
+
 ];

@@ -91,5 +91,9 @@ class FortifyServiceProvider extends ServiceProvider
             return Limit::perMinute(5)->by($throttleKey);
         });
 
+        // Pendaftaran dan permintaan tautan mengirim email, jadi percobaannya dibatasi per alamat IP.
+        RateLimiter::for('akun', fn (Request $request) => $request->isMethod('GET')
+            ? Limit::none()
+            : Limit::perMinute(20)->by('akun|'.$request->ip()));
     }
 }

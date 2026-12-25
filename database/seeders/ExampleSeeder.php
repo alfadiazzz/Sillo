@@ -4,9 +4,12 @@ namespace Database\Seeders;
 
 use App\Enums\TagType;
 use App\Enums\UserRole;
+use App\Enums\VoucherType;
 use App\Models\Perfume;
+use App\Models\Setting;
 use App\Models\Tag;
 use App\Models\User;
+use App\Models\Voucher;
 use App\Services\Stock\BottleData;
 use App\Services\Stock\StockService;
 use Illuminate\Database\Seeder;
@@ -43,13 +46,33 @@ class ExampleSeeder extends Seeder
         $admin = User::query()->where('role', UserRole::Admin)->first()
             ?? throw new RuntimeException('Buat admin dulu dengan: php artisan sillo:make-admin email-kamu');
 
+        // Tanpa nilai ini ongkir belum bisa dihitung. Pengaturan yang sudah diisi pemilik tidak ditimpa.
+        foreach ([
+            'weights' => ['20' => 15, '50' => 25, '100' => 40, 'box' => 100],
+            'origin' => ['id' => 2, 'label' => '[CONTOH] Menteng, Jakarta Pusat, DKI Jakarta 10310'],
+            'couriers' => ['jne:REG', 'sicepat:REG'],
+            'pack_discount' => 10,
+        ] as $key => $value) {
+            if (Setting::query()->find($key) === null) {
+                Setting::put($key, $value);
+                Setting::put('has_example_values', true);
+            }
+        }
+
+        Voucher::query()->firstOrCreate(['code' => 'CONTOH10'], [
+            'type' => VoucherType::Percent,
+            'value' => 10,
+            'quota' => 50,
+            'is_active' => true,
+        ]);
+
         foreach (self::PERFUMES as $i => [$name, $tagline, $scent, $mood, $occasion, $prices, $bottles]) {
             $perfume = Perfume::firstOrCreate(['slug' => 'contoh-'.($i + 1)], [
                 'name' => "[CONTOH] {$name}",
                 'brand' => 'Merek Contoh',
                 'tagline' => $tagline,
                 'is_visible' => true,
-                'impression' => $i === 0 ? '[CONTOH] Kesan pribadimu tentang parfum ini tampil di sini, dengan bahasamu sendiri.' : null,
+                'impression' => $i === 0 ? '[CONTOH] Rangkuman ulasan pembeli tentang parfum ini tampil di sini.' : null,
                 'scene_color' => self::SCENES[$i][0] ?? null,
                 'scene_ingredients' => self::SCENES[$i][1] ?? null,
             ]);

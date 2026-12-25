@@ -5,11 +5,12 @@ namespace App\Http\Controllers;
 use App\Enums\BottleStatus;
 use App\Enums\DecantSize;
 use App\Enums\ImageStatus;
+use App\Http\Resources\ImageSources;
+use App\Http\Resources\Shop\PerfumeCard;
 use App\Models\Perfume;
 use App\Models\Setting;
 use App\Services\Stock\StockService;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -28,7 +29,7 @@ class HomeController extends Controller
             ->get();
         $available = $stock->availability($perfumes->modelKeys());
 
-        $buyable = $perfumes->filter(fn (Perfume $perfume) => $this->buyableSizes($perfume, $available) !== []);
+        $buyable = $perfumes->filter(fn (Perfume $perfume) => $perfume->buyableSizes($available[$perfume->id]) !== []);
 
         return Inertia::render('welcome', [
             'sizes' => $this->sizes($perfumes, $available),
@@ -61,20 +62,6 @@ class HomeController extends Controller
     }
 
     /**
-     * Ukuran yang punya harga dan stoknya cukup, dalam persepuluh ml.
-     *
-     * @param  array<int, array<int, int>>  $available
-     * @return list<int>
-     */
-    private function buyableSizes(Perfume $perfume, array $available): array
-    {
-        return array_values($perfume->prices->pluck('size')
-            ->filter(fn (int $size) => $available[$perfume->id][$size] > 0)
-            ->sort()
-            ->all());
-    }
-
-    /**
      * Parfum untuk langkah pilih wangi: yang warnanya diisi admin.
      *
      * @param  Collection<int, Perfume>  $buyable
@@ -87,6 +74,7 @@ class HomeController extends Controller
             ->take(self::SCENE_PERFUMES)
             ->map(fn (Perfume $perfume) => [
                 'id' => $perfume->id,
+                'slug' => $perfume->slug,
                 'name' => $perfume->name,
                 'brand' => $perfume->brand,
                 'color' => $perfume->scene_color,
@@ -110,32 +98,23 @@ class HomeController extends Controller
     private function picks(Collection $buyable, array $available): array
     {
         return array_values($buyable->sortByDesc('id')->take(self::PICKS)->map(function (Perfume $perfume) use ($available) {
-            $sizes = $this->buyableSizes($perfume, $available);
             $image = $perfume->images->first();
 
             return [
-                'id' => $perfume->id,
-                'name' => $perfume->name,
-                'brand' => $perfume->brand,
-                'tagline' => $perfume->tagline,
-                'price' => $perfume->prices->whereIn('size', $sizes)->min('price'),
-                'sizes' => $sizes,
+                ...PerfumeCard::make($perfume, $available[$perfume->id]),
                 'image' => $image === null ? null : [
                     'alt' => $image->alt,
-                    'sources' => array_map(fn (int $width) => [
-                        'url' => Storage::disk('public')->url($image->pathFor($width)),
-                        'width' => $width,
-                    ], $image->widths ?? []),
+                    'sources' => ImageSources::make($image),
                 ],
             ];
         })->all());
     }
 
     /**
-     * Satu parfum untuk bagian kesan pribadi. Yang sudah punya kesan didahulukan.
+     * Satu parfum untuk bagian kesan pemilik parfum. Yang sudah punya kesan didahulukan.
      *
      * @param  Collection<int, Perfume>  $buyable
-     * @return array{name: string, brand: string, impression: string|null, remaining: int, initial: int}|null
+     * @return array{slug: string, name: string, brand: string, impression: string|null, remaining: int, initial: int}|null
      */
     private function spotlight(Collection $buyable): ?array
     {
@@ -148,6 +127,7 @@ class HomeController extends Controller
         $bottles = $perfume->bottles()->where('status', BottleStatus::Active)->get(['remaining', 'initial_volume']);
 
         return [
+            'slug' => $perfume->slug,
             'name' => $perfume->name,
             'brand' => $perfume->brand,
             'impression' => $perfume->impression,

@@ -2,7 +2,12 @@
 
 use App\Enums\UserRole;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\Shop\CartController;
 use App\Http\Controllers\Shop\CatalogController;
+use App\Http\Controllers\Shop\CheckoutController;
+use App\Http\Controllers\Shop\FakePaymentController;
+use App\Http\Controllers\Shop\OrderController;
+use App\Http\Controllers\Shop\PaymentNotificationController;
 use App\Http\Controllers\Shop\PerfumeController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -11,6 +16,42 @@ use Inertia\Inertia;
 Route::get('/', HomeController::class)->name('home');
 Route::get('koleksi', CatalogController::class)->name('catalog');
 Route::get('parfum/{perfume:slug}', PerfumeController::class)->name('perfume');
+
+Route::controller(CartController::class)->prefix('keranjang')->name('cart.')->group(function () {
+    Route::get('/', 'show')->name('show');
+    Route::post('/', 'store')->name('store');
+    Route::post('voucher', 'applyVoucher')->middleware('throttle:20,1')->name('voucher.store');
+    Route::delete('voucher', 'removeVoucher')->name('voucher.destroy');
+    Route::patch('{key}', 'update')->name('update');
+    Route::delete('{key}', 'destroy')->name('destroy');
+});
+
+Route::controller(CheckoutController::class)->prefix('checkout')->name('checkout.')->group(function () {
+    Route::get('/', 'show')->name('show');
+    Route::post('/', 'store')->middleware('throttle:10,1')->name('store');
+    Route::get('tujuan', 'destinations')->middleware('throttle:40,1')->name('destinations');
+    Route::post('ongkir', 'rates')->middleware('throttle:30,1')->name('rates');
+});
+
+Route::get('lacak', [OrderController::class, 'lookup'])->name('track.show');
+Route::post('lacak', [OrderController::class, 'track'])->middleware('throttle:10,1')->name('track.store');
+
+Route::controller(OrderController::class)->prefix('pesanan/{order}')->name('orders.')->group(function () {
+    Route::get('/', 'show')->name('show');
+    Route::get('buka', 'open')->middleware('signed')->name('open');
+    Route::post('bayar', 'pay')->middleware('throttle:20,1')->name('pay');
+    Route::post('cek', 'check')->middleware('throttle:20,1')->name('check');
+    Route::post('batal', 'cancel')->middleware('throttle:10,1')->name('cancel');
+    Route::post('diterima', 'complete')->name('complete');
+    Route::post('pesan-lagi', 'reorder')->name('reorder');
+});
+
+Route::post('midtrans/notifikasi', PaymentNotificationController::class)->name('payment.notification');
+
+if (app()->environment('local', 'testing') && blank(config('services.midtrans.server_key'))) {
+    Route::get('bayar-tiruan/{order}', [FakePaymentController::class, 'show'])->name('fake-payment.show');
+    Route::post('bayar-tiruan/{order}', [FakePaymentController::class, 'store'])->name('fake-payment.store');
+}
 
 Route::get('dashboard', fn (Request $request) => $request->user()?->role === UserRole::Admin
     ? to_route('admin.index')

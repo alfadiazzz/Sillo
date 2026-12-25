@@ -1,4 +1,3 @@
-/** `answer` kosong berarti pemilik belum memberi jawabannya. */
 const QUESTIONS = [
     {
         question: 'Apa itu decant?',
@@ -8,12 +7,18 @@ const QUESTIONS = [
         question: 'Bagaimana aku tahu parfumnya asli?',
         answer: 'Foto botol asli dan kode batch-nya ditampilkan di halaman tiap parfum, jadi kamu bisa memeriksanya sendiri. Sillo bukan penjual resmi merek mana pun.',
     },
-    { question: 'Bagaimana menyimpan decant?', answer: null },
+    {
+        question: 'Bagaimana menyimpan decant?',
+        answer: 'Simpan di tempat yang sejuk dan lembap, jauh dari sinar matahari langsung.',
+    },
     {
         question: 'Bagaimana pengirimannya?',
         answer: 'Ongkir dihitung saat checkout sesuai alamat dan kurir yang kamu pilih. Setelah dikirim, paketnya bisa kamu lacak.',
     },
-    { question: 'Bisakah dikembalikan?', answer: null },
+    {
+        question: 'Bisakah dikembalikan?',
+        answer: 'Bisa, selama belum 7 hari sejak paket kamu terima dan kamu punya video saat membuka paketnya.',
+    },
 ];
 
 export default function Questions() {
@@ -44,7 +49,7 @@ export default function Questions() {
                             </svg>
                         </summary>
                         <p className="max-w-prose pb-7 text-lg text-muted-foreground">
-                            {answer ?? 'Jawabannya belum ditulis.'}
+                            {answer}
                         </p>
                     </details>
                 ))}

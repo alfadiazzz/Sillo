@@ -35,10 +35,11 @@ jobs:
 
       - name: Open pages
         run: |
-          docker run -d --name sillo --network host -e PORT=8080 -e DB_SSLMODE=prefer -e DB_URL=postgres://postgres@127.0.0.1:5432/sillo_test sillo-pamer
+          # Vercel menawarkan isi .env.example saat repo diimpor, jadi image-nya harus tahan terhadap nilai itu.
+          docker run -d --name sillo --network host --env-file .env.example -e PORT=8080 -e DB_SSLMODE=prefer -e DB_URL=postgres://postgres@127.0.0.1:5432/sillo_test sillo-pamer
           sql() { psql -h 127.0.0.1 -U postgres -v ON_ERROR_STOP=1 -c "$1" sillo_test; }
           sql 'create schema sillo'
-          docker exec sillo php artisan migrate --force
+          docker exec -e DB_CONNECTION=pgsql sillo php artisan migrate --force
           sql "insert into sillo.perfumes (name, slug, brand, gender, is_visible) values ('Uji', 'uji', 'Merek', 'unisex', true); insert into sillo.perfume_prices (perfume_id, size, price) values (1, 50, 25000); insert into sillo.bottles (perfume_id, initial_volume, remaining, purchase_price) values (1, 1000, 1000, 0)"
           for i in $(seq 1 30); do curl -fs -o /dev/null http://localhost:8080/up && break; sleep 1; done
           open() { test "$(curl -s -o /tmp/isi -w '%{http_code}' -H 'X-Forwarded-Proto: https' "http://localhost:8080$1")" = "$2" || { echo "$1 bukan $2"; docker logs sillo; exit 1; }; }

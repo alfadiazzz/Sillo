@@ -4,21 +4,9 @@ FROM dunglas/frankenphp:1-php8.4-bookworm AS base
 RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
     && install-php-extensions intl pdo_pgsql zip
 WORKDIR /app
-ENV APP_ENV=production \
-    APP_DEBUG=false \
-    APP_LOCALE=id \
-    APP_NAME=Sillo \
-    SILLO_SHOWCASE=true \
-    INERTIA_SSR_ENABLED=false \
-    DB_CONNECTION=pgsql \
-    DB_SCHEMA=sillo \
-    DB_SSLMODE=require \
-    SESSION_DRIVER=cookie \
-    SESSION_SECURE_COOKIE=true \
-    CACHE_STORE=file \
-    QUEUE_CONNECTION=sync \
-    MAIL_MAILER=log \
-    LOG_CHANNEL=stderr
+# Pengaturan lainnya dikunci di pamer.sh.
+ENV DB_SCHEMA=sillo \
+    DB_SSLMODE=require
 
 FROM base AS build
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
@@ -47,4 +35,4 @@ RUN setcap CAP_NET_BIND_SERVICE=+eip /usr/local/bin/frankenphp \
     && chown -R www-data:www-data /config/caddy /data/caddy
 ENV PORT=80
 USER www-data
-CMD ["sh", "-c", "export APP_URL=\"${APP_URL:-https://${VERCEL_PROJECT_PRODUCTION_URL:-localhost}}\"; exec frankenphp run --config /etc/frankenphp/Caddyfile"]
+CMD ["sh", "/app/pamer.sh"]

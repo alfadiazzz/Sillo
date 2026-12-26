@@ -10,7 +10,7 @@ Hanya untuk melihat-lihat, tanpa biaya. Akun, pesanan, pembayaran, dan admin tid
 
 1. Di Supabase, buka proyek `sillo`, lalu Connect. Salin alamat **Session pooler** (port 5432) dan ganti tulisan kata sandinya dengan kata sandi database. Kalau belum tahu, buat yang baru di Database Settings.
 2. Buka https://vercel.com/new, masuk dengan akun GitHub pemilik repo, dan impor repo Sillo.
-3. Tambahkan satu Environment Variable bernama `DB_URL` berisi alamat tadi, lalu tekan Deploy. Jangan simpan alamat itu di repo atau chat.
+3. Tambahkan satu Environment Variable bernama `DB_URL` berisi alamat tadi, lalu tekan Deploy. Variabel lain yang ditawarkan Vercel dari `.env.example` tidak diperlukan, dan nilai pentingnya dikunci di `pamer.sh`. Jangan simpan alamat itu di repo atau chat.
 
 Tabelnya ada di skema `sillo`, bukan `public`, supaya tidak terbuka lewat API Supabase. Parfum di komputer lokal dan di Supabase tidak tersambung. Paket gratis Supabase menjeda proyek yang sepi selama tujuh hari, dan membukanya lagi lewat tombol Resume project.
 

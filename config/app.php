@@ -54,6 +54,9 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
 
+    // Versi pamer di Vercel: hanya untuk melihat-lihat, tanpa akun, pesanan, dan admin.
+    'showcase' => (bool) env('SILLO_SHOWCASE', false),
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone

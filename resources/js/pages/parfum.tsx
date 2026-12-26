@@ -169,7 +169,7 @@ function SizePicker({
                             className={`min-h-17 flex-1 rounded-md border px-3 py-2 text-left leading-[1.45] transition-colors md:px-4 ${
                                 selected
                                     ? 'border-[#f4efe6] bg-[#f4efe6] text-foreground'
-                                    : 'border-[#f4efe6]/50 enabled:cursor-pointer enabled:hover:border-[#f4efe6] enabled:hover:bg-[#f4efe6]/10'
+                                    : 'border-[#f4efe6]/50 enabled:cursor-pointer enabled:hover:border-[#f4efe6] enabled:hover:bg-[#f4efe6]/10 disabled:border-dashed disabled:border-[#f4efe6]/30 disabled:text-[#ede6d6]/60'
                             }`}
                         >
                             <span className="flex items-center gap-2 font-medium">
@@ -182,7 +182,15 @@ function SizePicker({
                                         <path d="M1 5.5 4.2 8.5 11 1" />
                                     </svg>
                                 )}
-                                {formatMl(size)}
+                                <span
+                                    className={
+                                        available === 0
+                                            ? 'line-through'
+                                            : undefined
+                                    }
+                                >
+                                    {formatMl(size)}
+                                </span>
                             </span>
                             <span className="block text-[0.9375rem] md:text-base">
                                 {available > 0 ? formatRupiah(price) : 'Habis'}
@@ -193,9 +201,21 @@ function SizePicker({
             </div>
             <p aria-live="polite" className="mt-3.5 max-w-104 text-[#d9d5c7]">
                 {current
-                    ? `Stoknya cukup untuk ${current.available} decant ${formatMl(current.size)}.`
+                    ? `Tersisa ${current.available} decant ${formatMl(current.size)}`
                     : 'Isi botolnya tidak cukup lagi untuk satu decant. Simpan parfum ini supaya mudah kamu cek lagi.'}
             </p>
+            {current && (
+                <p aria-live="polite" className="mt-4 md:mt-5">
+                    <span className="font-display text-[2.25rem] leading-none font-light md:text-[2.75rem]">
+                        {formatRupiah(current.price * quantity)}
+                    </span>
+                    {quantity > 1 && (
+                        <span className="ml-3 text-[#d9d5c7]">
+                            {quantity} x {formatRupiah(current.price)}
+                        </span>
+                    )}
+                </p>
+            )}
             {current && salesClosed && (
                 <p className="mt-5 font-medium">
                     Penjualan sedang ditutup, jadi parfum ini belum bisa
@@ -203,15 +223,17 @@ function SizePicker({
                 </p>
             )}
             {current && !salesClosed && (
-                <div className="mt-5 flex max-w-104 gap-2.5 md:mt-7">
-                    <Stepper
-                        dark
-                        value={quantity}
-                        max={Math.min(20, current.available)}
-                        label={`decant ${formatMl(current.size)}`}
-                        disabled={busy}
-                        onChange={setQuantity}
-                    />
+                <div className="mt-4 flex max-w-104 gap-2.5 md:mt-5">
+                    {current.available > 1 && (
+                        <Stepper
+                            dark
+                            value={quantity}
+                            max={Math.min(20, current.available)}
+                            label={`decant ${formatMl(current.size)}`}
+                            disabled={busy}
+                            onChange={setQuantity}
+                        />
+                    )}
                     <button
                         type="button"
                         disabled={busy}
@@ -285,9 +307,17 @@ function WishButton({
 function Hero({ perfume, wished }: { perfume: Perfume; wished: boolean }) {
     const soldOut = perfume.sizes.every(({ available }) => available === 0);
     const [added, setAdded] = useState<Added | null>(null);
+    // Satu notes terdepan dari tiap lapisan. Daftar lengkapnya ada di bagian notes.
+    const mainNotes = NOTES.map(([key]) =>
+        perfume.notes[key]?.split(',')[0].trim(),
+    ).filter(Boolean);
+    const summary = [
+        ['Notes utama', mainNotes.join(', ')],
+        ['Cocok dipakai', perfume.best_for],
+    ].filter(([, value]) => value);
 
     return (
-        <section className="relative overflow-hidden bg-[#1f2925] text-[#ede6d6] lg:min-h-[max(48.75rem,43vw)]">
+        <section className="relative min-h-svh overflow-hidden bg-[#1f2925] text-[#ede6d6] lg:flex lg:min-h-[max(48.75rem,43vw,100svh)] lg:items-center">
             {added && (
                 <AddedPanel
                     perfume={perfume}
@@ -303,9 +333,11 @@ function Hero({ perfume, wished }: { perfume: Perfume; wished: boolean }) {
                     empty={soldOut}
                     className="left-1/2 lg:left-[70%] xl:left-[66%]"
                 />
+                {/* Meja dan petak cahaya di belakang area beli digelapkan supaya tulisannya mudah dibaca. */}
+                <div className="absolute inset-0 hidden bg-linear-to-r from-[#08110b] from-38% to-transparent to-58% lg:block" />
             </div>
             <div
-                className={`relative ${SHOP_CONTAINER} pt-7 pb-10 lg:pt-34 lg:pb-16`}
+                className={`relative ${SHOP_CONTAINER} pt-7 pb-10 lg:pt-28 lg:pb-10`}
             >
                 <div className="lg:max-w-[45%]">
                     <nav aria-label="Lokasi halaman">
@@ -334,6 +366,18 @@ function Hero({ perfume, wished }: { perfume: Perfume; wished: boolean }) {
                         <p className="mt-3.5 max-w-105 text-[1.0625rem] md:mt-6 md:text-xl">
                             {perfume.tagline}
                         </p>
+                    )}
+                    {summary.length > 0 && (
+                        <dl className="mt-4 max-w-105 space-y-1 md:mt-5">
+                            {summary.map(([label, value]) => (
+                                <div key={label}>
+                                    <dt className="inline text-[#d9d5c7]">
+                                        {label}:{' '}
+                                    </dt>
+                                    <dd className="inline">{value}</dd>
+                                </div>
+                            ))}
+                        </dl>
                     )}
                     <SizePicker
                         key={perfume.id}

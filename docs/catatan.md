@@ -78,6 +78,9 @@ Alamatnya `/parfum/{slug}` dan `/koleksi`. Desainnya ada di Figma "Sillo", salin
 |---|---|
 | Bagian atas halaman parfum memakai botol decant Sillo, bukan foto botol asli seperti di PRD 6.4 | Disetujui pemilik. Foto botol asli dan foto kode batch tampil di sebelah penunjuk isi. |
 | Cairan di `public/images/botol` tembus pandang, warnanya dari `scene_color` | Satu gambar cukup untuk semua parfum. Parfum tanpa warna memakai warna emas. |
+| Bagian atas halaman parfum setinggi layar, sisi kirinya digelapkan | Diminta pemilik. Bagian krem tidak mengintip, dan tulisan di area beli mudah dibaca. |
+| Bayangan botol di dinding pada `lebar-*.webp` dan `kosong-lebar-*.webp` digambar ulang | Bayangan hasil render mirip lampu. Kalau gambarnya dirender ulang, perbaikan ini ikut hilang. |
+| "Notes utama" di bagian atas adalah notes pertama dari top, middle, dan base | Tulis notes yang paling terasa di urutan pertama saat mengisi data parfum. |
 | Bagian yang datanya kosong tidak ditampilkan | Tidak ada isian pengganti yang bisa dikira data asli. |
 | Judul "Kesan pemilik parfum" selalu disertai sumbernya | Isinya rangkuman ulasan Shopee dan Tokopedia, bukan ulasan pelanggan Sillo. Baris sumbernya tetap di kode (`components/impression-source.tsx`), jadi jangan mengisi kolom ini dengan pendapat lain. |
 | Sumber notes ditulis dengan nama situsnya | Sebagian notes tidak berasal dari situs resmi merek. |
@@ -147,6 +150,7 @@ Tidak ada pergeseran tata letak atau gulir horizontal. Nama tombol, label isian,
 | Garis kata Sillo raksasa di pembuka ditebalkan dari 2,2 ke 5 satuan | Diminta pemilik. Hanya saat ditampilkan (`components/home/brand.ts`), berkas di `docs/brand` tidak diubah. |
 | Kata Sillo raksasa di penutup memakai huruf S, I, O dari font Inter Display Bold, dan dua "l" tetap tabung | Dipilih pemilik dari beberapa contoh, khusus penutup. Pembuka tetap memakai bentuk logo. Bentuknya disimpan di `components/home/kata-sillo.svg`, jadi fontnya tidak perlu diunduh pengunjung (lisensi SIL OFL). Logo di `docs/brand` tidak diubah. |
 | Header beranda memakai ikon dua botol selama kata raksasa terlihat | Diminta pemilik, supaya nama Sillo tidak tampil dua kali. |
+| Versi pamer di Vercel memakai Supabase (PostgreSQL), komputer lokal tetap MySQL | Diminta pemilik. Semua tes dijalankan di keduanya. |
 
 Gambar `pembuka-*.webp` perlu diambil ulang jika kata raksasanya berubah. Gambar `penutup-*.webp` diambil dari adegannya, jadi perlu diambil ulang jika kamera, cahaya, botol, atau foto lantainya berubah.
 

@@ -51,6 +51,7 @@ class HandleInertiaRequests extends Middleware
             ],
             'cartCount' => fn () => Cart::of($request)->count(),
             'salesClosed' => fn () => Setting::salesClosed(),
+            'showcase' => config()->boolean('app.showcase'),
             'adminCounts' => $request->routeIs('admin.*') ? fn () => [
                 'orders' => Order::query()->whereIn('status', [OrderStatus::Paid, OrderStatus::Poured, OrderStatus::NeedsRefund])->count(),
                 'pours' => PourService::waiting()->count(),

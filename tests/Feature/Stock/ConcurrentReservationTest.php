@@ -32,8 +32,8 @@ class ConcurrentReservationTest extends TestCase
     {
         $this->assertContains(
             DB::connection()->getDriverName(),
-            ['mysql', 'mariadb'],
-            'Tes ini wajib memakai MySQL atau MariaDB karena menguji penguncian baris.',
+            ['mysql', 'mariadb', 'pgsql'],
+            'Tes ini wajib memakai MySQL, MariaDB, atau PostgreSQL karena menguji penguncian baris.',
         );
 
         $bottles = [];

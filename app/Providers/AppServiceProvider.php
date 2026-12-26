@@ -10,6 +10,7 @@ use App\Services\Shipping\RajaOngkirProvider;
 use App\Services\Shipping\ShippingProvider;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\DevCommands;
+use Illuminate\Http\Middleware\TrustProxies;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
@@ -59,6 +60,11 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureDefaults();
+
+        // Di Vercel semua permintaan datang lewat perantaranya.
+        if (config()->boolean('app.showcase')) {
+            TrustProxies::at('*');
+        }
 
         // Pesanan kedaluwarsa ditutup oleh penjadwal, jadi `composer dev` ikut menjalankannya.
         DevCommands::artisan('schedule:work', 'jadwal');

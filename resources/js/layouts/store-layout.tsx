@@ -17,7 +17,7 @@ const DARK = ['parfum', 'paket-coba'];
 export default function StoreLayout({ children }: PropsWithChildren) {
     const {
         component,
-        props: { salesClosed },
+        props: { salesClosed, showcase },
     } = usePage();
     const dark = DARK.includes(component);
     const checkout = component === 'checkout';
@@ -34,9 +34,13 @@ export default function StoreLayout({ children }: PropsWithChildren) {
                 <div className="bg-foreground text-[#ede6d6]">
                     <p className={`${SHOP_CONTAINER} py-3`}>
                         <strong className="font-medium">
-                            Penjualan sedang ditutup.
+                            {showcase
+                                ? 'Sillo belum dibuka.'
+                                : 'Penjualan sedang ditutup.'}
                         </strong>{' '}
-                        Pesanan yang sudah dibayar tetap kami kirim.
+                        {showcase
+                            ? 'Kamu bisa melihat koleksinya, tetapi belum bisa memesan.'
+                            : 'Pesanan yang sudah dibayar tetap kami kirim.'}
                     </p>
                 </div>
             )}
@@ -51,7 +55,12 @@ export default function StoreLayout({ children }: PropsWithChildren) {
                     <div
                         className={`${SHOP_CONTAINER} flex items-center justify-between py-1.5 md:py-5`}
                     >
-                        <Link href={home()} aria-label="Sillo, ke beranda">
+                        {/* Berkas logo punya ruang kosong di kiri, jadi digeser supaya hurufnya sejajar dengan isi. */}
+                        <Link
+                            href={home()}
+                            aria-label="Sillo, ke beranda"
+                            className="-ml-1.25 md:-ml-1.75"
+                        >
                             <Logo
                                 on={dark ? 'dark' : 'light'}
                                 className="w-20 md:w-28"

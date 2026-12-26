@@ -1,0 +1,51 @@
+name: pamer
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+          POSTGRES_DB: sillo_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build image
+        run: docker build -f Dockerfile.vercel -t sillo-pamer .
+
+      - name: Open pages
+        run: |
+          docker run -d --name sillo --network host -e PORT=8080 -e DB_SSLMODE=prefer -e DB_URL=postgres://postgres@127.0.0.1:5432/sillo_test sillo-pamer
+          sql() { psql -h 127.0.0.1 -U postgres -v ON_ERROR_STOP=1 -c "$1" sillo_test; }
+          sql 'create schema sillo'
+          docker exec sillo php artisan migrate --force
+          sql "insert into sillo.perfumes (name, slug, brand, gender, is_visible) values ('Uji', 'uji', 'Merek', 'unisex', true); insert into sillo.perfume_prices (perfume_id, size, price) values (1, 50, 25000); insert into sillo.bottles (perfume_id, initial_volume, remaining, purchase_price) values (1, 1000, 1000, 0)"
+          for i in $(seq 1 30); do curl -fs -o /dev/null http://localhost:8080/up && break; sleep 1; done
+          open() { test "$(curl -s -o /tmp/isi -w '%{http_code}' -H 'X-Forwarded-Proto: https' "http://localhost:8080$1")" = "$2" || { echo "$1 bukan $2"; docker logs sillo; exit 1; }; }
+          for page in / /koleksi /parfum/uji /kuis '/kuis/hasil?untuk=kerja&suasana=panas&suka[]=segar' /paket-coba /keranjang /pengiriman; do open "$page" 200; done
+          for page in /login /register /checkout /lacak; do open "$page" 423; done
+          open /admin 302
+          open /tidak-ada 404
+          open /koleksi 200
+          grep -q 'Uji' /tmp/isi
+          ! grep -q 'http://localhost' /tmp/isi

@@ -169,7 +169,8 @@ class CheckoutService
     {
         $locked = Voucher::query()->lockForUpdate()->findOrFail($voucher->id);
         // Dibaca dengan kunci juga, karena hitungan biasa bisa berasal dari snapshot lama.
-        $used = $locked->uses()->lockForUpdate()->count();
+        // PostgreSQL menolak count() yang dikunci, jadi barisnya diambil lalu dihitung di sini.
+        $used = count($locked->uses()->lockForUpdate()->get(['id']));
 
         if ($locked->problem($subtotal) !== null || ($locked->quota !== null && $used >= $locked->quota)) {
             throw ValidationException::withMessages(['cart' => 'Voucher ini baru saja habis atau berakhir. Lepas dulu di keranjang.']);

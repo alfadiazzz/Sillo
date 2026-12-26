@@ -72,6 +72,6 @@ class Setting extends Model
 
     public static function salesClosed(): bool
     {
-        return (bool) self::read('sales_closed');
+        return config()->boolean('app.showcase') || self::read('sales_closed');
     }
 }

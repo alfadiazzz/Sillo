@@ -8,10 +8,13 @@ Jangan menayangkan toko sebelum bagian "Sebelum menerima uang" di bawah selesai.
 
 Hanya untuk melihat-lihat, tanpa biaya. Akun, pesanan, pembayaran, dan admin tidak dibuka, dan Google diminta tidak memasukkannya ke pencarian.
 
-1. Buka https://vercel.com/new dan masuk dengan akun GitHub pemilik repo.
-2. Impor repo Sillo, lalu tekan Deploy. Tidak ada kunci yang perlu diisi.
+1. Di Supabase, buka proyek `sillo`, lalu Connect. Salin alamat **Session pooler** (port 5432) dan ganti tulisan kata sandinya dengan kata sandi database. Kalau belum tahu, buat yang baru di Database Settings.
+2. Buka https://vercel.com/new, masuk dengan akun GitHub pemilik repo, dan impor repo Sillo.
+3. Tambahkan satu Environment Variable bernama `DB_URL` berisi alamat tadi, lalu tekan Deploy. Jangan simpan alamat itu di repo atau chat.
 
-Vercel membangun `Dockerfile.vercel` setiap kali `main` berubah. Datanya dari `database/data/pamer.json`, tanpa harga beli. Mengubah parfum di admin lokal tidak mengubah versi pamer sebelum berkas itu diperbarui. Pull request yang merusak image-nya ketahuan dari pemeriksaan `pamer`.
+Tabelnya ada di skema `sillo`, bukan `public`, supaya tidak terbuka lewat API Supabase. Parfum di komputer lokal dan di Supabase tidak tersambung. Paket gratis Supabase menjeda proyek yang sepi selama tujuh hari, dan membukanya lagi lewat tombol Resume project.
+
+Vercel membangun `Dockerfile.vercel` setiap kali `main` berubah. Migrasi baru tidak ikut jalan sendiri. Pemeriksaan `pamer` di pull request membangun image-nya dan membuka halamannya dengan PostgreSQL.
 
 Bagian lain di panduan ini untuk toko yang sungguhan.
 

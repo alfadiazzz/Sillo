@@ -26,6 +26,18 @@ jobs:
           --health-interval=5s
           --health-timeout=5s
           --health-retries=20
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+          POSTGRES_DB: sillo_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
 
     steps:
       - name: Checkout code
@@ -53,3 +65,11 @@ jobs:
 
       - name: Run CI Checks
         run: composer ci:check
+
+      # Versi pamer di Vercel memakai PostgreSQL dari Supabase.
+      - name: Run tests on PostgreSQL
+        run: php artisan test
+        env:
+          DB_CONNECTION: pgsql
+          DB_PORT: 5432
+          DB_USERNAME: postgres

@@ -8,7 +8,7 @@ use Inertia\Inertia;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Versi pamer tidak punya database tetap, jadi akun, pesanan, dan admin tidak dibuka.
+ * Versi pamer hanya untuk melihat-lihat, jadi akun, pesanan, dan admin tidak dibuka.
  */
 class LimitShowcase
 {

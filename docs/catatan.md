@@ -150,6 +150,7 @@ Tidak ada pergeseran tata letak atau gulir horizontal. Nama tombol, label isian,
 | Garis kata Sillo raksasa di pembuka ditebalkan dari 2,2 ke 5 satuan | Diminta pemilik. Hanya saat ditampilkan (`components/home/brand.ts`), berkas di `docs/brand` tidak diubah. |
 | Kata Sillo raksasa di penutup memakai huruf S, I, O dari font Inter Display Bold, dan dua "l" tetap tabung | Dipilih pemilik dari beberapa contoh, khusus penutup. Pembuka tetap memakai bentuk logo. Bentuknya disimpan di `components/home/kata-sillo.svg`, jadi fontnya tidak perlu diunduh pengunjung (lisensi SIL OFL). Logo di `docs/brand` tidak diubah. |
 | Header beranda memakai ikon dua botol selama kata raksasa terlihat | Diminta pemilik, supaya nama Sillo tidak tampil dua kali. |
+| Versi pamer di Vercel memakai Supabase (PostgreSQL), komputer lokal tetap MySQL | Diminta pemilik. Semua tes dijalankan di keduanya. |
 
 Gambar `pembuka-*.webp` perlu diambil ulang jika kata raksasanya berubah. Gambar `penutup-*.webp` diambil dari adegannya, jadi perlu diambil ulang jika kamera, cahaya, botol, atau foto lantainya berubah.
 

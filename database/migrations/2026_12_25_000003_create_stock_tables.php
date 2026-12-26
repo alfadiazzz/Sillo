@@ -21,10 +21,7 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        // SQLite, yang dipakai versi pamer, tidak bisa menambah aturan ini ke tabel yang sudah ada.
-        if (DB::getDriverName() !== 'sqlite') {
-            DB::statement('ALTER TABLE bottles ADD CONSTRAINT bottles_volume_check CHECK (initial_volume > 0 AND remaining >= 0 AND reserved >= 0 AND reserved <= remaining)');
-        }
+        DB::statement('ALTER TABLE bottles ADD CONSTRAINT bottles_volume_check CHECK (initial_volume > 0 AND remaining >= 0 AND reserved >= 0 AND reserved <= remaining)');
 
         // Satu tabel untuk foto parfum dan foto botol. Foto botol, misalnya kode batch, punya bottle_id.
         Schema::create('perfume_images', function (Blueprint $table) {

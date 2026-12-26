@@ -1,7 +1,8 @@
-# Versi pamer Sillo untuk Vercel. Bukan untuk toko yang menerima pesanan, lihat docs/TAYANG.md.
+# Versi pamer Sillo untuk Vercel, dengan database di Supabase. DB_URL diisi di Vercel, jangan di sini.
+# Bukan untuk toko yang menerima pesanan, lihat docs/TAYANG.md.
 FROM dunglas/frankenphp:1-php8.4-bookworm AS base
 RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
-    && install-php-extensions intl zip
+    && install-php-extensions intl pdo_pgsql zip
 WORKDIR /app
 ENV APP_ENV=production \
     APP_DEBUG=false \
@@ -9,8 +10,9 @@ ENV APP_ENV=production \
     APP_NAME=Sillo \
     SILLO_SHOWCASE=true \
     INERTIA_SSR_ENABLED=false \
-    DB_CONNECTION=sqlite \
-    DB_DATABASE=/app/database/pamer.sqlite \
+    DB_CONNECTION=pgsql \
+    DB_SCHEMA=sillo \
+    DB_SSLMODE=require \
     SESSION_DRIVER=cookie \
     SESSION_SECURE_COOKIE=true \
     CACHE_STORE=file \
@@ -33,9 +35,6 @@ RUN mkdir -p storage/framework/cache/data storage/framework/sessions storage/fra
     && composer dump-autoload --no-dev --classmap-authoritative
 # Kunci dibuat saat membangun supaya semua salinan server memakai kunci yang sama. APP_KEY dari Vercel tetap didahulukan.
 RUN echo "APP_KEY=" > .env && php artisan key:generate --force \
-    && touch database/pamer.sqlite \
-    && php artisan migrate --force \
-    && php artisan db:seed --class=ShowcaseSeeder --force \
     && npm run build \
     && php artisan view:cache \
     && rm -rf node_modules storage/framework/cache/data/*

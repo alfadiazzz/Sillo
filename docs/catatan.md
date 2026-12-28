@@ -136,6 +136,16 @@ Tidak ada pergeseran tata letak atau gulir horizontal. Nama tombol, label isian,
 - Cetak label di printer.
 - Server produksi. Panduannya ada di [TAYANG.md](TAYANG.md).
 
+## Uji Midtrans dan RajaOngkir asli (28 Desember 2026)
+
+Dicocokkan dengan dokumentasi resmi. Uji dengan kunci asli belum dijalankan.
+
+| Keputusan | Alasan |
+|---|---|
+| Tanda tangan notifikasi diperiksa dengan `MIDTRANS_SIGNATURE_KEY`, bukan Server Key | Midtrans memisahkan kedua kunci ini. Di akun baru nilainya berbeda, jadi semua kabar pembayaran akan ditolak. |
+| Kunci tanda tangan yang kosong langsung menjadi kesalahan | Kalau diam-diam memakai Server Key, pesanan yang sudah dibayar tidak berubah status dan sebabnya sulit dilihat. |
+| Balasan 404 dari pencarian alamat RajaOngkir berarti tidak ada hasil | Pembeli yang salah ketik sebelumnya melihat pesan gangguan. |
+
 ## Penutup beranda dan gulir magnet (26 Desember 2026)
 
 | Keputusan | Alasan |

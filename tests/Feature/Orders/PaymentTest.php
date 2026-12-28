@@ -230,7 +230,7 @@ class PaymentTest extends TestCase
             'app.sandbox.midtrans.com/*' => Http::response(['token' => 'abc', 'redirect_url' => 'https://example.com'], 201),
             'api.sandbox.midtrans.com/*' => Http::response(['status_code' => '404', 'status_message' => 'tidak ada']),
         ]);
-        $gateway = new MidtransGateway('kunci-server', 'kunci-klien', false);
+        $gateway = new MidtransGateway('kunci-server', 'kunci-klien', 'kunci-tanda-tangan', false);
 
         $this->assertSame(['token' => 'abc', 'redirect_url' => 'https://example.com'], $gateway->open($order));
         $this->assertNull($gateway->status($order));
@@ -239,8 +239,41 @@ class PaymentTest extends TestCase
             && $request['expiry']['duration'] === 60
             && $request['expiry']['start_time'] === $order->created_at->timezone('Asia/Jakarta')->format('Y-m-d H:i:s').' +0700');
 
-        $payload = ['order_id' => 'A', 'status_code' => '200', 'gross_amount' => '10000.00'];
-        $this->assertTrue($gateway->hasValidSignature([...$payload, 'signature_key' => hash('sha512', 'A20010000.00kunci-server')]));
-        $this->assertFalse($gateway->hasValidSignature([...$payload, 'signature_key' => Signature::make($payload, 'lain')]));
+    }
+
+    public function test_midtrans_signs_with_its_own_key_instead_of_the_server_key(): void
+    {
+        $order = $this->placeOrder();
+        config(['services.midtrans' => [
+            'server_key' => 'kunci-server',
+            'client_key' => 'kunci-klien',
+            'signature_key' => 'kunci-tanda-tangan',
+            'production' => false,
+        ]]);
+        $this->app->forgetInstance(PaymentGateway::class);
+        $payload = [
+            'order_id' => $order->number,
+            'transaction_id' => 'uji',
+            'transaction_status' => 'settlement',
+            'status_code' => '200',
+            'gross_amount' => $order->total.'.00',
+            'payment_type' => 'qris',
+        ];
+
+        $this->postJson('/midtrans/notifikasi', [...$payload, 'signature_key' => Signature::make($payload, 'kunci-server')])->assertForbidden();
+        $this->assertSame(OrderStatus::AwaitingPayment, $order->refresh()->status);
+
+        $signature = hash('sha512', "{$order->number}200{$order->total}.00kunci-tanda-tangan");
+        $this->postJson('/midtrans/notifikasi', [...$payload, 'signature_key' => $signature])->assertOk();
+        $this->assertSame(OrderStatus::Paid, $order->refresh()->status);
+    }
+
+    public function test_a_missing_signature_key_is_reported_instead_of_rejecting_every_payment(): void
+    {
+        config(['services.midtrans.server_key' => 'kunci-server', 'services.midtrans.client_key' => 'kunci-klien', 'services.midtrans.signature_key' => '']);
+        $this->app->forgetInstance(PaymentGateway::class);
+
+        $this->expectExceptionMessage('MIDTRANS_SIGNATURE_KEY belum diisi di .env.');
+        app(PaymentGateway::class);
     }
 }

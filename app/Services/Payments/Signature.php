@@ -2,7 +2,10 @@
 
 namespace App\Services\Payments;
 
-/** Tanda tangan notifikasi Midtrans: SHA512(order_id + status_code + gross_amount + kunci server). */
+/**
+ * Tanda tangan notifikasi Midtrans: SHA512(order_id + status_code + gross_amount + Signature Secret Key).
+ * Kunci ini terpisah dari Server Key. https://docs.midtrans.com/docs/access-keys
+ */
 final class Signature
 {
     /** @param  array<string, mixed>  $payload */

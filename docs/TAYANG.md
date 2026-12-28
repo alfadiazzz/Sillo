@@ -37,7 +37,7 @@ Salin `.env.example`, jalankan `php artisan key:generate`, lalu ubah baris berik
 | `SESSION_SECURE_COOKIE` | `true` |
 | `DB_*` | Database dan pengguna khusus Sillo, bukan `root` |
 | `MAIL_*` | SMTP sungguhan. Tanpa ini pembeli tidak menerima email apa pun. |
-| `MIDTRANS_SERVER_KEY`, `MIDTRANS_CLIENT_KEY` | Kunci sandbox dulu |
+| `MIDTRANS_SERVER_KEY`, `MIDTRANS_CLIENT_KEY`, `MIDTRANS_SIGNATURE_KEY` | Kunci sandbox dulu, dari Settings > Access Keys. Yang ketiga bernama Signature Secret Key dan dipakai memeriksa kabar pembayaran. |
 | `MIDTRANS_PRODUCTION` | `false` sampai pemilik memutuskan menerima uang sungguhan |
 | `RAJAONGKIR_API_KEY` | Kunci RajaOngkir V2 |
 

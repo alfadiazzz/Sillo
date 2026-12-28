@@ -27,6 +27,8 @@
         <env name="DB_DATABASE" value="sillo_test"/>
         <env name="DB_URL" value=""/>
         <env name="MIDTRANS_SERVER_KEY" value=""/>
+        <env name="MIDTRANS_CLIENT_KEY" value=""/>
+        <env name="MIDTRANS_SIGNATURE_KEY" value=""/>
         <env name="RAJAONGKIR_API_KEY" value=""/>
         <env name="MAIL_MAILER" value="array"/>
         <env name="QUEUE_CONNECTION" value="sync"/>

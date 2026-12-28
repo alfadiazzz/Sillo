@@ -1,7 +1,7 @@
 import { Link } from '@inertiajs/react';
 import { Check } from 'lucide-react';
 import Seo from '@/components/seo';
-import { pageTitle } from '@/components/shop/ui';
+import { inlineLink, pageTitle } from '@/components/shop/ui';
 import { SHOP_CONTAINER } from '@/layouts/store-layout';
 import { privacy, returns, shipping } from '@/routes/policy';
 
@@ -88,9 +88,12 @@ const PAGES: Record<
 export default function Policy({
     page,
     shippingTime,
+    waitlistContact,
 }: {
     page: Page;
     shippingTime: string;
+    /** Hanya terisi di halaman Privasi selama daftar tunggu dibuka. */
+    waitlistContact: string | null;
 }) {
     const { title, description, sections } = PAGES[page];
     const shown =
@@ -136,6 +139,27 @@ export default function Policy({
                         </p>
                     </section>
                 ))}
+                {waitlistContact && (
+                    <section className="mt-7 md:mt-9">
+                        <h2 className="text-[1.625rem] leading-tight">
+                            Daftar tunggu
+                        </h2>
+                        <p className="mt-2 md:text-lg">
+                            Kalau kamu minta dikabari, kami menyimpan emailmu
+                            dan waktu kamu menyetujuinya di Supabase, di server
+                            Singapura. Emailnya hanya dipakai untuk satu kabar
+                            saat Sillo dibuka, lalu dihapus paling lambat 30
+                            hari sesudahnya. Mau dihapus lebih cepat? Tulis ke{' '}
+                            <a
+                                href={`mailto:${waitlistContact}`}
+                                className={inlineLink}
+                            >
+                                {waitlistContact}
+                            </a>
+                            .
+                        </p>
+                    </section>
+                )}
             </div>
         </div>
     );

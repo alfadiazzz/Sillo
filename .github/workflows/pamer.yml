@@ -47,6 +47,9 @@ jobs:
           for page in /login /register /checkout /lacak; do open "$page" 423; done
           open /admin 302
           open /tidak-ada 404
+          open /kabari 404
+          sql "insert into sillo.settings (key, value) values ('contact', '{\"email\": \"toko@example.com\", \"whatsapp\": null}')"
+          open /kabari 200
           open /koleksi 200
           grep -q 'Uji' /tmp/isi
           ! grep -q 'http://localhost' /tmp/isi

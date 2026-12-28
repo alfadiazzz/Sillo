@@ -1,6 +1,7 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, usePage } from '@inertiajs/react';
 import { SHOP_CONTAINER } from '@/layouts/store-layout';
 import { catalog, home } from '@/routes';
+import { show as waitlist } from '@/routes/waitlist';
 
 const MESSAGES: Record<number, { title: string; text: string }> = {
     404: {
@@ -24,6 +25,7 @@ const FAILURE = {
 
 export default function ErrorPage({ status }: { status: number }) {
     const { title, text } = MESSAGES[status] ?? FAILURE;
+    const { waitlistOpen } = usePage().props;
 
     return (
         <div className={`${SHOP_CONTAINER} pt-12 pb-32 md:pt-20 md:pb-44`}>
@@ -39,6 +41,14 @@ export default function ErrorPage({ status }: { status: number }) {
                 >
                     Lihat koleksi
                 </Link>
+                {status === 423 && waitlistOpen && (
+                    <Link
+                        href={waitlist()}
+                        className="flex min-h-12 items-center font-medium underline underline-offset-4 hover:decoration-2"
+                    >
+                        Kabari aku saat buka
+                    </Link>
+                )}
                 <Link
                     href={home()}
                     className="flex min-h-12 items-center font-medium underline underline-offset-4 hover:decoration-2"

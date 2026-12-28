@@ -157,3 +157,18 @@ Gambar `pembuka-*.webp` perlu diambil ulang jika kata raksasanya berubah. Gambar
 Tes header keamanan gagal selama `composer dev` menyala, karena CSP memang dilonggarkan untuk server Vite. Matikan dulu sebelum menjalankan tes.
 
 Diperiksa di Chrome dengan roda gulir, sentuhan, dan tombol Tab. Safari dan HP sungguhan belum dicoba.
+
+## Daftar tunggu pembukaan (28 Desember 2026)
+
+Alamatnya `/kabari`, hanya di versi pamer.
+
+| Keputusan | Alasan |
+|---|---|
+| Isian email, bukan tautan Instagram atau WhatsApp | Dipilih pemilik. Daftarnya bisa dihubungi saat toko buka. |
+| Hanya email dan waktu setuju yang disimpan | Nama, nomor HP, dan alamat IP tidak dibutuhkan untuk satu kabar. |
+| Halaman dan tautannya baru tampil setelah `contact.email` di tabel `settings` diisi | Pengunjung harus punya alamat untuk minta datanya dihapus. |
+| Email yang sudah terdaftar mendapat jawaban yang sama | Orang lain tidak bisa mengecek siapa yang mendaftar. |
+| Batas 5 kiriman per menit dihitung di controller | Pesannya tampil di formulir. Hitungannya terpisah di tiap salinan server Vercel. |
+| Batas 200 pendaftar baru dalam 24 jam dihitung di database | Berlaku untuk semua salinan server. |
+| Row Level Security aktif di PostgreSQL tanpa aturan izin | Kunci kedua kalau skema `sillo` suatu saat terbuka lewat API Supabase. |
+| Tidak ada email konfirmasi | Diminta pemilik: tidak ada pesan ke pendaftar. Akibatnya orang bisa memasukkan email milik orang lain. |

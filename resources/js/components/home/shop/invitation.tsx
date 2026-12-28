@@ -1,4 +1,7 @@
-import { button } from '@/components/shop/ui';
+import { Link, usePage } from '@inertiajs/react';
+import { button, textLink } from '@/components/shop/ui';
+import { cn } from '@/lib/utils';
+import { show as waitlist } from '@/routes/waitlist';
 import Panel from './panel';
 
 /**
@@ -6,6 +9,8 @@ import Panel from './panel';
  * dan memudar saat adegan penutup di belakangnya terbuka (lihat closing.tsx).
  */
 export default function Invitation() {
+    const { waitlistOpen } = usePage().props;
+
     return (
         <>
             <Panel surface="gelap" sticky contentId="ajakan">
@@ -13,15 +18,25 @@ export default function Invitation() {
                     <h2 className="max-w-4xl text-5xl leading-[1.05] text-balance md:text-8xl">
                         Botol besarnya bisa nanti.
                     </h2>
-                    <a
-                        href="#koleksi"
-                        className={button(
-                            'gold',
-                            'pointer-events-auto mt-10 w-fit',
+                    <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
+                        <a
+                            href="#koleksi"
+                            className={button(
+                                'gold',
+                                'pointer-events-auto w-fit',
+                            )}
+                        >
+                            Pilih parfum
+                        </a>
+                        {waitlistOpen && (
+                            <Link
+                                href={waitlist()}
+                                className={cn(textLink, 'pointer-events-auto')}
+                            >
+                                Kabari aku saat Sillo buka
+                            </Link>
                         )}
-                    >
-                        Pilih parfum
-                    </a>
+                    </div>
                 </div>
             </Panel>
             <div className="h-[200svh] motion-reduce:hidden" />

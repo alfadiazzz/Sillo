@@ -94,7 +94,7 @@ function AddedPanel({
     return (
         <div
             role="status"
-            className="absolute inset-x-5 top-16 z-10 rounded-md bg-background p-5 text-foreground shadow-lg md:top-21 md:right-12 md:left-auto md:w-100 xl:right-20"
+            className="fixed inset-x-5 top-16 z-30 rounded-md bg-background p-5 text-foreground shadow-lg md:top-21 md:right-12 md:left-auto md:w-100 xl:right-20"
         >
             <p className="font-medium">Sudah masuk keranjang</p>
             <div className="mt-3.5 flex items-center gap-3.5">

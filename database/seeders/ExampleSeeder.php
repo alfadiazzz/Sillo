@@ -57,9 +57,10 @@ class ExampleSeeder extends Seeder
             ?? throw new RuntimeException('Buat admin dulu dengan: php artisan sillo:make-admin email-kamu');
 
         // Tanpa nilai ini ongkir belum bisa dihitung. Pengaturan yang sudah diisi pemilik tidak ditimpa.
+        // 17620 adalah nomor Menteng di RajaOngkir asli, supaya ongkirnya tetap benar setelah kunci diisi.
         foreach ([
             'weights' => ['20' => 15, '50' => 25, '100' => 40, 'box' => 100],
-            'origin' => ['id' => 2, 'label' => '[CONTOH] Menteng, Jakarta Pusat, DKI Jakarta 10310'],
+            'origin' => ['id' => 17620, 'label' => '[CONTOH] Menteng, Jakarta Pusat, DKI Jakarta 10310'],
             'couriers' => ['jne:REG', 'sicepat:REG'],
             'pack_discount' => 10,
         ] as $key => $value) {

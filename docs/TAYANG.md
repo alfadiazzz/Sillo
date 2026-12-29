@@ -145,7 +145,7 @@ Coba pulihkan sekali ke database kosong sebelum toko dibuka. Cadangan yang belum
 1. Isi semua pengaturan di `/admin/pengaturan`: berat kemasan, kota asal, kurir yang sudah memastikan menerima parfum, kontak, dan waktu pengiriman.
 2. Di dashboard Midtrans sandbox, isi alamat notifikasi `https://domain-kamu/midtrans/notifikasi`.
 3. Bayar satu pesanan sandbox untuk tiap cara bayar. Pastikan jendela Midtrans terbuka dan status pesanan berubah sendiri. Kalau jendelanya kosong, lihat console browser: alamat yang ditolak perlu ditambahkan di `app/Http/Middleware/SecurityHeaders.php`.
-4. Cek ongkir ke beberapa kota dan bandingkan dengan situs kurirnya. Kode layanan AnterAja belum pernah dicoba dengan kunci asli.
+4. Cek ongkir ke beberapa kota dan bandingkan dengan situs kurirnya. Ulangi dari kota asal yang sebenarnya: uji pertama memakai Menteng, Jakarta.
 5. Lacak satu resi sungguhan.
 6. Pastikan email pesanan sampai dan tidak masuk spam.
 7. Setelah semuanya benar dan pemilik setuju, ganti ke kunci produksi dan ubah `MIDTRANS_PRODUCTION` menjadi `true`.

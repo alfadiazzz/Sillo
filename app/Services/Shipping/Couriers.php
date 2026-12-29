@@ -5,7 +5,7 @@ namespace App\Services\Shipping;
 /**
  * Layanan kurir yang bisa dinyalakan admin. Semuanya mati sampai kurirnya memastikan mau membawa parfum.
  *
- * Kode AnterAja belum bisa dipastikan dari dokumentasi RajaOngkir, jadi perlu dicek dengan kunci asli.
+ * Keempat kode layanan sudah dicek dengan kunci RajaOngkir asli pada 29 Desember 2026.
  */
 final class Couriers
 {

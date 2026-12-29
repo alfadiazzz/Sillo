@@ -28,6 +28,9 @@ class AppServiceProvider extends ServiceProvider
             ? new MidtransGateway(
                 config()->string('services.midtrans.server_key'),
                 config()->string('services.midtrans.client_key'),
+                filled(config('services.midtrans.signature_key'))
+                    ? config()->string('services.midtrans.signature_key')
+                    : throw new RuntimeException('MIDTRANS_SIGNATURE_KEY belum diisi di .env.'),
                 config()->boolean('services.midtrans.production'),
             )
             : $this->fake(FakePaymentGateway::class, 'MIDTRANS_SERVER_KEY'));

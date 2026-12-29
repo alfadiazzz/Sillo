@@ -131,10 +131,41 @@ Tidak ada pergeseran tata letak atau gulir horizontal. Nama tombol, label isian,
 
 ### Belum terbukti
 
-- Midtrans dan RajaOngkir asli, termasuk kode layanan AnterAja, pemisah beberapa kurir, nama kolom tujuan, dan alamat Midtrans yang diizinkan CSP.
+- Midtrans asli. RajaOngkir sudah dicoba, kecuali lacak resi dan tarif J&T di situsnya (lihat bagian uji 28 Desember).
 - Email lewat SMTP sungguhan.
 - Cetak label di printer.
 - Server produksi. Panduannya ada di [TAYANG.md](TAYANG.md).
+
+## Uji Midtrans dan RajaOngkir asli (28 Desember 2026)
+
+Dicocokkan dengan dokumentasi resmi. RajaOngkir sudah diuji dengan kunci asli, Midtrans belum.
+
+| Keputusan | Alasan |
+|---|---|
+| Tanda tangan notifikasi diperiksa dengan `MIDTRANS_SIGNATURE_KEY`, bukan Server Key | Midtrans memisahkan kedua kunci ini. Di akun baru nilainya berbeda, jadi semua kabar pembayaran akan ditolak. |
+| Kunci tanda tangan yang kosong langsung menjadi kesalahan | Kalau diam-diam memakai Server Key, pesanan yang sudah dibayar tidak berubah status dan sebabnya sulit dilihat. |
+| Balasan 404 dari pencarian alamat RajaOngkir berarti tidak ada hasil | Pembeli yang salah ketik sebelumnya melihat pesan gangguan. |
+| Kota asal contoh memakai nomor Menteng yang asli (17620) | Nomor karangan 2 adalah tempat lain di RajaOngkir, jadi ongkirnya salah begitu kunci diisi. |
+
+### Hasil RajaOngkir (29 Desember 2026)
+
+Dari Menteng, Jakarta, 1 kg, dalam rupiah:
+
+| Tujuan | JNE | SiCepat REG | AnterAja REG | J&T EZ |
+|---|---|---|---|---|
+| Menteng | 10.000 (CTC) | 8.000 | 9.000 | 10.000 |
+| Coblong, Bandung | 12.000 | 11.000 | 11.300 | 15.000 |
+| Gubeng, Surabaya | 20.000 | 18.000 | 19.300 | 18.000 |
+| Denpasar Selatan | 30.000 | 27.000 | 28.600 | 27.000 |
+| Abepura, Jayapura | 137.000 | 120.200 | 135.700 | 100.000 |
+
+- JNE sama dengan jne.co.id di kelima tujuan. Di situs JNE, asalnya Jakarta dan sebagian tujuannya dipilih per kota, bukan per kecamatan.
+- SiCepat dan AnterAja sama dengan situsnya di empat tujuan luar kota. Menteng ke Menteng belum dibandingkan. Asal di situs SiCepat hanya bisa "Jakarta".
+- J&T belum dibandingkan karena situsnya meminta captcha.
+- 200 gram ke Bandung ditagih sama dengan 1 kg.
+- Nomor tujuan yang tidak ada dan kunci yang salah menjadi kesalahan, bukan ongkir Rp0.
+- Paket gratis RajaOngkir dibatasi 100 permintaan per hari.
+- Lacak resi belum dicoba.
 
 ## Penutup beranda dan gulir magnet (26 Desember 2026)
 

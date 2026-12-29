@@ -18,6 +18,7 @@ class MidtransGateway implements PaymentGateway
     public function __construct(
         private readonly string $serverKey,
         private readonly string $clientKey,
+        private readonly string $signatureKey,
         private readonly bool $production,
     ) {}
 
@@ -53,7 +54,7 @@ class MidtransGateway implements PaymentGateway
 
     public function hasValidSignature(array $payload): bool
     {
-        return Signature::matches($payload, $this->serverKey);
+        return Signature::matches($payload, $this->signatureKey);
     }
 
     public function script(): array

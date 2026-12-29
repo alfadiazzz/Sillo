@@ -21,7 +21,7 @@ class RajaOngkirProvider implements ShippingProvider
     {
         $rows = $this->send(fn (PendingRequest $http) => $http->get('destination/domestic-destination', [
             'search' => $search, 'limit' => 20, 'offset' => 0,
-        ]));
+        ]), emptyWhenNotFound: true);
 
         return array_values(array_map(fn (array $row) => [
             'id' => (int) $row['id'],
@@ -66,13 +66,18 @@ class RajaOngkirProvider implements ShippingProvider
      * @param  callable(PendingRequest): mixed  $request
      * @return array<array-key, mixed>
      */
-    private function send(callable $request): array
+    private function send(callable $request, bool $emptyWhenNotFound = false): array
     {
         try {
             /** @var Response $response */
             $response = $request(Http::baseUrl(self::URL)->withHeader('key', $this->key)->acceptJson()->connectTimeout(5)->timeout(10));
         } catch (ConnectionException $e) {
             throw new ShippingUnavailableException('RajaOngkir tidak bisa dihubungi.', previous: $e);
+        }
+
+        // Alamat yang tidak ditemukan dibalas dengan 404. Halaman 404 biasa tidak punya kode di isinya.
+        if ($emptyWhenNotFound && $response->notFound() && $response->json('meta.code') === 404) {
+            return [];
         }
 
         if ($response->failed()) {

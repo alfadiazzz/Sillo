@@ -71,11 +71,15 @@ export default function SamplePackPage({
                 title="Paket coba"
                 description="Pilih lima parfum berbeda, masing-masing 2 ml, coba di rumah, lalu tentukan favoritmu."
             />
-            <section className="relative h-160 overflow-hidden bg-foreground text-[#ede6d6] md:h-140">
+            <section className="relative h-160 overflow-hidden bg-foreground text-[#ede6d6] md:h-192 lg:h-140">
                 <picture>
                     <source
                         media="(max-width: 767px)"
                         srcSet="/images/halaman/paket-tegak.webp"
+                    />
+                    <source
+                        media="(max-width: 1023px)"
+                        srcSet="/images/beranda/paket-sedang.webp"
                     />
                     <img
                         src="/images/halaman/paket-lebar.webp"
@@ -84,7 +88,9 @@ export default function SamplePackPage({
                         className="absolute inset-0 size-full object-cover object-[70%_center]"
                     />
                 </picture>
-                <div className={`${SHOP_CONTAINER} relative pt-21 md:pt-48`}>
+                <div
+                    className={`${SHOP_CONTAINER} relative pt-21 md:pt-28 lg:pt-48`}
+                >
                     <h1 className="max-w-160 text-4xl leading-[1.08] md:text-[4rem]">
                         Lima wangi,
                         <br />

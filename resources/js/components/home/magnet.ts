@@ -3,8 +3,6 @@ export type Tone = 'krem' | 'rak' | 'gelap';
 
 /** Kata Sillo raksasa di pembuka memudar di sekitar titik ini, dalam tinggi layar (lihat film.ts). */
 const WORD_SCREENS = 0.62;
-/** Jarak gulir adegan penutup, dalam tinggi layar. Sama dengan pengganjal di closing.tsx. */
-const CLOSING_SCREENS = 2;
 /** Seberapa jauh latar bagian yang masuk mendahului gulir. Di bawah 1 supaya tidak pernah melewati atas layar. */
 const RISE = 0.7;
 /** Gulir dianggap berhenti setelah diam selama ini. */
@@ -21,7 +19,7 @@ const ease = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2);
 export const closingProgress = (closing: HTMLElement) =>
     clamp(
         -closing.getBoundingClientRect().top /
-            (CLOSING_SCREENS * window.innerHeight),
+            Math.max(1, closing.offsetHeight - window.innerHeight),
     );
 
 /** Titik henti yang menarik halaman, atau null kalau tidak sedang di antara dua bagian. */

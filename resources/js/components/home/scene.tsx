@@ -221,6 +221,7 @@ export default function Scene({
             <FrameWatch onSlow={slower} />
             <Suspense fallback={null}>
                 <Stage
+                    section={section}
                     pose={pose}
                     names={names}
                     refractive={!lite}

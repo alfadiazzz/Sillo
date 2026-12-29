@@ -36,7 +36,7 @@ export default function Panel({
             <div
                 id={contentId}
                 className={cn(
-                    'latar-isi relative flex min-h-svh flex-col justify-center',
+                    'latar-isi relative flex min-h-lvh flex-col justify-center',
                     SURFACE[surface],
                     className,
                 )}

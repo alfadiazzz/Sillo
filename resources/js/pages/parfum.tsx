@@ -15,6 +15,7 @@ import { srcSet } from '@/lib/shop';
 import type { PerfumeCardData, Photo } from '@/lib/shop';
 import { catalog } from '@/routes';
 import { show as showCart, store as addToCart } from '@/routes/cart';
+import { show as waitlist } from '@/routes/waitlist';
 import { destroy as unsave, store as save } from '@/routes/wishlist';
 
 /** Volume dalam persepuluh ml. */
@@ -94,7 +95,7 @@ function AddedPanel({
     return (
         <div
             role="status"
-            className="absolute inset-x-5 top-16 z-10 rounded-md bg-background p-5 text-foreground shadow-lg md:top-21 md:right-12 md:left-auto md:w-100 xl:right-20"
+            className="fixed inset-x-5 top-16 z-30 rounded-md bg-background p-5 text-foreground shadow-lg md:top-21 md:right-12 md:left-auto md:w-100 xl:right-20"
         >
             <p className="font-medium">Sudah masuk keranjang</p>
             <div className="mt-3.5 flex items-center gap-3.5">
@@ -134,7 +135,7 @@ function SizePicker({
     sizes: Size[];
     onAdded: (added: Added) => void;
 }) {
-    const { salesClosed, errors } = usePage().props;
+    const { salesClosed, showcase, waitlistOpen, errors } = usePage().props;
     const [quantity, setQuantity] = useState(1);
     const [busy, setBusy] = useState(false);
     const buyable = sizes.filter(({ available }) => available > 0);
@@ -217,10 +218,22 @@ function SizePicker({
                 </p>
             )}
             {current && salesClosed && (
-                <p className="mt-5 font-medium">
-                    Penjualan sedang ditutup, jadi parfum ini belum bisa
-                    dipesan.
-                </p>
+                <>
+                    <p className="mt-5 font-medium">
+                        {showcase
+                            ? 'Sillo belum dibuka'
+                            : 'Penjualan sedang ditutup'}
+                        , jadi parfum ini belum bisa dipesan.
+                    </p>
+                    {waitlistOpen && (
+                        <Link
+                            href={waitlist()}
+                            className={button('gold', 'mt-4 w-fit')}
+                        >
+                            Kabari aku saat buka
+                        </Link>
+                    )}
+                </>
             )}
             {current && !salesClosed && (
                 <div className="mt-4 flex max-w-104 gap-2.5 md:mt-5">

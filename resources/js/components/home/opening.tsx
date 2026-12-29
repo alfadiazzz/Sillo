@@ -212,26 +212,29 @@ export default function Opening({
             style={{ height: `${(FILM_SCREENS + 1) * 100}svh` }}
             className="relative bg-foreground text-[#f4efe6]"
         >
-            <div className="sticky top-0 h-svh overflow-hidden">
-                {mode !== 'wait' && (
-                    <div className="absolute inset-0">
-                        <SceneBoundary onFail={fallBack}>
-                            <Suspense fallback={null}>
-                                <Scene
-                                    section={section}
-                                    panels={panels}
-                                    names={names}
-                                    film={film}
-                                    lite={mode === 'lite'}
-                                    scents={scents}
-                                    choice={choice}
-                                    onReady={() => setReady(true)}
-                                    onTooSlow={fallBack}
-                                />
-                            </Suspense>
-                        </SceneBoundary>
-                    </div>
-                )}
+            {/* Panggungnya setinggi layar saat bilah browser mengecil, supaya bawahnya tidak pernah kosong. */}
+            <div className="sticky top-0 h-svh">
+                <div className="absolute inset-x-0 top-0 h-lvh overflow-hidden">
+                    {mode !== 'wait' && (
+                        <div className="absolute inset-0">
+                            <SceneBoundary onFail={fallBack}>
+                                <Suspense fallback={null}>
+                                    <Scene
+                                        section={section}
+                                        panels={panels}
+                                        names={names}
+                                        film={film}
+                                        lite={mode === 'lite'}
+                                        scents={scents}
+                                        choice={choice}
+                                        onReady={() => setReady(true)}
+                                        onTooSlow={fallBack}
+                                    />
+                                </Suspense>
+                            </SceneBoundary>
+                        </div>
+                    )}
+                </div>
                 <Still
                     name={STILLS[0]}
                     first

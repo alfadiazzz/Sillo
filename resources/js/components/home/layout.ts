@@ -13,6 +13,9 @@ const BOTTLE_OFFSET = 53 / WORD_UNITS;
 const TAN = Math.tan((FOV / 2) * (Math.PI / 180));
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
+/** Tepi atas kata SILLO paling tinggi di layar tegak, supaya tidak menabrak menu. */
+const WORD_TOP = 4.15;
+
 /** Seberapa jauh tiap bagian bergerak saat terurai penuh. */
 export const LIFT = { tutup: 2.1, penyemprot: 1.5, cincin: 0.55, away: 3.6 };
 
@@ -56,7 +59,7 @@ export function arrange(aspect: number, pose: Pose) {
     const wallWidth = 2 * TAN * wallDistance * aspect;
     const wordWidth = Math.min(portrait ? 7 : 9.6, wallWidth * 0.93);
     const wordHeight = wordWidth * WORD_RATIO;
-    const wordBottom = portrait ? 2.75 : 1;
+    const wordBottom = portrait ? Math.min(2.75, WORD_TOP - wordHeight) : 1;
 
     const trio = portrait ? [-1.1, -0.12, 1.02] : [0.55, 1.65, 2.95];
     const bottles = [

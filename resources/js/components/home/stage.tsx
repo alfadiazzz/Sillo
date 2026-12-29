@@ -15,6 +15,7 @@ import { createDrops } from './drops';
 import type { Pose } from './film';
 import Ingredients from './ingredients';
 import { arrange, BOTTLE_SCALE, LIFT, WALL_Z } from './layout';
+import { FILM_SCREENS } from './steps';
 import LiquidLight from './liquid-light';
 import { createLiquid, createPaper, createShared, GOLD } from './materials';
 import { PARTS } from './parts';
@@ -45,6 +46,7 @@ const wrap = (angle: number) =>
     angle - FULL_TURN * Math.round(angle / FULL_TURN);
 
 export type StageProps = {
+    section: RefObject<HTMLElement | null>;
     pose: Pose;
     names: RefObject<Partial<Record<PartId, HTMLElement | null>>>;
     refractive: boolean;
@@ -56,6 +58,7 @@ export type StageProps = {
 };
 
 export default function Stage({
+    section,
     pose,
     names,
     refractive,
@@ -121,8 +124,30 @@ export default function Stage({
     useFrame(({ camera, size }, rawDelta) => {
         const delta = Math.min(rawDelta, 0.05);
         const now = motion.current;
-        const shot = arrange(size.width / size.height, pose);
+        // Komposisinya mengikuti layar yang selalu terlihat. Sisa kanvas di bawahnya,
+        // di balik bilah browser HP, diisi lanjutan lantai.
+        const screen =
+            (section.current?.offsetHeight ?? 0) / (FILM_SCREENS + 1) ||
+            size.height;
+        const shot = arrange(size.width / screen, pose);
         const lens = camera as PerspectiveCamera;
+
+        if (
+            lens.view?.fullWidth !== size.width ||
+            lens.view.fullHeight !== screen ||
+            lens.view.height !== size.height ||
+            lens.aspect !== size.width / screen
+        ) {
+            lens.setViewOffset(
+                size.width,
+                screen,
+                0,
+                0,
+                size.width,
+                size.height,
+            );
+        }
+
         const { main, small, medium, drops, liquid, paper } = world;
 
         view.current.x = shot.bottleX;

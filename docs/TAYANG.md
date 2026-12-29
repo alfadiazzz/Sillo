@@ -6,7 +6,7 @@ Jangan menayangkan toko sebelum bagian "Sebelum menerima uang" di bawah selesai.
 
 ## Versi pamer di Vercel
 
-Hanya untuk melihat-lihat, tanpa biaya. Akun, pesanan, pembayaran, dan admin tidak dibuka, dan Google diminta tidak memasukkannya ke pencarian.
+Hanya untuk melihat-lihat, tanpa biaya. Akun, pesanan, pembayaran, dan admin tidak dibuka. Yang disimpan hanya email di daftar tunggu, dan Google diminta tidak memasukkannya ke pencarian.
 
 1. Di Supabase, buka proyek `sillo`, lalu Connect. Salin alamat **Session pooler** (port 5432) dan ganti tulisan kata sandinya dengan kata sandi database. Kalau belum tahu, buat yang baru di Database Settings.
 2. Buka https://vercel.com/new, masuk dengan akun GitHub pemilik repo, dan impor repo Sillo.
@@ -15,6 +15,14 @@ Hanya untuk melihat-lihat, tanpa biaya. Akun, pesanan, pembayaran, dan admin tid
 Tabelnya ada di skema `sillo`, bukan `public`, supaya tidak terbuka lewat API Supabase. Parfum di komputer lokal dan di Supabase tidak tersambung. Paket gratis Supabase menjeda proyek yang sepi selama tujuh hari, dan membukanya lagi lewat tombol Resume project.
 
 Vercel membangun `Dockerfile.vercel` setiap kali `main` berubah. Migrasi baru tidak ikut jalan sendiri. Pemeriksaan `pamer` di pull request membangun image-nya dan membuka halamannya dengan PostgreSQL.
+
+### Daftar tunggu
+
+Pengunjung meninggalkan email di `/kabari`. Untuk melihatnya, buka proyek `sillo` di Supabase, lalu Table Editor, skema `sillo`, tabel `waitlist_entries`. Daftarnya bisa diunduh sebagai CSV. Untuk menghapus satu orang, hapus barisnya di sana.
+
+Formulirnya hanya tampil kalau baris `contact` di tabel `settings` berisi email, misalnya `{"email": "toko@contoh.com", "whatsapp": null}`. Email itu tampil di halaman Privasi. Kosongkan emailnya untuk menutup pendaftaran.
+
+Hapus semua isi `waitlist_entries` paling lambat 30 hari setelah toko buka, sesuai janji di halaman Privasi.
 
 Bagian lain di panduan ini untuk toko yang sungguhan.
 

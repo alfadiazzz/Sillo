@@ -15,6 +15,7 @@ use App\Http\Controllers\Shop\PolicyController;
 use App\Http\Controllers\Shop\QuizController;
 use App\Http\Controllers\Shop\ReviewController;
 use App\Http\Controllers\Shop\SitemapController;
+use App\Http\Controllers\Shop\WaitlistController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
@@ -24,6 +25,9 @@ Route::get('parfum/{perfume:slug}', PerfumeController::class)->name('perfume');
 foreach (['shipping' => 'pengiriman', 'returns' => 'pengembalian', 'privacy' => 'privasi'] as $name => $page) {
     Route::get($page, PolicyController::class)->defaults('page', $page)->name("policy.{$name}");
 }
+
+Route::get('kabari', [WaitlistController::class, 'show'])->name('waitlist.show');
+Route::post('kabari', [WaitlistController::class, 'store'])->name('waitlist.store');
 
 Route::get('sitemap.xml', [SitemapController::class, 'sitemap'])->name('sitemap');
 Route::get('robots.txt', [SitemapController::class, 'robots'])->name('robots');

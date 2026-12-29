@@ -12,8 +12,8 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class LimitShowcase
 {
-    /** Hanya halaman yang tidak menyimpan apa pun di server. Keranjang tersimpan di cookie. */
-    private const OPEN = ['home', 'catalog', 'perfume', 'policy.*', 'sitemap', 'robots', 'quiz.*', 'pack.*', 'cart.*'];
+    /** Hanya daftar tunggu yang menyimpan data di server. Keranjang tersimpan di cookie. */
+    private const OPEN = ['home', 'catalog', 'perfume', 'policy.*', 'sitemap', 'robots', 'quiz.*', 'pack.*', 'cart.*', 'waitlist.*'];
 
     /** @param Closure(Request): Response $next */
     public function handle(Request $request, Closure $next): Response

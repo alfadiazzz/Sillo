@@ -110,6 +110,11 @@ Dipilih karena satu botol dipakai bersama oleh tiga ukuran, dan dua orang bisa m
 - Tamu melacak pesanan dengan nomor pesanan dan email.
 - Ulasan hanya dari pembeli yang pesanannya selesai, satu per parfum per pesanan, dan tampil setelah disetujui admin. Admin boleh menolak spam atau kata kasar, bukan ulasan yang sekadar negatif.
 
+### 6.9 Daftar tunggu pembukaan
+- Hanya di versi pamer, selama toko belum dibuka. Pengunjung meninggalkan email di `/kabari` untuk dikabari satu kali.
+- Yang disimpan hanya email dan waktu setuju. Kotak persetujuan tidak dicentang dari awal.
+- Sillo tidak mengirim pesan otomatis. Pemilik menghapus daftarnya paling lambat 30 hari setelah toko buka.
+
 ## 7. Fitur admin
 
 | Bagian | Isi |
@@ -164,7 +169,7 @@ kedaluwarsa    -> dibayar | perlu_refund   (pembayaran terlambat)
 - `bundles`, `bundle_items`, `vouchers`, `voucher_uses`
 - `orders`, `order_items` (salinan nama, ukuran, harga, modal), `bottle_allocations` (item, botol, volume, status)
 - `payments`, `payment_notifications` (isi asli, unik per kejadian), `shipments`
-- `reviews`, `settings`
+- `reviews`, `settings`, `waitlist_entries`
 
 Uang disimpan sebagai bilangan bulat rupiah.
 
@@ -196,7 +201,7 @@ Uang disimpan sebagai bilangan bulat rupiah.
 - Target: LCP di bawah 2,5 detik di HP dengan jaringan 4G. Gambar WebP atau AVIF dengan ukuran responsif.
 - Aksesibilitas: WCAG 2.1 AA, bisa dipakai dengan keyboard, status stok tidak hanya ditunjukkan lewat warna.
 - Keamanan: `/admin` khusus role admin dengan 2FA, pembatasan percobaan login, validasi di server, kunci API hanya di `.env`, unggahan hanya gambar.
-- Privasi: simpan hanya data yang dibutuhkan untuk mengirim pesanan. Sediakan halaman kebijakan privasi, pengiriman, dan pengembalian.
+- Privasi: simpan hanya data yang dibutuhkan untuk mengirim pesanan, ditambah email daftar tunggu (6.9). Sediakan halaman kebijakan privasi, pengiriman, dan pengembalian.
 
 ## 13. Syarat selesai
 

@@ -170,3 +170,18 @@ Diperiksa di Chrome dengan roda gulir, sentuhan, dan tombol Tab. Uji WebKit ada 
 | Tombol kuis menempel di bawah layar HP | Di layar pendek tombolnya terpotong. |
 
 Diperiksa di WebKitGTK 2.52 pada lebar 360, 390, 768, dan 1440 dengan data contoh: tidak ada gulir horizontal, dan gulir magnet berhenti di tepi bagian. Bilah browser HP ditiru dengan membedakan nilai `svh` dan `lvh`. iPhone sungguhan, sentuhan jari, keyboard layar, dan kelancarannya belum diuji.
+
+## Daftar tunggu pembukaan (28 Desember 2026)
+
+Alamatnya `/kabari`, hanya di versi pamer.
+
+| Keputusan | Alasan |
+|---|---|
+| Isian email, bukan tautan Instagram atau WhatsApp | Dipilih pemilik. Daftarnya bisa dihubungi saat toko buka. |
+| Hanya email dan waktu setuju yang disimpan | Nama, nomor HP, dan alamat IP tidak dibutuhkan untuk satu kabar. |
+| Halaman dan tautannya baru tampil setelah `contact.email` di tabel `settings` diisi | Pengunjung harus punya alamat untuk minta datanya dihapus. |
+| Email yang sudah terdaftar mendapat jawaban yang sama | Orang lain tidak bisa mengecek siapa yang mendaftar. |
+| Batas 5 kiriman per menit dihitung di controller | Pesannya tampil di formulir. Hitungannya terpisah di tiap salinan server Vercel. |
+| Batas 200 pendaftar baru dalam 24 jam dihitung di database | Berlaku untuk semua salinan server. |
+| Row Level Security aktif di PostgreSQL tanpa aturan izin | Kunci kedua kalau skema `sillo` suatu saat terbuka lewat API Supabase. |
+| Tidak ada email konfirmasi | Diminta pemilik: tidak ada pesan ke pendaftar. Akibatnya orang bisa memasukkan email milik orang lain. |

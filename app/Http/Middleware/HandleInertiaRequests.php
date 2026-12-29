@@ -7,6 +7,7 @@ use App\Enums\ReviewStatus;
 use App\Models\Order;
 use App\Models\Review;
 use App\Models\Setting;
+use App\Models\WaitlistEntry;
 use App\Services\Checkout\Cart;
 use App\Services\Orders\PourService;
 use Illuminate\Http\Request;
@@ -52,6 +53,7 @@ class HandleInertiaRequests extends Middleware
             'cartCount' => fn () => Cart::of($request)->count(),
             'salesClosed' => fn () => Setting::salesClosed(),
             'showcase' => config()->boolean('app.showcase'),
+            'waitlistOpen' => fn () => WaitlistEntry::isOpen(),
             'adminCounts' => $request->routeIs('admin.*') ? fn () => [
                 'orders' => Order::query()->whereIn('status', [OrderStatus::Paid, OrderStatus::Poured, OrderStatus::NeedsRefund])->count(),
                 'pours' => PourService::waiting()->count(),

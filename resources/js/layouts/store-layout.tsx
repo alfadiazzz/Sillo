@@ -6,6 +6,7 @@ import { textLink } from '@/components/shop/ui';
 import ShopFooter from '@/components/shop-footer';
 import { catalog, home } from '@/routes';
 import { show as cart } from '@/routes/cart';
+import { show as waitlist } from '@/routes/waitlist';
 
 /** Lebar isi halaman toko, dipakai juga oleh header dan footer supaya sejajar. */
 export const SHOP_CONTAINER =
@@ -17,7 +18,7 @@ const DARK = ['parfum', 'paket-coba'];
 export default function StoreLayout({ children }: PropsWithChildren) {
     const {
         component,
-        props: { salesClosed, showcase },
+        props: { salesClosed, showcase, waitlistOpen },
     } = usePage();
     const dark = DARK.includes(component);
     const checkout = component === 'checkout';
@@ -41,6 +42,17 @@ export default function StoreLayout({ children }: PropsWithChildren) {
                         {showcase
                             ? 'Kamu bisa melihat koleksinya, tetapi belum bisa memesan.'
                             : 'Pesanan yang sudah dibayar tetap kami kirim.'}
+                        {waitlistOpen && component !== 'kabari' && (
+                            <>
+                                {' '}
+                                <Link
+                                    href={waitlist()}
+                                    className="-my-2.5 inline-block py-2.5 font-medium underline underline-offset-4 hover:decoration-2"
+                                >
+                                    Kabari aku saat buka
+                                </Link>
+                            </>
+                        )}
                     </p>
                 </div>
             )}

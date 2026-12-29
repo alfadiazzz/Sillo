@@ -10,7 +10,7 @@ class ShowcaseTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_showcase_only_opens_pages_that_store_nothing(): void
+    public function test_showcase_closes_accounts_orders_and_admin(): void
     {
         config(['app.showcase' => true]);
 

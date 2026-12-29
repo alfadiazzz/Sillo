@@ -176,7 +176,7 @@ export default function Quiz({
             </header>
             <main className="relative flex-1">
                 <form
-                    className={`${SHOP_CONTAINER} grid gap-x-20 gap-y-6 pt-5 pb-6 max-md:min-h-[calc(100svh-4rem)] max-md:grid-rows-[auto_1fr_auto] md:grid-cols-2 md:pt-16 md:pb-20 lg:grid-cols-[32.5rem_1fr]`}
+                    className={`${SHOP_CONTAINER} grid gap-x-20 gap-y-6 pt-5 max-md:min-h-[calc(100svh-4rem)] max-md:grid-rows-[auto_1fr_auto] md:grid-cols-2 md:pt-16 md:pb-20 lg:grid-cols-[32.5rem_1fr]`}
                     onSubmit={(event) => {
                         event.preventDefault();
                         next();
@@ -279,7 +279,7 @@ export default function Quiz({
                             );
                         })}
                     </div>
-                    <div className="md:mt-5">
+                    <div className="max-md:sticky max-md:bottom-0 max-md:-mx-5 max-md:bg-[#1f2925] max-md:px-5 max-md:py-3 md:mt-5">
                         {missing && (
                             <p id="kurang" role="alert" className="mb-3">
                                 Pilih salah satu dulu untuk melanjutkan.

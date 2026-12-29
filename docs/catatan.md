@@ -156,7 +156,20 @@ Gambar `pembuka-*.webp` perlu diambil ulang jika kata raksasanya berubah. Gambar
 
 Tes header keamanan gagal selama `composer dev` menyala, karena CSP memang dilonggarkan untuk server Vite. Matikan dulu sebelum menjalankan tes.
 
-Diperiksa di Chrome dengan roda gulir, sentuhan, dan tombol Tab. Safari dan HP sungguhan belum dicoba.
+Diperiksa di Chrome dengan roda gulir, sentuhan, dan tombol Tab. Uji WebKit ada di bagian berikutnya.
+
+## Tampilan di Safari dan HP (28 Desember 2026)
+
+| Keputusan | Alasan |
+|---|---|
+| Latar beranda setinggi `lvh`, teks dan tombolnya tetap di dalam `svh` | Saat bilah browser HP mengecil, bagian bawah layar tidak boleh kosong. Saat bilahnya penuh, tombol tidak boleh tertutup. |
+| Kanvas adegan pembuka lebih tinggi dari layar, tetapi komposisinya tetap dihitung dari `svh` | Letak botol dan teks tidak berubah. Tambahannya hanya lanjutan lantai. |
+| Pemberitahuan "Sudah masuk keranjang" menempel di layar | Di HP tombolnya jauh di bawah, jadi pemberitahuannya muncul di luar layar. |
+| Tepi atas kata Sillo raksasa dibatasi di layar tegak (`WORD_TOP` di `layout.ts`) | Di tablet katanya menabrak menu. `pembuka-sedang.webp` diambil ulang. |
+| Paket coba di tablet memakai gambar persegi dari beranda | Judulnya menimpa botol. |
+| Tombol kuis menempel di bawah layar HP | Di layar pendek tombolnya terpotong. |
+
+Diperiksa di WebKitGTK 2.52 pada lebar 360, 390, 768, dan 1440 dengan data contoh: tidak ada gulir horizontal, dan gulir magnet berhenti di tepi bagian. Bilah browser HP ditiru dengan membedakan nilai `svh` dan `lvh`. iPhone sungguhan, sentuhan jari, keyboard layar, dan kelancarannya belum diuji.
 
 ## Daftar tunggu pembukaan (28 Desember 2026)
 
